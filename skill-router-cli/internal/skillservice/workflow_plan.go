@@ -320,7 +320,10 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 		methods := selectMethods(index, scoped, names, lookup, eligible)
 		methods = discoverAuthoredProcedures(index, &procedureContext, scoped, methods, lookup, eligible)
 		methods = discoverTaskDetails(index, scoped, methods, lookup, eligible)
-		methods = producerContinuations(index, scoped, methods, lookup, states)
+		bindFinalAssets := refersToPriorAssets(scoped) && len(r.Facets) == 0 && len(r.Elements) == 0 && r.Selection != "explicit"
+		if !bindFinalAssets {
+			methods = producerContinuations(index, scoped, methods, lookup, states)
+		}
 		completeAuthoredWorkflow(index, scoped, methods, lookup)
 		methods = includeDirectObjectives(index, scoped, methods, eligible)
 		methods = includeDeclaredMethods(index, plan.Prompt, scoped, methods, eligible)
@@ -394,6 +397,12 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 		}
 		methods = recoverSelectedProcedures(index, scoped, methods, lookup)
 		methods = declaredExaminedSubject(index, r, methods, lookup)
+		// Compare every discovered method against the actual previous outputs
+		// before ranking. A later generic example can use the same format
+		// without integrating the files the user asked to connect.
+		if bindFinalAssets {
+			methods = producerContinuations(index, scoped, methods, lookup, states)
+		}
 		methods = relevantWorkflowMethods(index, scoped, methods, lookup)
 		methods, operationGaps := groundWorkflowOperations(index, plan.Request.Prompt, r, methods, lookup, eligible)
 		stage.Gaps = append(stage.Gaps, operationGaps...)

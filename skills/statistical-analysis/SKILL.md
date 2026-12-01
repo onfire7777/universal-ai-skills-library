@@ -380,19 +380,6 @@ corr = pg.corr(x, y)
 r = corr['r'].values[0]
 ```
 
-### Confidence Intervals for Effect Sizes
-
-Always report CIs to show precision:
-
-```python
-import pingouin as pg
-
-# Approximate parametric CI for the standardized difference of independent groups.
-d = pg.compute_effsize(group1, group2, paired=False, eftype='cohen')
-ci = pg.compute_esci(stat=d, nx=len(group1), ny=len(group2), paired=False, eftype='cohen')
-print(f"d = {d:.2f}, 95% CI [{ci[0]:.2f}, {ci[1]:.2f}]")
-```
-
 ---
 
 ## Power Analysis

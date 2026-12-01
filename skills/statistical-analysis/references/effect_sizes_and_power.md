@@ -34,31 +34,17 @@ This document provides guidance on calculating, interpreting, and reporting effe
 - In psychology: d = 0.40 is considered meaningful
 - In medicine: Small effect sizes can be clinically important
 
-**Python calculation**:
+**Independent-group standardized mean difference and approximate interval**. Use complete numeric observations in each group. The estimate and both interval endpoints use the pooled within-group standard deviation as their unit. [Pingouin effect size intervals](https://pingouin-stats.org/generated/pingouin.compute_esci.html)
+
 ```python
 import pingouin as pg
-import numpy as np
 
-# Independent t-test with effect size
-result = pg.ttest(group1, group2, correction=False)
-cohens_d = result['cohen-d'].values[0]
-
-# Manual calculation
-mean_diff = np.mean(group1) - np.mean(group2)
-pooled_std = np.sqrt((np.var(group1, ddof=1) + np.var(group2, ddof=1)) / 2)
-cohens_d = mean_diff / pooled_std
-
-# Paired t-test
-result = pg.ttest(pre, post, paired=True)
-cohens_d = result['cohen-d'].values[0]
+d = pg.compute_effsize(group1, group2, paired=False, eftype="cohen")
+ci = pg.compute_esci(stat=d, nx=len(group1), ny=len(group2), paired=False, eftype="cohen")
+print(f"d = {d:.2f}, 95% CI [{ci[0]:.2f}, {ci[1]:.2f}]")
 ```
 
-**Confidence intervals for d**:
-```python
-from pingouin import compute_effsize_from_t
-
-d, ci = compute_effsize_from_t(t_statistic, nx=n1, ny=n2, eftype='cohen')
-```
+For a paired standardized mean change `d_z`, divide the mean of the individual after-minus-before differences by their sample standard deviation. A zero standard deviation makes that standardized estimate undefined.
 
 ---
 

@@ -99,6 +99,10 @@ var genericOutputFile = regexp.MustCompile(`(?i)^(?:index|example|placeholder|in
 var referenceOperand = regexp.MustCompile(`(?i)\b(?:connect|embed|link|reference|attach|import|wire|load|integrate)\b`)
 var priorArtifactOperand = regexp.MustCompile(`(?i)\b(?:both|these|those|the generated|the exported|the resulting|these generated|the preceding|the previous)\s+(?:assets?|files?|outputs?|artifacts?|images?|icons?|templates?|datasets?)\b`)
 
+func refersToPriorAssets(r WorkflowRequirement) bool {
+	return len(r.DependsOn) > 0 && referenceOperand.MatchString(r.Text) && priorArtifactOperand.MatchString(r.Text)
+}
+
 func workflowOutputFiles(body string) map[string]bool {
 	out := map[string]bool{}
 	var fence string
@@ -159,7 +163,7 @@ func producerContinuations(idx *WorkflowIndex, r WorkflowRequirement, methods []
 		files    map[string]map[string]bool
 	}
 	prior := map[string]producer{}
-	bindsAssets := referenceOperand.MatchString(r.Text) && priorArtifactOperand.MatchString(r.Text)
+	bindsAssets := refersToPriorAssets(r)
 	minimumFiles := 1
 	if strings.Contains(strings.ToLower(r.Text), "both ") {
 		minimumFiles = 2
