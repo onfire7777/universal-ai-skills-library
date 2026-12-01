@@ -2,6 +2,8 @@ package skillservice
 
 import (
 	"fmt"
+	"github.com/mattn/go-isatty"
+	"os"
 	"path/filepath"
 )
 
@@ -84,13 +86,19 @@ func RunPreflightCLI(prompt string, opts CLIRouteOptions, jsonOutput bool) error
 // exact format the prior cmd/skills.printSkill used (Reading / Base directory
 // header, then the raw body with a trailing newline guarantee).
 func PrintSkill(name string) error {
-	loaded, err := Load(name)
+	var loaded LoadResult
+	var err error
+	if isatty.IsTerminal(os.Stdin.Fd()) || isatty.IsCygwinTerminal(os.Stdin.Fd()) {
+		loaded, err = LoadInteractive(name, os.Stdin, os.Stderr)
+	} else {
+		loaded, err = Load(name)
+	}
 	if err != nil {
 		return err
 	}
 	fmt.Printf("Reading: %s\n", name)
 	fmt.Printf("Base directory: %s\n\n", dirOf(loaded.Ref.Path))
-	fmt.Print(loaded.Body)
+	fmt.Print(loaded.ProviderGuidance(), loaded.Body)
 	if len(loaded.Body) > 0 && loaded.Body[len(loaded.Body)-1] != '\n' {
 		fmt.Println()
 	}

@@ -70,8 +70,17 @@ func repoSkillsDir() string {
 	return platform.SkillSourceDir()
 }
 
+// Retired memory clients may still exist in old external caches or installations.
+func retiredMemorySkill(name string) bool {
+	name = strings.ToLower(name)
+	return strings.Contains(name, "gbrain") || strings.Contains(name, "mempalace")
+}
+
 func findSkillMarkdown(name string) (string, error) {
 	key := strings.ToLower(strings.TrimSpace(name))
+	if retiredMemorySkill(key) {
+		return "", fmt.Errorf("memory adapter %q is retired; use mnemosyne-memory", name)
+	}
 	if key == "" {
 		return "", fmt.Errorf("skill name is required")
 	}
@@ -95,6 +104,9 @@ func findSkillMarkdown(name string) (string, error) {
 		if _, err := os.Stat(candidate); err == nil {
 			return candidate, nil
 		}
+	}
+	if s, ok := cachedRegistrySkill(name); ok {
+		return s.Path, nil
 	}
 	if manifest, err := loadManifest(); err == nil {
 		if candidate, ok := findExternalSkillMarkdown(key, canonicalSkillKeys(manifest)); ok {
@@ -305,11 +317,8 @@ func externalSkillRoots() []externalSkillRoot {
 		{ID: "openclaw-global", Path: filepath.Join(home, ".openclaw", "skills")},
 		{ID: "openclaw-workspace", Path: filepath.Join(home, ".openclaw", "workspace", "skills")},
 		{ID: "cline", Path: filepath.Join(home, ".cline", "skills")},
-		{ID: "gstack-gbrain", Path: filepath.Join(home, ".gstack", "gstack", ".gbrain", "skills")},
 		{ID: "gstack-codex", Path: filepath.Join(home, ".gstack", "gstack", ".agents", "skills")},
 		{ID: "gstack-openclaw", Path: filepath.Join(home, ".gstack", "gstack", "openclaw", "skills")},
-		{ID: "gbrain-source", Path: filepath.Join(home, "gbrain", "skills")},
-		{ID: "gbrain-user", Path: filepath.Join(home, ".gbrain", "skills")},
 	}
 	if extra := os.Getenv("SKILL_ROUTER_EXTERNAL_SKILL_ROOTS"); extra != "" {
 		for i, path := range filepath.SplitList(extra) {
@@ -355,7 +364,7 @@ func findExternalSkills(canonical map[string]bool, refresh bool) ([]externalSkil
 			frontmatterName, description := readSkillFrontmatter(path)
 			name := externalSkillName(root, path, frontmatterName)
 			key := strings.ToLower(strings.TrimSpace(name))
-			if key == "" || canonical[key] || seen[key] {
+			if key == "" || retiredMemorySkill(key) || canonical[key] || seen[key] {
 				return nil
 			}
 			seen[key] = true
@@ -433,7 +442,7 @@ func readExternalSkillsCache(canonical map[string]bool) ([]externalSkill, bool) 
 	seen := map[string]bool{}
 	for _, skill := range cache.Skills {
 		key := strings.ToLower(strings.TrimSpace(skill.Name))
-		if key == "" || canonical[key] || seen[key] {
+		if key == "" || retiredMemorySkill(key) || canonical[key] || seen[key] {
 			continue
 		}
 		seen[key] = true

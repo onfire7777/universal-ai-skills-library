@@ -95,6 +95,7 @@ func RepoDir() string {
 	home := HomeDir()
 	// Check standard locations in order of preference
 	candidates := []string{
+		filepath.Join(home, ".local", "share", "skill-router", "main"),
 		filepath.Join(home, "universal-ai-skills-library"),
 		filepath.Join(home, "repos", "universal-ai-skills-library"),
 		filepath.Join(home, "Documents", "universal-ai-skills-library"),
@@ -110,7 +111,10 @@ func RepoDir() string {
 			return c
 		}
 	}
-	// Default to the neutral universal repo name.
+	if starter, err := starterDir(); err == nil {
+		return starter
+	}
+	// Keep the legacy fallback when local storage is unavailable.
 	return filepath.Join(home, "universal-ai-skills-library")
 }
 

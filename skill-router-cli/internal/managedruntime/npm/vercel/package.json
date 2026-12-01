@@ -1,0 +1,8 @@
+{
+  "name": "router-managed-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "vercel": "68.2.0"
+  }
+}

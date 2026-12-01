@@ -63,7 +63,7 @@ func TestInitializeAndToolsList(t *testing.T) {
 	for _, tl := range tools {
 		got[tl.(map[string]any)["name"].(string)] = true
 	}
-	for _, want := range []string{"route", "search_skills", "skill_bundle", "load_skill", "compose", "workflow_search", "workflow_plan", "workflow_load", "workflow_review"} {
+	for _, want := range []string{"check_auth", "route", "search_skills", "skill_bundle", "load_skill", "compose", "workflow_search", "workflow_plan", "workflow_load", "workflow_review"} {
 		if !got[want] {
 			t.Errorf("tools/list missing %q", want)
 		}
@@ -250,8 +250,8 @@ func TestStatelessDiscoveryAndTools(t *testing.T) {
 	if discovery["capabilities"].(map[string]any)["tools"] == nil {
 		t.Fatalf("discovery did not advertise tools: %v", discovery)
 	}
-	if tools := results["list"]["tools"].([]any); len(tools) != 9 {
-		t.Fatalf("expected nine tools, got %v", tools)
+	if tools := results["list"]["tools"].([]any); len(tools) != 13 {
+		t.Fatalf("expected thirteen tools, got %v", tools)
 	}
 	content := results["bundle"]["content"].([]any)[0].(map[string]any)["text"].(string)
 	if !strings.Contains(content, "SKILL.md") {
@@ -406,7 +406,7 @@ func TestWorkflowToolAnnotationsDescribeReadOnlyLocalPlanning(t *testing.T) {
 			continue
 		}
 		annotations, ok := tool["annotations"].(map[string]any)
-		if !ok || annotations["readOnlyHint"] != true || annotations["destructiveHint"] != false || annotations["openWorldHint"] != false {
+		if !ok || annotations["readOnlyHint"] != true || annotations["destructiveHint"] != false || annotations["openWorldHint"] != (name == "workflow_plan") {
 			t.Fatalf("%s annotations: %v", name, annotations)
 		}
 	}

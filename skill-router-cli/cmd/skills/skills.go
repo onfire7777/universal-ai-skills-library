@@ -510,7 +510,7 @@ func init() {
 	composeCmd.Flags().Bool("allow-external", false, "Pipeline mode: inline third-party external skill bodies")
 
 	Cmd.AddCommand(readCmd)
-	Cmd.AddCommand(pathCmd, bundleCmd, sourceCmd)
+	Cmd.AddCommand(pathCmd, bundleCmd, sourceCmd, accessCmd, connectCmd, prepareCmd)
 	Cmd.AddCommand(loadSkillCmd)
 	Cmd.AddCommand(installCmd)
 	Cmd.AddCommand(syncCmd)

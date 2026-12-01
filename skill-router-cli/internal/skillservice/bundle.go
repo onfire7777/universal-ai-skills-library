@@ -1,11 +1,13 @@
 package skillservice
 
 import (
+	"context"
 	"fmt"
 	"io"
 	"io/fs"
 	"os"
 	"path/filepath"
+	"time"
 	"unicode/utf8"
 )
 
@@ -18,17 +20,16 @@ type Bundle struct {
 
 // ListBundle lists complete package contents without concatenating any files.
 func ListBundle(name string) (Bundle, error) {
-	dir, err := BundleDirectory(name)
+	source, err := Source(name)
 	if err != nil {
 		return Bundle{}, err
 	}
-	root, err := os.OpenRoot(dir)
+	root, _, err := openBundleFileRoot(name, "SKILL.md")
 	if err != nil {
 		return Bundle{}, err
 	}
 	defer root.Close()
-
-	bundle := Bundle{Directory: dir, Files: []string{}, Source: bundleSource(root, dir)}
+	bundle := Bundle{Directory: root.Name(), Files: []string{}, Source: source}
 	err = fs.WalkDir(root.FS(), ".", func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -69,6 +70,17 @@ func BundleFile(name, file string) (string, error) {
 
 // ReadBundleText reads an individual UTF-8 asset for local MCP clients.
 func ReadBundleText(name, file string) (string, error) {
+	src, err := Source(name)
+	if err != nil {
+		return "", err
+	}
+	if o := src.Official; o != nil && o.Delivery == "publisher-handoff" && (o.CodexPlugin != "" || o.Package == "OpenAI Codex system skills") {
+		path, err := BundleFile(name, file)
+		if err != nil {
+			return "", err
+		}
+		return fmt.Sprintf("Open the official publisher file in Codex at %s.", path), nil
+	}
 	const maxBytes = 512 * 1024
 	root, local, err := openBundleFileRoot(name, file)
 	if err != nil {
@@ -106,6 +118,23 @@ func openBundleFileRoot(name, file string) (*os.Root, string, error) {
 	dir, err := BundleDirectory(name)
 	if err != nil {
 		return nil, "", err
+	}
+	src, err := Source(name)
+	if err != nil {
+		return nil, "", err
+	}
+	if o := src.Official; o != nil && o.Delivery == "publisher-handoff" {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+		defer cancel()
+		resolved, e := PreparePublisher(ctx, name, io.Discard)
+		if e != nil {
+			return nil, "", e
+		}
+		path, ok := resolved["source"].(string)
+		if !ok || !filepath.IsAbs(path) {
+			return nil, "", fmt.Errorf("publisher entrypoint unavailable for %s", name)
+		}
+		dir = filepath.Dir(path)
 	}
 	root, err := os.OpenRoot(dir)
 	return root, local, err

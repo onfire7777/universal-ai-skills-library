@@ -1,0 +1,226 @@
+{
+  "gh": {
+    "version": "2.106.0",
+    "assets": {
+      "darwin/amd64": {
+        "url": "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_macOS_amd64.zip",
+        "sha256": "f43a04a5ffe0717e2e39d7591cbc50db24c6c38d09d0ea4998be27cd197758e3"
+      },
+      "darwin/arm64": {
+        "url": "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_macOS_arm64.zip",
+        "sha256": "22b2b723dfbc69b6022b1b08604ff51c0db5aa8b6774b4ced1a47b8413a995d6"
+      },
+      "linux/amd64": {
+        "url": "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_linux_amd64.tar.gz",
+        "sha256": "a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033"
+      },
+      "linux/arm64": {
+        "url": "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_linux_arm64.tar.gz",
+        "sha256": "5e8a0c51e1a8345f36bd0b8bb88604b6a5388df16f3ab3e3b9b6d794fa223a67"
+      },
+      "windows/amd64": {
+        "url": "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_windows_amd64.zip",
+        "sha256": "d406f442ca0baa3d3e9c695e9cded1aa48e67dad3294b8947e5ab84f980b4844"
+      },
+      "windows/arm64": {
+        "url": "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_windows_arm64.zip",
+        "sha256": "6099b15d88eb96b7955050e84bd002432f9572857402d7f342c87cfaeaa83082"
+      }
+    }
+  },
+  "gws": {
+    "version": "0.22.5",
+    "assets": {
+      "darwin/amd64": {
+        "url": "https://github.com/googleworkspace/cli/releases/download/v0.22.5/google-workspace-cli-x86_64-apple-darwin.tar.gz",
+        "sha256": "51f9bd731404d4bba26c36e2e30dd68c56dccd1f834c01252cb0b14d6a6544b2"
+      },
+      "darwin/arm64": {
+        "url": "https://github.com/googleworkspace/cli/releases/download/v0.22.5/google-workspace-cli-aarch64-apple-darwin.tar.gz",
+        "sha256": "1d2a9ffd5bc9b2c2c4b48630daf082fad13d9e57d741988a2c248eed562f7dac"
+      },
+      "linux/amd64": {
+        "url": "https://github.com/googleworkspace/cli/releases/download/v0.22.5/google-workspace-cli-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "4db473dde4b1ab872e4ff35d769b0d4af1f1a6441a605e79d5cf8ada9c87e920"
+      },
+      "linux/arm64": {
+        "url": "https://github.com/googleworkspace/cli/releases/download/v0.22.5/google-workspace-cli-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "e700fe63524932b10ec2130b47ece90aa850e66005fe52ccfc4cf8767bf9919a"
+      },
+      "windows/amd64": {
+        "url": "https://github.com/googleworkspace/cli/releases/download/v0.22.5/google-workspace-cli-x86_64-pc-windows-msvc.zip",
+        "sha256": "407705d695dc83d48b1c5f50d71b5aa64095bf6f17d5b439b2e9a373bbe67ec2"
+      }
+    }
+  },
+  "stripe": {
+    "version": "1.55.17",
+    "assets": {
+      "darwin/amd64": {
+        "url": "https://github.com/stripe/stripe-cli/releases/download/v1.55.17/stripe_1.55.17_mac-os_x86_64.tar.gz",
+        "sha256": "fa0656a8bc59e267475e430a2cfb30be214a560c54e6e3a2f48308dd806cd8fa"
+      },
+      "darwin/arm64": {
+        "url": "https://github.com/stripe/stripe-cli/releases/download/v1.55.17/stripe_1.55.17_mac-os_arm64.tar.gz",
+        "sha256": "e8b56a0c7193043fba8a46b50b2571c86fde598ecaed4b4d03d2f16ac6d05642"
+      },
+      "linux/amd64": {
+        "url": "https://github.com/stripe/stripe-cli/releases/download/v1.55.17/stripe_1.55.17_linux_x86_64.tar.gz",
+        "sha256": "70a049329a4e470948678403106b9dcef944702cb92dbe38ae3cda7d876c0bcd"
+      },
+      "linux/arm64": {
+        "url": "https://github.com/stripe/stripe-cli/releases/download/v1.55.17/stripe_1.55.17_linux_arm64.tar.gz",
+        "sha256": "6b1f854aa0f469ef3abc99b255467632b73693fd52c23652a758188787c1e091"
+      },
+      "windows/amd64": {
+        "url": "https://github.com/stripe/stripe-cli/releases/download/v1.55.17/stripe_1.55.17_windows_x86_64.zip",
+        "sha256": "96683b08db83001da9b65d2a7b6de310b8e6905e0d98d2fa437c757c591242f6"
+      }
+    }
+  },
+  "supabase": {
+    "version": "3.5.0",
+    "assets": {
+      "darwin/amd64": {
+        "url": "https://github.com/supabase/cli/releases/download/v3.5.0/supabase_3.5.0_darwin_amd64.tar.gz",
+        "sha256": "1239c00fdbaab557e09d439806494c71344e42d0c1cca2664d0e75d9d9a7881b"
+      },
+      "darwin/arm64": {
+        "url": "https://github.com/supabase/cli/releases/download/v3.5.0/supabase_3.5.0_darwin_arm64.tar.gz",
+        "sha256": "cb2a3640d496c20ad376b4a7bae709c228ef22d95bd6860c9c250f0dd35ba282"
+      },
+      "linux/amd64": {
+        "url": "https://github.com/supabase/cli/releases/download/v3.5.0/supabase_3.5.0_linux_amd64.tar.gz",
+        "sha256": "bde26c74b368a8f564e931fd2094c1549405ed62e047e42238eb8e38a9fa869c"
+      },
+      "linux/arm64": {
+        "url": "https://github.com/supabase/cli/releases/download/v3.5.0/supabase_3.5.0_linux_arm64.tar.gz",
+        "sha256": "d2f9dff3c7f26f90f886df4ea5d9c3db49a9695a4df9a43c3582542c8c5187b8"
+      },
+      "windows/amd64": {
+        "url": "https://github.com/supabase/cli/releases/download/v3.5.0/supabase_3.5.0_windows_amd64.zip",
+        "sha256": "a02d6d50ebf7462fe6bf5b2e9c602e573ac4a3d98f7c86a2eb4177544b23f284"
+      },
+      "windows/arm64": {
+        "url": "https://github.com/supabase/cli/releases/download/v3.5.0/supabase_3.5.0_windows_arm64.zip",
+        "sha256": "e77cf88b96f52b7a1559f70230bede524ed9964e4092ae3715a9cef56b27b4d8"
+      }
+    }
+  },
+  "cli-printing-press": {
+    "version": "4.36.1",
+    "assets": {
+      "darwin/amd64": {
+        "url": "https://github.com/mvanhorn/cli-printing-press/releases/download/v4.36.1/cli-printing-press_darwin_amd64.tar.gz",
+        "sha256": "869a9da6730983eada7d7b6e08129330f58fc9ea63cea0442ba140f6dd4c85c3"
+      },
+      "darwin/arm64": {
+        "url": "https://github.com/mvanhorn/cli-printing-press/releases/download/v4.36.1/cli-printing-press_darwin_arm64.tar.gz",
+        "sha256": "7f005326254491afc976cb3109b51b9c8b7de8d4dc4014f818f7ce05411ee7a4"
+      },
+      "linux/amd64": {
+        "url": "https://github.com/mvanhorn/cli-printing-press/releases/download/v4.36.1/cli-printing-press_linux_amd64.tar.gz",
+        "sha256": "f26c7c731da35183afc4df636634cae77de6f3d1518e8db9a820f28065b720f4"
+      },
+      "linux/arm64": {
+        "url": "https://github.com/mvanhorn/cli-printing-press/releases/download/v4.36.1/cli-printing-press_linux_arm64.tar.gz",
+        "sha256": "4d57f179fbe9c26b9cb8a9b514a1c48e6e7c1a0421b59a4ebb4e8534032687b3"
+      },
+      "windows/amd64": {
+        "url": "https://github.com/mvanhorn/cli-printing-press/releases/download/v4.36.1/cli-printing-press_windows_amd64.zip",
+        "sha256": "74a5982f6f9637847bdb0a21d95ffc221a9e27b175808942071f4cb30cfe544c"
+      },
+      "windows/arm64": {
+        "url": "https://github.com/mvanhorn/cli-printing-press/releases/download/v4.36.1/cli-printing-press_windows_arm64.zip",
+        "sha256": "f6ae002338bf3f6d0757253ad0b6f30714c6f76f7a89c8d5b92d46f5e695c893"
+      }
+    }
+  },
+  "go": {
+    "version": "go1.27.4",
+    "assets": {
+      "darwin/amd64": {
+        "url": "https://go.dev/dl/go1.27.4.darwin-amd64.tar.gz",
+        "sha256": "2b799377704ef12db39bd254995d5c348c9cc8d86562ca817724390e56c38f43"
+      },
+      "darwin/arm64": {
+        "url": "https://go.dev/dl/go1.27.4.darwin-arm64.tar.gz",
+        "sha256": "91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4"
+      },
+      "linux/amd64": {
+        "url": "https://go.dev/dl/go1.27.4.linux-amd64.tar.gz",
+        "sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840"
+      },
+      "linux/arm64": {
+        "url": "https://go.dev/dl/go1.27.4.linux-arm64.tar.gz",
+        "sha256": "3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92"
+      },
+      "windows/amd64": {
+        "url": "https://go.dev/dl/go1.27.4.windows-amd64.zip",
+        "sha256": "178ab98950ac69ab25069307dc6ade79f3816e414cce95b4da166a115cde1e7e"
+      },
+      "windows/arm64": {
+        "url": "https://go.dev/dl/go1.27.4.windows-arm64.zip",
+        "sha256": "9e7a72565792b8ab370b37ac9ac109799237abacb39ff2f541c438b963c0cc64"
+      }
+    }
+  },
+  "rg": {
+    "version": "16.0.0",
+    "assets": {
+      "darwin/arm64": {
+        "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-apple-darwin.tar.gz",
+        "sha256": "5a145656d5067144001bfce6648767fd3254599aa736f1ffdb7fb907760b8ca1"
+      },
+      "darwin/amd64": {
+        "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-apple-darwin.tar.gz",
+        "sha256": "aa9183b0e0bfac03c5818895ad18b75001c402d230063898abfe5a58cd413caa"
+      },
+      "linux/arm64": {
+        "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-unknown-linux-musl.tar.gz",
+        "sha256": "374f1886be881e8e8683d7107278f7af1b6017fda75eb97de71f5783f42b0110"
+      },
+      "linux/amd64": {
+        "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0"
+      },
+      "windows/arm64": {
+        "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-pc-windows-msvc.zip",
+        "sha256": "3302ede09745d33ca2b287bf3c6434c54cb35c3b408a7d3a265939961add5a1a"
+      },
+      "windows/amd64": {
+        "url": "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-pc-windows-msvc.zip",
+        "sha256": "f418ae83e63046a94a7b5f3a44bf3a169f66e689164856ecee02547131c73931"
+      }
+    }
+  },
+  "jq": {
+    "version": "jq-1.8.2",
+    "assets": {
+      "darwin/arm64": {
+        "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-macos-arm64",
+        "sha256": "2d75340ba57a4b4b4c8708a21c2dc8e958a48aaa8bba13b27f77f6e4c0eca07e"
+      },
+      "darwin/amd64": {
+        "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-macos-amd64",
+        "sha256": "e94b266e3c26690550006abe63152b782280f4e14374accdf04cbde844f00bc0"
+      },
+      "linux/arm64": {
+        "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-arm64",
+        "sha256": "8b85c817833814ddca00a144c33705546355afccf0cf39b188f3cdb48b852309"
+      },
+      "linux/amd64": {
+        "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-amd64",
+        "sha256": "b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f"
+      },
+      "windows/arm64": {
+        "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-windows-arm64.exe",
+        "sha256": "083b5377392bc57cf27052b6d20a2d927770683bca844632901ff38b4b7b0ac7"
+      },
+      "windows/amd64": {
+        "url": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-windows-amd64.exe",
+        "sha256": "a6fc67fedaf9128a3309a1e2ebb8b986aeccf70122ee46d2cb4849e423f0c627"
+      }
+    }
+  }
+}

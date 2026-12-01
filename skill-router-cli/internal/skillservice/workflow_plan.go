@@ -280,10 +280,10 @@ func normalizeRequirements(req WorkflowPlanRequest) ([]WorkflowRequirement, erro
 }
 
 func PlanWorkflow(req WorkflowPlanRequest) (WorkflowPlan, error) {
-	plan, _, err := buildWorkflowPlan(req)
+	plan, _, err := buildWorkflowPlan(req, true)
 	return plan, err
 }
-func buildWorkflowPlan(req WorkflowPlanRequest) (WorkflowPlan, *WorkflowIndex, error) {
+func buildWorkflowPlan(req WorkflowPlanRequest, discover bool) (WorkflowPlan, *WorkflowIndex, error) {
 	requirements, err := normalizeRequirements(req)
 	if err != nil {
 		return WorkflowPlan{}, nil, err
@@ -292,6 +292,9 @@ func buildWorkflowPlan(req WorkflowPlanRequest) (WorkflowPlan, *WorkflowIndex, e
 	if workflowRequestHeld(req.Prompt, requirements) {
 		plan.Gaps = []string{"This task has no eligible automatic workflow."}
 		return plan, nil, nil
+	}
+	if discover && skillsShEnabled() {
+		discoverWorkflowRegistry(requirements)
 	}
 	index, err := BuildWorkflowIndex()
 	if err != nil {
@@ -313,6 +316,9 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 			lookup[a] = b
 		}
 		eligible[b.Skill] = workflowBundleEligible(b)
+		if eligible[b.Skill] && strings.HasPrefix(b.Skill, "skills-sh-") {
+			eligible[b.Skill] = registryWorkflowMatches(plan.Prompt, requirements, b)
+		}
 	}
 	taken := make(map[string]*WorkflowBundle)
 	previousActions := make(map[string]string)
@@ -578,7 +584,7 @@ var repeatPass = regexp.MustCompile(`(?i)^\s+(?:twice|two (?:times|passes)|in tw
 var joinedSkill = regexp.MustCompile("(?i)^\\s*(?:,\\s*(?:and\\s+)?|and\\s+|\\+\\s*)`?([a-z0-9][a-z0-9-]*)`?")
 
 func validatedWorkflowIndex(plan WorkflowPlan) (*WorkflowIndex, error) {
-	current, index, err := buildWorkflowPlan(plan.Request)
+	current, index, err := buildWorkflowPlan(plan.Request, false)
 	if err != nil {
 		return nil, err
 	}

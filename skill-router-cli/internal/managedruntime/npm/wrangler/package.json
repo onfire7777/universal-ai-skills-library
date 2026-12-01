@@ -1,0 +1,8 @@
+{
+  "name": "router-managed-wrangler",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "wrangler": "4.170.0"
+  }
+}

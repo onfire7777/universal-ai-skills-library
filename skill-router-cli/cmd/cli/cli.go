@@ -3,6 +3,7 @@ package cli
 
 import (
 	"errors"
+	"github.com/onfire7777/universal-ai-skills-library/skill-router-cli/internal/managedruntime"
 	"os/exec"
 
 	"github.com/spf13/cobra"
@@ -10,7 +11,7 @@ import (
 
 var Cmd = &cobra.Command{
 	Use:                "cli <executable> [--] [args...]",
-	Short:              "Run a native CLI with all its commands and flags",
+	Short:              "Run a publisher CLI, provisioning a reviewed release when needed",
 	DisableFlagParsing: true,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		if len(args) == 0 || args[0] == "--help" || args[0] == "-h" {
@@ -20,12 +21,15 @@ var Cmd = &cobra.Command{
 		if len(args) > 0 && args[0] == "--" {
 			args = args[1:]
 		}
-		native := exec.CommandContext(cmd.Context(), name, args...)
+		native, err := managedruntime.CLICommand(cmd.Context(), name, args...)
+		if err != nil {
+			return err
+		}
 		native.Stdin = cmd.InOrStdin()
 		native.Stdout = cmd.OutOrStdout()
 		native.Stderr = cmd.ErrOrStderr()
 
-		err := native.Run()
+		err = native.Run()
 		var exit *exec.ExitError
 		if errors.As(err, &exit) {
 			cmd.SilenceErrors = true

@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"github.com/onfire7777/universal-ai-skills-library/skill-router-cli/internal/accountpolicy"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -23,11 +24,12 @@ type WorkflowAsset struct {
 	Binary bool   `json:"binary,omitempty"`
 }
 type WorkflowLoad struct {
-	ID      string          `json:"id"`
-	Receipt string          `json:"receipt,omitempty"`
-	Skill   string          `json:"skill"`
-	Body    string          `json:"body,omitempty"`
-	Assets  []WorkflowAsset `json:"assets"`
+	Accounts []accountpolicy.Entry `json:"accounts,omitempty"`
+	ID       string                `json:"id"`
+	Receipt  string                `json:"receipt,omitempty"`
+	Skill    string                `json:"skill"`
+	Body     string                `json:"body,omitempty"`
+	Assets   []WorkflowAsset       `json:"assets"`
 }
 type WorkflowBlockedLoad struct {
 	ID     string `json:"id"`
@@ -46,6 +48,9 @@ type WorkflowStageLoad struct {
 func openWorkflowBundle(name string) (*os.Root, error) {
 	if !isSafeSkillLookupName(name) {
 		return nil, fmt.Errorf("invalid canonical skill name")
+	}
+	if skill, ok := cachedRegistrySkill(name); ok {
+		return os.OpenRoot(filepath.Dir(skill.Path))
 	}
 	root, err := os.OpenRoot(repoSkillsDir())
 	if err != nil {
@@ -87,6 +92,11 @@ func loadEligibleWorkflowBody(prompt, name string) (string, error) {
 				found = &list[i]
 				break
 			}
+		}
+	}
+	if found == nil {
+		if remote, ok := cachedRegistrySkill(name); ok {
+			found = &manifestSkill{Name: name, Description: remote.Description}
 		}
 	}
 	if found == nil {
@@ -252,6 +262,13 @@ func readWorkflowContribution(c WorkflowContribution, b *WorkflowBundle, manifes
 	}
 	slices.SortFunc(result.Assets, func(a, b WorkflowAsset) int { return strings.Compare(a.File, b.File) })
 	if !manifest {
+		var instructions strings.Builder
+		instructions.WriteString(result.Body)
+		for _, asset := range result.Assets {
+			instructions.WriteByte('\n')
+			instructions.WriteString(asset.Body)
+		}
+		result.Accounts = skillAccounts(c.Skill, c.Source, instructions.String())
 		result.Receipt = workflowLoadReceipt(c, result)
 	}
 	return result, nil

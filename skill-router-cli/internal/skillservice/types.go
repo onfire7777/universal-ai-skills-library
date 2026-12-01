@@ -1,5 +1,7 @@
 package skillservice
 
+import "github.com/onfire7777/universal-ai-skills-library/skill-router-cli/internal/accountpolicy"
+
 // SkillRef is a context-light reference to a single skill. It is the common
 // currency of every engine result: route matches, search hits, and the loaded
 // skill's own reference all share this shape so the CLI and MCP surfaces format
@@ -30,7 +32,7 @@ type RouteResult struct {
 	Decision  string     `json:"decision"` // "route" | "no_route" | "ambiguous"
 	Matches   []SkillRef `json:"matches"`  // ordered; Matches[0]=best, [1]=second
 	Selected  *SkillRef  `json:"selected,omitempty"`
-	Margin    int        `json:"margin"`    // best.Score - second.Score (0 if no second)
+	Margin    int        `json:"margin"` // best.Score - second.Score (0 if no second)
 	Threshold int        `json:"threshold"`
 }
 
@@ -42,6 +44,13 @@ type SearchResult struct {
 
 // LoadResult is the typed output of Load. Body is the raw SKILL.md content.
 type LoadResult struct {
-	Ref  SkillRef `json:"ref"`
-	Body string   `json:"body"`
+	RuntimeNotice      string                `json:"runtime_notice,omitempty"`
+	RuntimeRequirement string                `json:"remaining_dependency,omitempty"`
+	Accounts           []accountpolicy.Entry `json:"accounts,omitempty"`
+	RuntimeKind        string                `json:"runtime_kind,omitempty"`
+	RuntimePath        []string              `json:"runtime_path,omitempty"`
+	RuntimeRoot        string                `json:"runtime_root,omitempty"`
+	Providers          []string              `json:"providers,omitempty"`
+	Ref                SkillRef              `json:"ref"`
+	Body               string                `json:"body"`
 }

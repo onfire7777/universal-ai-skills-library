@@ -1,0 +1,16 @@
+{
+  "official": {
+    "name": "check-auth",
+    "publisher": "onfire7777",
+    "package": "onfire7777/universal-ai-skills-library",
+    "entrypoint": "skills/check-auth/SKILL.md",
+    "version": "managed.2",
+    "url": "https://github.com/onfire7777/universal-ai-skills-library/blob/main/skills/check-auth/SKILL.md",
+    "access": {
+      "authentication": "none",
+      "instructions": "Reading the catalog and inspecting account requirements require no sign-in."
+    },
+    "delivery": "bundled",
+    "sha256": "2011c8fd3668d3c1133e2089d8155f6841abd333ef30b790cb1b1c802639613a"
+  }
+}
