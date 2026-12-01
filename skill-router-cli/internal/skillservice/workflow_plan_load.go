@@ -24,6 +24,7 @@ type WorkflowAsset struct {
 	Binary bool   `json:"binary,omitempty"`
 }
 type WorkflowLoad struct {
+	Elements []string              `json:"elements,omitempty"`
 	Accounts []accountpolicy.Entry `json:"accounts,omitempty"`
 	ID       string                `json:"id"`
 	Receipt  string                `json:"receipt,omitempty"`
@@ -188,6 +189,9 @@ func hydrateContribution(c WorkflowContribution, b *WorkflowBundle) (WorkflowLoa
 
 func readWorkflowContribution(c WorkflowContribution, b *WorkflowBundle, manifest bool) (WorkflowLoad, error) {
 	result := WorkflowLoad{ID: c.ID, Skill: c.Skill, Assets: []WorkflowAsset{}}
+	for _, e := range c.Elements {
+		result.Elements = append(result.Elements, workflowElementAddress(e))
+	}
 	root, err := openWorkflowBundle(c.Skill)
 	if err != nil {
 		return result, err

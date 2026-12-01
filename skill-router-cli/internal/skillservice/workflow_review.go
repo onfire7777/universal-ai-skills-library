@@ -214,7 +214,7 @@ func reviewCurrentWorkflow(req WorkflowReviewRequest) (WorkflowReview, error) {
 		}
 		if len(r.Elements) == 0 {
 			if len(elements) != 1 {
-				return WorkflowReview{}, fmt.Errorf("contribution %s: identify each element to which the evidence applies", r.Contribution)
+				return WorkflowReview{}, fmt.Errorf("contribution %s: identify each element to which the evidence applies in records[].elements using the address strings returned by workflow_load", r.Contribution)
 			}
 			for key := range elements {
 				r.Elements = []string{key}
