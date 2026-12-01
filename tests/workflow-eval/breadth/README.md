@@ -10,6 +10,8 @@ SKILL_ROUTER_BIN=/path/to/skill-router python3 tests/workflow-eval/breadth/evalu
 
 Use `--output /tmp/workflow-breadth.json` for case-level results and exact evidence locations. Use `--case diagram` to inspect one case. Use `--baseline /path/to/previous/skill-router --baseline-repo /path/to/previous/checkout` to compare against a frozen release on its matching corpus. A repeated local run can reuse `--cache /tmp/workflow-breadth-cache`. The evaluator keeps one MCP process per binary and evaluates three input modes. Frozen-version comparisons use natural and structured inputs, which are shared by the reference version.
 
+The release check also runs three separate plain-language cases for a six-frame customer storyboard, a weighted decision matrix, and a customer journey map. Their results appear in `current.transferCases`. The 55-requirement totals use the original 24 cases.
+
 ## What the scores mean
 
 - **Natural prompt coverage** counts registered requirements supported by a section selected for a matching stage in the original user request.
@@ -20,7 +22,7 @@ Use `--output /tmp/workflow-breadth.json` for case-level results and exact evide
 - **Catalog gaps** earn credit for an explicit gap with no substitute contribution, or newly available source evidence meeting the registered technical criterion.
 - **Deep completion** requires coverage of every requirement and methods assigned across at least three separate stages on a four-operation task.
 
-Use `--gate` for the maintained release gate. The floors in `acceptance.json` require at least 16 of the 18 single-family workflows to have a grounded operation, two of four deep workflows to cover all operations over multiple executable stages, and the two diagnostic gap cases to receive appropriate handling. Each mode must ground at least half of its contributions. The per-mode recall floors are 33, 36 and 39 of 55 positively sourced needs, respectively. Natural and structured results must also retain the aggregate coverage and precision of the frozen reference. `baseline.json` includes the immutable source commit, binary and manifest fingerprints, requirement-level results and unexpected selections.
+Use `--gate` for the maintained release gate. The plain-language release gate requires all 55 source-backed needs, all 18 single-family cases, and all four deep workflows. Structured and faceted requests must cover at least 36 and 39 needs respectively, 16 families, and two complete deep workflows. Every mode must handle both catalog gaps and ground at least half of its selected contributions. Natural and structured results must also retain the aggregate coverage and precision of the frozen reference. `baseline.json` includes the immutable source commit, binary and manifest fingerprints, requirement-level results and unexpected selections.
 
 The source predicates recognize specified techniques and equivalents, and have finite coverage. The email layout witness, for example, describes a centered table layout in its frontmatter and a centered single-column layout in its workflow. A correctly rendered table can use different syntax from the registered patterns. Slide layouts and catalog CSVs may also reuse those terms. The frozen Word structured result also credits a web viewport inspection method for its render requirement. Its two Word-native layout methods have direct DOCX evidence. Use the reported source ranges to check whether the technique actually operates on the requested artifact.
 

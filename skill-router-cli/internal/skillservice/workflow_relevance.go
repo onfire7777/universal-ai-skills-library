@@ -241,6 +241,9 @@ func sourceRequiresDifferentMedium(idx *WorkflowIndex, r WorkflowRequirement, b 
 			return false
 		}
 	}
+	if differentNativeFileCheck(idx, r, b, c, formats) {
+		return true
+	}
 	for _, medium := range methodMedia {
 		if !medium.scope.MatchString(positiveDescription(b.SourceDescription)) || medium.scope.MatchString(r.Text) || medium.procedure.MatchString(r.Text) {
 			continue

@@ -4,7 +4,8 @@ description: |
   A brand product-launch email — masthead with wordmark, hero image block,
   headline lockup with skewed-italic accent, body copy, primary CTA, and a
   specifications grid. Pure HTML email layout (centered single column, table
-  fallback). Use when the brief asks for an "email", "newsletter blast",
+  fallback). Includes inbox-ready newsletters for older mail clients with inline
+  styles. Use when the brief asks for an "email", "newsletter blast",
   "MJML", "product launch email", or "email template".
 triggers:
   - "email"
@@ -33,7 +34,17 @@ od:
 Produce a single HTML email — centered, single column, no chrome around the
 email body. Treat it like a marketing artifact: one big idea, one CTA.
 
-## Workflow
+## Send-ready HTML for legacy mail clients
+
+For an email that will be sent to subscribers, start with the [legacy launch email template](templates/legacy-launch.html). Build its single-column layout with centered presentation tables and inline CSS. The outer table fills the viewport. The inner table is fluid on small screens and an Outlook conditional table sets its desktop width. Set essential padding, colors and font fallbacks on the cells themselves. Put the headline and offer in live text so the message remains readable with images off.
+
+Preserve one primary call-to-action that describes the destination. Use an ordinary HTTPS link inside a solid-color table cell, then put a separate, visible unsubscribe link in the footer. Replace the address and links with the sender’s verified details or the email provider’s working merge fields. Escape untrusted copy and attribute values when populating the template, and check that the generated URLs point to their intended hosts.
+
+Deliver the HTML and equivalent plain-text part with the same offer and both destinations. Open the resulting message with styles and images disabled. At narrow and desktop widths, inspect reading order, text wrapping, the CTA and the footer. When Outlook or another named client is available, send to an authorized test inbox and record the client and result. Report which rendering checks you performed. [Mailchimp HTML email guidance](https://templates.mailchimp.com/getting-started/html-email-basics/)
+
+## Browser design preview
+
+The following workflow and `example.html` are for the visual prototype. Use the send-ready template above for the mailing.
 
 1. **Read the active DESIGN.md** (injected above). Email leans on the display
    font more than any other surface — pick the loudest type token in the DS
@@ -70,7 +81,7 @@ email body. Treat it like a marketing artifact: one big idea, one CTA.
    - One CTA. Accent appears at most twice (eyebrow + CTA, or headline word).
    - Looks legible on a 480px window (column reflows, type drops one step).
 
-## Output contract
+## Browser preview output
 
 Emit between `<artifact>` tags:
 

@@ -10,7 +10,7 @@ import (
 
 // Split imperative clauses but preserve noun lists, decimal points, file
 // extensions and compound actions that share their only object.
-const workflowVerbs = `use|read|review|verify|validate|check|test|inspect|confirm|measure|write|edit|fix|improve|build|create|publish|export|render|format|generate|compare|convert|analyze|analyse|summarize|summarise|add|deliver|reconcile|describe|organize|organise|transform|restore|resolve|translate|visualize|map|save|audit|document|chart|clean|matches|makes|preserve|ensure|extract|identify|rate|calculate|classify|rank|group|list|omit|report|supply|show|draw|record|derive|specify|normalize|normalise|advance|prepare|deploy|isolate|parameterize|include|rename|package|provide|produce|capture|evaluate|select|choose|run|cluster|converge`
+const workflowVerbs = `use|read|review|verify|validate|check|test|inspect|confirm|measure|write|edit|fix|improve|build|create|publish|export|render|format|generate|compare|convert|analyze|analyse|summarize|summarise|add|deliver|reconcile|describe|organize|organise|transform|restore|resolve|translate|visualize|map|save|audit|document|chart|clean|matches|makes|preserve|ensure|extract|identify|rate|calculate|classify|rank|group|insert|populate|assemble|put|list|omit|report|supply|show|draw|record|derive|specify|normalize|normalise|advance|prepare|deploy|isolate|parameterize|include|rename|package|provide|produce|capture|evaluate|select|choose|run|cluster|converge`
 
 var introductoryContext = regexp.MustCompile(`(?i)^(?:after|before|once|given|for|from|in|on|with|without|as|if|when|while|using|based on|according to)\b`)
 var afterPriorWork = regexp.MustCompile(`(?i)^(?:after|once)\b[^,]*,`)

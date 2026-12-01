@@ -65,8 +65,20 @@ FFmpeg handles the boring but critical work: splitting, trimming, concatenating,
 
 ### Extract segment by timestamp
 
+Applies when: Trim or cut an interview, recorded clip, or video to start and end timestamps using stream copy, without re-encoding the original footage.
+Inputs: A recording, the in-point, and a later out-point on the source timeline.
+Output: A shortened video containing the selected time range with the original encoded audio and video streams.
+
 ```bash
 ffmpeg -i raw.mp4 -ss 00:12:30 -to 00:15:45 -c copy segment_01.mp4
+```
+
+Use the source codec and container to determine whether a clean cut is possible at the requested in-point. Stream copying a long-GOP video can move the first decodable frame to a nearby keyframe. Inspect the beginning and end of the resulting clip; if the cut must be frame accurate, agree on a keyframe-aligned boundary or a re-encoded deliverable.
+
+Check stream codecs and duration separately on source and clip:
+
+```sh
+ffprobe -v error -show_entries format=duration:stream=index,codec_type,codec_name -of json segment_01.mp4
 ```
 
 ### Batch cut from edit decision list
@@ -101,8 +113,18 @@ ffmpeg -i raw.mp4 -vn -acodec pcm_s16le -ar 16000 audio.wav
 
 ### Normalize audio levels
 
+Applies when: Normalize dialogue, interview audio or narration in an existing video to a specified integrated loudness target measured in LUFS.
+Inputs: A video with an audio track, the requested loudness and an appropriate true-peak ceiling.
+Output: A video with adjusted speech loudness and the original encoded picture.
+
 ```bash
-ffmpeg -i segment.mp4 -af loudnorm=I=-16:TP=-1.5:LRA=11 -c:v copy normalized.mp4
+ffmpeg -i segment_01.mp4 -af loudnorm=I=-16:TP=-1.5:LRA=11 -c:v copy normalized.mp4
+```
+
+Inspect the finished audio track with a fresh measurement. In the report, read the input integrated loudness and true peak of the finished file. A short or quiet excerpt may require adjustment before it meets a specified loudness tolerance.
+
+```sh
+ffmpeg -hide_banner -i normalized.mp4 -map 0:a:0 -af loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json -f null -
 ```
 
 ## Layer 4: Programmable Composition (Remotion)

@@ -89,6 +89,9 @@ jobs:
       - name: Verify data, document and software workflows against real outputs
         run: python3 tests/workflow-eval/execution/run.py
 
+      - name: Verify historical evidence grading and legacy email delivery
+        run: python3 tests/workflow-eval/execution/research_email.py
+
       - name: Verify dashboard workflow evidence with real keyboard input
         run: node tests/workflow-eval/dashboard_e2e.mjs
 

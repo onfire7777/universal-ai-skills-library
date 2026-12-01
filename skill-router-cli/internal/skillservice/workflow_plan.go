@@ -161,8 +161,14 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 				}
 				r.Text += " (context: " + subject + ")"
 			}
-		} else if previousWork != "" && depends && (refersBack || r.Kind == "verification") && previousContext != "" && workflowContext(r.Text) == "" {
+		} else if previousWork != "" && depends && (refersBack || r.Kind == "verification") && previousContext != "" && inheritsArtifactContext(previousContext, r.Text) {
 			r.Text += " (context: " + previousContext + ")"
+		}
+		if i > 0 && r.Kind == "deliverable" && analysisReadout.MatchString(r.Text) {
+			prior := result[i-1]
+			if prior.Kind == "verification" && checkedFindings.MatchString(prior.Text) {
+				r.DependsOn = []string{prior.ID}
+			}
 		}
 		if r.Kind != "verification" {
 			previousWork = r.ID
@@ -310,12 +316,15 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 		}
 		names := requestedSkills(r, lookup)
 		scoped := retrievalRequirement(promptClauses, r)
+		scoped = describedArtifactScope(index, scoped, states)
 		methods := selectMethods(index, scoped, names, lookup, eligible)
 		methods = discoverAuthoredProcedures(index, &procedureContext, scoped, methods, lookup, eligible)
 		methods = discoverTaskDetails(index, scoped, methods, lookup, eligible)
 		methods = producerContinuations(index, scoped, methods, lookup, states)
+		methods = recoverArtifactFeatures(index, scoped, methods, eligible)
 		completeAuthoredWorkflow(index, scoped, methods, lookup)
 		methods = includeDirectObjectives(index, scoped, methods, eligible)
+		methods = includeDeclaredMethods(index, plan.Prompt, scoped, methods, eligible)
 		pinned := make(map[string][]WorkflowElement)
 		for _, ref := range r.Elements {
 			b := lookup[strings.ToLower(ref.Skill)]
@@ -509,7 +518,7 @@ func requestedSkills(r WorkflowRequirement, lookup map[string]*WorkflowBundle) [
 		n := strings.ToLower(r.Text[match[2]:match[3]])
 		if lookup[n] == nil {
 			spelling := r.Text[match[0]:match[1]]
-			if strings.HasPrefix(spelling, "$") || strings.HasPrefix(spelling, "`") || strings.Contains(n, "-") {
+			if strings.HasPrefix(spelling, "$") || strings.HasPrefix(spelling, "`") || strings.Contains(n, "-") && invocationBoundary.MatchString(r.Text[match[1]:]) {
 				names = append(names, n)
 			}
 			continue
@@ -535,6 +544,7 @@ func requestedSkills(r WorkflowRequirement, lookup map[string]*WorkflowBundle) [
 	return names
 }
 
+var invocationBoundary = regexp.MustCompile(`(?i)^\s*(?:$|[,.;:!?)]|(?:skill|workflow|to|for|and|twice|on|before|after)\b)`)
 var repeatPass = regexp.MustCompile(`(?i)^\s+(?:twice|two (?:times|passes)|in two (?:independent )?passes)\b`)
 var joinedSkill = regexp.MustCompile("(?i)^\\s*(?:,\\s*(?:and\\s+)?|and\\s+|\\+\\s*)`?([a-z0-9][a-z0-9-]*)`?")
 

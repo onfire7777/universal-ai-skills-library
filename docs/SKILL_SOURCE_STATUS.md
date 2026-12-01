@@ -14,8 +14,10 @@ upstream folder in their `.openskills.json` files.
 | Recorded source lacked a matching current skill folder | 17 |
 | No recorded GitHub import to compare | 845 |
 
+The December 1 catalog also includes the first-party presentation-handoff skill. The November 25 import comparison above covers the catalog as it stood on that date.
+
 A source freshness comparison is separate from catalog validation. The catalog
-accepts all 1,795 canonical bundles. It checks paths, script inventory, and
+accepts all 1,796 canonical bundles. It checks paths, script inventory, and
 duplicate instruction bodies. Bundles without a matching upstream snapshot
 remain maintained in this repository.
 

@@ -84,6 +84,11 @@ You must actually open and visually inspect the latest screenshots after running
 - Draw the background on the canvas itself instead of relying on CSS backgrounds.
 
 ### Text State Output (render_game_to_text)
+
+Applies when: A browser playtest needs a machine-readable text snapshot of the current canvas game state.
+Inputs: The current simulation state and a description of the coordinate system.
+Output: A JSON text view that a test can inspect before and after an action.
+
 Expose a `window.render_game_to_text` function that returns a concise JSON string representing the current game state. The text should include enough information to play the game without visuals.
 
 Minimal pattern:
@@ -104,17 +109,30 @@ Keep the payload succinct and biased toward on-screen/interactive elements. Pref
 Include a clear coordinate system note (origin and axis directions), and encode all player-relevant state: player position/velocity, active obstacles/enemies, collectibles, timers/cooldowns, score, and any mode/state flags needed to make correct decisions. Avoid large histories; only include what's currently relevant and visible.
 
 ### Time Stepping Hook
+
+Applies when: Drive a deterministic browser game clock in a playtest or advance the simulation by a known interval in milliseconds.
+Inputs: The elapsed time, a fixed simulation timestep and an isolated game state.
+Output: Reproducible state transitions after precisely controlled elapsed time.
+
 Provide a deterministic time-stepping hook so the Playwright client can advance the game in controlled increments. Expose `window.advanceTime(ms)` (or a thin wrapper that forwards to your game update loop) and have the game loop use it when present.
 The Playwright test script uses this hook to step frames deterministically during automated testing.
 
 Minimal pattern:
 ```js
+const updatesPerSecond = 60;
+let pendingTicks = 0;
 window.advanceTime = (ms) => {
-  const steps = Math.max(1, Math.round(ms / (1000 / 60)));
-  for (let i = 0; i < steps; i++) update(1 / 60);
+  if (!Number.isFinite(ms) || ms < 0) throw new RangeError("Expected nonnegative milliseconds");
+  pendingTicks += ms * updatesPerSecond;
+  while (pendingTicks >= 1000) {
+    update(1 / updatesPerSecond);
+    pendingTicks -= 1000;
+  }
   render();
 };
 ```
+
+In test mode, make this hook the only simulation clock. With identical initial state and inputs, advancing by 50 ms and by five consecutive 10 ms increments should produce the same text state. A zero-length interval should leave it unchanged. Reset `pendingTicks` when resetting the test scenario.
 
 ### Fullscreen Toggle
 - Use a single key (prefer `f`) to toggle fullscreen on/off.
