@@ -107,7 +107,7 @@ func validateWorkflowRecord(r WorkflowRecord) error {
 				hasPass = true
 			case "failed":
 				if r.Status == "verified" {
-					return fmt.Errorf("a failing check cannot verify a contribution")
+					return fmt.Errorf("a failing check cannot verify a contribution: report the outcome of the linked criterion. If a pre-fix test failed for the expected assertion, describe that raw failure in observation and mark the expected-red criterion passed. Keep unexpected failures failed")
 				}
 			default:
 				return fmt.Errorf("test evidence requires a passed or failed outcome")
