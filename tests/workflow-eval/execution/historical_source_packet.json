@@ -1,0 +1,67 @@
+{
+  "claim": "Most delegates signed the surviving engrossed Declaration of Independence on July 4, 1776.",
+  "sourceNotes": {
+    "JEF": "The Yale Avalon Project provides a transcription of Jefferson’s autobiography.",
+    "J19": "The Library of Congress guide identifies the dated journal scan. The National Archives transcribes the quoted words.",
+    "A02": "The same archive page transcribes the journal’s August 2 entry.",
+    "MCK": "The New York Public Library holds the letter. The Descendants of the Signers publishes a transcription at https://www.dsdi1776.com/signer/thomas-mckean/.",
+    "NAR": "This unsigned editorial summary cites the same congressional record as J19 and A02."
+  },
+  "records": [
+    {
+      "id": "JEF",
+      "author": "Thomas Jefferson, Autobiography",
+      "date": "1821",
+      "kind": "primary",
+      "family": "jefferson",
+      "url": "https://avalon.law.yale.edu/19th_century/jeffauto.asp",
+      "locator": "Account of congressional debate, July 2–4, 1776",
+      "excerpt": "signed by every member present except Mr. Dickinson",
+      "observation": "Jefferson recalls near-unanimous signatures on the last evening of debate."
+    },
+    {
+      "id": "J19",
+      "author": "Continental Congress, Journal",
+      "date": "1776-07-19",
+      "kind": "primary",
+      "family": "congress-journal",
+      "url": "https://www.loc.gov/resource/llscdam.lljc005/?sp=175&st=image",
+      "locator": "Entry for July 19; order to engross",
+      "excerpt": "fairly engrossed on parchment",
+      "observation": "The July 19 order calls for engrossment and subsequent signatures."
+    },
+    {
+      "id": "A02",
+      "author": "Continental Congress, Journal",
+      "date": "1776-08-02",
+      "kind": "primary",
+      "family": "congress-journal",
+      "url": "https://www.loc.gov/resource/llscdam.lljc005/?sp=211&st=image",
+      "locator": "Entry for August 2; signing of the engrossed copy",
+      "excerpt": "being engrossed and compared at the table was signed",
+      "observation": "The August 2 entry records the signing of the engrossed document."
+    },
+    {
+      "id": "MCK",
+      "author": "Thomas McKean, letter to Alexander J. Dallas",
+      "date": "1796-09-26",
+      "kind": "primary",
+      "family": "mckean",
+      "url": "https://old-digitalcollections.nypl.org/items/ba0a2b02-edec-b0df-e040-e00a18062abc",
+      "locator": "McKean on his own signature; transcribed passage in the linked source note",
+      "excerpt": "signed the declaration after it had been engrossed on parchment",
+      "observation": "McKean distinguishes his July 4 vote from signing after engrossment."
+    },
+    {
+      "id": "NAR",
+      "author": "National Archives, How Was it Made?",
+      "date": "modern interpretation",
+      "kind": "secondary",
+      "family": "congress-journal",
+      "url": "https://www.archives.gov/founding-docs/declaration/how-was-it-made",
+      "locator": "Creating the Parchment Declaration and Signing the Declaration",
+      "excerpt": "",
+      "observation": "The archive places the order on July 19 and the signing on August 2, citing the journal."
+    }
+  ]
+}

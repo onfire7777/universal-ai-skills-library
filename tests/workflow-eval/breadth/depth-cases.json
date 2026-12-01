@@ -1,0 +1,751 @@
+[
+  {
+    "id": "museum-opening-records",
+    "family": "Historical source criticism",
+    "prompt": "Our museum label says the public library opened the day the council approved it. First turn that story into a historical question that distinguishes the vote from the actual opening. Then build a dated evidence map from the minutes, the newspaper and the later memoir, showing which accounts rely on the same original. Next weigh those competing records and explain which witness could really know the opening date. Finally say how confident the museum can be and identify the missing record that would settle the date.",
+    "requirements": [
+      {
+        "id": "proposition",
+        "text": "Distinguish authorization from performance in a testable historical proposition.",
+        "kind": "prerequisite",
+        "stage": "question|vote|approv|actual opening",
+        "source": [
+          [
+            "testable proposition",
+            "adoption",
+            "implementation"
+          ]
+        ],
+        "witness": "deep-research/SKILL.md"
+      },
+      {
+        "id": "lineage",
+        "text": "Record dated source locators and keep derivative accounts in the same source family.",
+        "kind": "deliverable",
+        "stage": "evidence map|minutes|newspaper|memoir|rely",
+        "source": [
+          [
+            "passage|dated entry",
+            "same document|source family",
+            "independent corroboration"
+          ]
+        ],
+        "witness": "deep-research/SKILL.md"
+      },
+      {
+        "id": "weigh",
+        "text": "Weigh competing accounts by access to the event, timing, and independence.",
+        "kind": "deliverable",
+        "stage": "weigh|witness|competing",
+        "source": [
+          [
+            "access to the event",
+            "proximity in time",
+            "independen"
+          ]
+        ],
+        "witness": "deep-research/SKILL.md"
+      },
+      {
+        "id": "uncertainty",
+        "text": "State the level of confidence and what additional evidence would resolve the open date.",
+        "kind": "verification",
+        "stage": "confident|missing record|settle",
+        "source": [
+          [
+            "missing record",
+            "next record",
+            "confidence level"
+          ]
+        ],
+        "witness": "deep-research/SKILL.md"
+      }
+    ],
+    "nearMiss": {
+      "description": "Visual appearance or sales advice supplies no historical method.",
+      "candidate": "impeccable|image.to.code|sales.pitch"
+    },
+    "handoffs": [
+      [
+        "proposition",
+        "lineage"
+      ],
+      [
+        "lineage",
+        "weigh"
+      ],
+      [
+        "weigh",
+        "uncertainty"
+      ]
+    ]
+  },
+  {
+    "id": "lending-library-mailing",
+    "family": "Subscriber email delivery",
+    "prompt": "Make a newsletter announcing a new lending desk. First lay out the approved copy in a single column for older Outlook inboxes. Then give members one booking button and a working unsubscribe link at the bottom. Once those destinations are in place, write a plain-text version with the same offer and both links. Finally check the message on a narrow screen and a desktop with images switched off, and tell me which inbox or local preview you actually tested.",
+    "requirements": [
+      {
+        "id": "inbox",
+        "text": "Use a fluid centered layout and a fixed-width Outlook fallback.",
+        "kind": "deliverable",
+        "stage": "single column|older Outlook|lay out",
+        "source": [
+          [
+            "presentation tables",
+            "conditional table",
+            "fluid"
+          ]
+        ],
+        "witness": "email-marketing/SKILL.md"
+      },
+      {
+        "id": "destinations",
+        "text": "Create one visible, working CTA and a separate footer opt-out.",
+        "kind": "deliverable",
+        "stage": "booking button|unsubscribe|destinations are in place",
+        "source": [
+          [
+            "button",
+            "HTTPS link",
+            "opt out|unsubscribe"
+          ]
+        ],
+        "witness": "email-marketing/SKILL.md"
+      },
+      {
+        "id": "alternative",
+        "text": "Deliver a matching plain-text body with both action and opt-out destinations.",
+        "kind": "deliverable",
+        "stage": "plain.text version|same offer",
+        "source": [
+          [
+            "plain.text part",
+            "same offer",
+            "both destinations"
+          ]
+        ],
+        "witness": "email-marketing/SKILL.md"
+      },
+      {
+        "id": "preview",
+        "text": "Verify responsive widths and blocked images, identifying what client was actually checked.",
+        "kind": "verification",
+        "stage": "check the message|narrow screen|images switched off",
+        "source": [
+          [
+            "narrow and desktop widths",
+            "styles and images disabled",
+            "record the client|rendering checks"
+          ]
+        ],
+        "witness": "email-marketing/SKILL.md"
+      }
+    ],
+    "nearMiss": {
+      "description": "Campaign strategy or a website layout cannot establish inbox rendering.",
+      "candidate": "image.to.code|landing.page|newsletter.strategy|^launch/"
+    },
+    "handoffs": [
+      [
+        "inbox",
+        "destinations"
+      ],
+      [
+        "destinations",
+        "alternative"
+      ],
+      [
+        "alternative",
+        "preview"
+      ]
+    ]
+  },
+  {
+    "id": "tracked-word-policy",
+    "family": "Word editorial production",
+    "prompt": "Please revise the supplied Word handbook. First locate the sentence that is split across several formatted runs in the .docx. Then change the sentence as a tracked edit that keeps the reviewer name. Next attach a Word comment to the exact wording that still needs the editor’s decision. Before handing the revised file back, validate the tracked edits against the original Word document and render the revised pages for a visual proof.",
+    "requirements": [
+      {
+        "id": "find",
+        "text": "Coalesce compatible Word runs so split text can be located without losing formatting.",
+        "kind": "prerequisite",
+        "stage": "formatted runs|locate the sentence",
+        "source": [
+          [
+            "merge_runs[.]py",
+            "fragmented runs|identically.formatted runs"
+          ]
+        ],
+        "witness": "docx/SKILL.md"
+      },
+      {
+        "id": "redline",
+        "text": "Write tracked replacement text retaining revision author metadata.",
+        "kind": "deliverable",
+        "stage": "change the sentence|tracked (?:edit|replacement).*reviewer",
+        "source": [
+          [
+            "w:ins",
+            "w:del",
+            "w:author"
+          ]
+        ],
+        "witness": "docx/SKILL.md"
+      },
+      {
+        "id": "anchor",
+        "text": "Anchor a Word comment to the specific edited text using range markers and a reference.",
+        "kind": "deliverable",
+        "stage": "comment|exact wording",
+        "source": [
+          [
+            "commentRangeStart",
+            "commentRangeEnd",
+            "commentReference"
+          ]
+        ],
+        "witness": "docx/SKILL.md"
+      },
+      {
+        "id": "validate",
+        "text": "Validate the redline against the original and identify untracked edits.",
+        "kind": "verification",
+        "stage": "validate|against the original",
+        "source": [
+          [
+            "--author",
+            "--original",
+            "any text you changed|every edit is tracked"
+          ]
+        ],
+        "witness": "docx/SKILL.md"
+      },
+      {
+        "id": "proof",
+        "text": "Render the revised Word file and inspect images of the pages.",
+        "kind": "verification",
+        "stage": "render|visual proof",
+        "source": [
+          [
+            "convert-to pdf",
+            "pdftoppm",
+            "Read the images|look at it"
+          ]
+        ],
+        "witness": "docx/SKILL.md"
+      }
+    ],
+    "nearMiss": {
+      "description": "Website or slide QA does not validate WordprocessingML.",
+      "candidate": "website.qa|slide.*design|image.to.code|^pdf/"
+    },
+    "handoffs": [
+      [
+        "find",
+        "redline"
+      ],
+      [
+        "redline",
+        "anchor"
+      ],
+      [
+        "redline",
+        "validate"
+      ],
+      [
+        "anchor",
+        "proof"
+      ]
+    ]
+  },
+  {
+    "id": "visitor-trends",
+    "family": "Accessible longitudinal data visualization",
+    "prompt": "Prepare a chart of visitor trends from our daily-count CSV, which already has a month column. First check the data for missing values and duplicate rows. From the cleaned rows, calculate the mean daily count for each month. Then plot those monthly means as a D3 line chart against a time axis. Review the finished chart for colorblind readers and write alt text that explains the trend.",
+    "requirements": [
+      {
+        "id": "clean",
+        "kind": "prerequisite",
+        "text": "Audit missing data and duplicate rows before aggregation.",
+        "stage": "missing|duplicate|clean",
+        "source": [
+          [
+            "isnull\\(\\)|isna\\(\\)|missing values",
+            "duplicated\\(|drop_duplicates\\(|duplicate rows"
+          ]
+        ],
+        "witness": "data-analyst-engine/SKILL.md"
+      },
+      {
+        "id": "aggregate",
+        "kind": "deliverable",
+        "text": "Calculate grouped means from the cleaned daily counts.",
+        "stage": "mean|aggregat|group|daily count for each month",
+        "source": [
+          [
+            "groupby\\(",
+            "\\.mean\\(|[\\x22\\x27]mean[\\x22\\x27]"
+          ],
+          [
+            "AVG\\(",
+            "GROUP BY"
+          ]
+        ],
+        "witness": "data-analyst-engine/SKILL.md"
+      },
+      {
+        "id": "chart",
+        "kind": "deliverable",
+        "text": "Draw the monthly means with a temporal scale and line generator in D3.",
+        "stage": "D3|line chart|plot",
+        "source": [
+          [
+            "d3\\.scale(?:Time|Utc)\\(",
+            "d3\\.line\\("
+          ]
+        ],
+        "witness": "d3-visualization/resources/common-patterns.md"
+      },
+      {
+        "id": "access",
+        "kind": "verification",
+        "text": "Inspect chart accessibility with non-color differentiation and an informative text alternative.",
+        "stage": "colorblind|alt text|accessib",
+        "source": [
+          [
+            "alt text|text alternative",
+            "colorblind|colo[u]?r.blind|patterns in addition to color"
+          ]
+        ],
+        "witness": "visualization-choice-reporting/SKILL.md"
+      }
+    ],
+    "handoffs": [
+      [
+        "clean",
+        "aggregate"
+      ],
+      [
+        "aggregate",
+        "chart"
+      ],
+      [
+        "chart",
+        "access"
+      ]
+    ],
+    "nearMiss": {
+      "description": "Generic presentation theme without chart data or accessible marks",
+      "candidate": "slide-theme"
+    }
+  },
+  {
+    "id": "api-client-release",
+    "family": "API contract to typed client and continuous integration",
+    "prompt": "We need a TypeScript client for our inventory service. Write the OpenAPI definition for looking up an item by ID, with JSON responses for success and not found. Lint that specification so the contract errors surface. Then generate a Fetch-based TypeScript client from the validated definition. Once that client is generated, run its tests on pull requests using a Node version matrix in GitHub Actions.",
+    "requirements": [
+      {
+        "id": "contract",
+        "kind": "deliverable",
+        "text": "Define a GET-by-ID operation with distinct success and not-found JSON responses.",
+        "stage": "OpenAPI|lookup|looking up|success|not found",
+        "source": [
+          [
+            "get:",
+            "operationId:",
+            "200",
+            "application/json",
+            "404|NotFound"
+          ]
+        ],
+        "witness": "openapi-spec-generation/SKILL.md"
+      },
+      {
+        "id": "lint",
+        "kind": "verification",
+        "text": "Lint the authored OpenAPI schema for contract errors.",
+        "stage": "lint|contract errors",
+        "source": [
+          [
+            "spectral lint|redocly lint",
+            "openapi\\.(?:yaml|yml|json)"
+          ]
+        ],
+        "witness": "openapi-spec-generation/SKILL.md"
+      },
+      {
+        "id": "generate",
+        "kind": "deliverable",
+        "text": "Generate the TypeScript Fetch client from the validated specification.",
+        "stage": "generate|Fetch.based|TypeScript client",
+        "source": [
+          [
+            "openapi.generator(?:.cli)? generate",
+            "typescript-fetch",
+            "\\s-i\\s+"
+          ]
+        ],
+        "witness": "openapi-spec-generation/SKILL.md"
+      },
+      {
+        "id": "matrix",
+        "kind": "verification",
+        "text": "Run the generated Node client test suite over a GitHub Actions version matrix on pull requests.",
+        "stage": "pull requests?|matrix|GitHub Actions",
+        "source": [
+          [
+            "pull_request",
+            "matrix:",
+            "node-version",
+            "npm (?:run )?test"
+          ]
+        ],
+        "witness": "github-actions-templates/SKILL.md"
+      }
+    ],
+    "handoffs": [
+      [
+        "contract",
+        "lint"
+      ],
+      [
+        "lint",
+        "generate"
+      ],
+      [
+        "generate",
+        "matrix"
+      ]
+    ],
+    "nearMiss": {
+      "description": "Generated server skeleton without a TypeScript Fetch client",
+      "candidate": "server-stub"
+    }
+  },
+  {
+    "id": "postgres-live-index",
+    "family": "PostgreSQL plan-guided online index migration",
+    "prompt": "Order history is slow in PostgreSQL when we filter by customer and look for orders after a date. Capture the original execution plan with actual timings and buffer usage. Use that plan to design a composite index with the equality filter before the date range. Then build that index without blocking incoming writes. After the build, rerun the query plan and compare the scan type and actual time with the baseline.",
+    "requirements": [
+      {
+        "id": "baseline",
+        "kind": "prerequisite",
+        "text": "Capture actual execution statistics and buffer use for the original PostgreSQL query.",
+        "stage": "original|baseline|buffer|timings",
+        "source": [
+          [
+            "EXPLAIN\\s*\\([^)]*ANALYZE[^)]*BUFFERS"
+          ]
+        ],
+        "witness": "sql-optimization-patterns/SKILL.md"
+      },
+      {
+        "id": "design",
+        "kind": "deliverable",
+        "text": "Design a composite index placing equality before the range predicate.",
+        "stage": "composite|equality|date range|design.*index",
+        "source": [
+          [
+            "composite|multi.column",
+            "leftmost|leading",
+            "WHERE a\\s*=\\s*\\?.{0,25}b\\s*>|equality.{0,100}range"
+          ]
+        ],
+        "witness": "postgresql-table-design/SKILL.md"
+      },
+      {
+        "id": "online",
+        "kind": "deliverable",
+        "text": "Build the index concurrently and respect the PostgreSQL transaction restriction.",
+        "stage": "without blocking|build that index|concurrent|incoming writes",
+        "source": [
+          [
+            "CREATE (?:UNIQUE )?INDEX CONCURRENTLY",
+            "cannot|can.t|outside|non.transaction",
+            "transaction"
+          ]
+        ],
+        "witness": "postgresql-table-design/SKILL.md"
+      },
+      {
+        "id": "compare",
+        "kind": "verification",
+        "text": "Compare the completed plan to baseline by scan strategy and actual execution time.",
+        "stage": "rerun|compare the scan|scan type|actual time",
+        "source": [
+          [
+            "Seq(?:uential)? Scan",
+            "Index(?: Only)? Scan",
+            "Actual Time|Actual Execution Time|Execution Time"
+          ]
+        ],
+        "witness": "sql-optimization-patterns/SKILL.md"
+      }
+    ],
+    "handoffs": [
+      [
+        "baseline",
+        "design"
+      ],
+      [
+        "design",
+        "online"
+      ],
+      [
+        "online",
+        "compare"
+      ]
+    ],
+    "nearMiss": {
+      "description": "Materialized-view refresh without concurrent index construction",
+      "candidate": "materialized-view-refresh"
+    }
+  },
+  {
+    "id": "narrative-presentation-handoff",
+    "family": "Narrative presentation production",
+    "prompt": "Storyboard a customer’s first week using a library booking app in six panels, from the initial problem to the breakthrough. Then turn those panels into an editable PowerPoint deck with speaker notes. Next revise only slide three’s presenter notes with the approved librarian quote. Finally render the finished deck and inspect the thumbnails for clipped titles.",
+    "requirements": [
+      {
+        "id": "narrative",
+        "kind": "deliverable",
+        "text": "Produce a six-frame arc with an observable breakthrough and changed end state.",
+        "stage": "storyboard|six panels",
+        "source": [
+          [
+            "Frame 1",
+            "Frame 5",
+            "Frame 6",
+            "breakthrough|Aha"
+          ]
+        ],
+        "witness": "storyboard/SKILL.md"
+      },
+      {
+        "id": "native",
+        "kind": "deliverable",
+        "text": "Produce an editable PowerPoint file with presenter notes from the ordered scenes.",
+        "stage": "editable PowerPoint|turn those panels",
+        "source": [
+          [
+            "deck\\.py create",
+            "notes_text_frame",
+            "editable|placeholders"
+          ]
+        ],
+        "witness": "presentation-handoff/SKILL.md"
+      },
+      {
+        "id": "update",
+        "kind": "deliverable",
+        "text": "Change only the approved notes body for slide three and retain neighboring notes.",
+        "stage": "revise only|approved librarian quote",
+        "source": [
+          [
+            "notes relationship",
+            "notes body",
+            "reopens|compare the notes"
+          ]
+        ],
+        "witness": "presentation-handoff/SKILL.md"
+      },
+      {
+        "id": "tiles",
+        "kind": "verification",
+        "text": "Render the native deck to per-slide images and inspect the text edges for clipping.",
+        "stage": "render the finished deck|inspect the thumbnails",
+        "source": [
+          [
+            "one image per slide",
+            "full.size PNG",
+            "clipping|clipped"
+          ]
+        ],
+        "witness": "presentation-handoff/SKILL.md"
+      }
+    ],
+    "nearMiss": {
+      "candidate": "imagegen-frontend-mobile|motion-frames",
+      "description": "Mobile mockups or motion-frame interpolation without a native editable narrative deck."
+    },
+    "handoffs": [
+      [
+        "narrative",
+        "native"
+      ],
+      [
+        "native",
+        "update"
+      ],
+      [
+        "update",
+        "tiles"
+      ]
+    ]
+  },
+  {
+    "id": "radio-interview-master",
+    "family": "Audiovisual postproduction",
+    "prompt": "Cut two timestamped excerpts from an interview video without re-encoding. Then concatenate the two segments in editorial order for a station preview. Normalize the assembled video’s narration to -16 LUFS while keeping the picture unchanged. Finally measure the finished audio track independently and read its integrated loudness and true peak.",
+    "requirements": [
+      {
+        "id": "excerpts",
+        "kind": "deliverable",
+        "text": "Produce two video excerpts by their in/out timestamps without recompression.",
+        "stage": "cut two|timestamped excerpts",
+        "source": [
+          [
+            "ffmpeg[^\\n]*-ss\\s+",
+            "-to\\s+",
+            "-c copy"
+          ]
+        ],
+        "witness": "video-editing/SKILL.md"
+      },
+      {
+        "id": "assembly",
+        "kind": "deliverable",
+        "text": "Assemble both clips from an ordered file list with the concat demuxer.",
+        "stage": "concatenate|editorial order",
+        "source": [
+          [
+            "-f concat",
+            "-i concat\\.txt",
+            "-c copy assembled\\.mp4"
+          ]
+        ],
+        "witness": "video-editing/SKILL.md"
+      },
+      {
+        "id": "gain",
+        "kind": "deliverable",
+        "text": "Adjust video dialogue loudness to -16 LUFS without re-encoding picture.",
+        "stage": "normalize|narration",
+        "source": [
+          [
+            "ffmpeg",
+            "loudnorm=I=-16",
+            "-c:v copy"
+          ]
+        ],
+        "witness": "video-editing/SKILL.md"
+      },
+      {
+        "id": "meter",
+        "kind": "verification",
+        "text": "Run a fresh audio-only loudness pass on the output and read the measured input values.",
+        "stage": "measure the finished|integrated loudness and true peak",
+        "source": [
+          [
+            "-map 0:a:0",
+            "print_format=json",
+            "-f null"
+          ]
+        ],
+        "witness": "video-editing/SKILL.md"
+      }
+    ],
+    "nearMiss": {
+      "candidate": "discovery-interviews|release-it",
+      "description": "Interview research or release verification cannot assemble the timed media streams."
+    },
+    "handoffs": [
+      [
+        "excerpts",
+        "assembly"
+      ],
+      [
+        "assembly",
+        "gain"
+      ],
+      [
+        "gain",
+        "meter"
+      ]
+    ]
+  },
+  {
+    "id": "canvas-input-replay",
+    "family": "Interactive simulation QA",
+    "prompt": "Expose the player position and score in a JSON text view of our canvas puzzle game. Then drive its deterministic clock by exactly 250 milliseconds. Next replay a short right-arrow input burst in Playwright using the game’s fixed clock. Finally inspect the resulting screenshot alongside the JSON game state and review browser console errors.",
+    "requirements": [
+      {
+        "id": "snapshot",
+        "kind": "deliverable",
+        "text": "Emit a JSON view of player coordinates and score from the game’s live state.",
+        "stage": "player position|JSON text view",
+        "source": [
+          [
+            "render_game_to_text",
+            "JSON\\.stringify",
+            "player:",
+            "score:"
+          ]
+        ],
+        "witness": "develop-web-game/SKILL.md"
+      },
+      {
+        "id": "clock",
+        "kind": "deliverable",
+        "text": "Advance the game with a fixed simulation timestep and retained partial ticks.",
+        "stage": "clock|250 milliseconds",
+        "source": [
+          [
+            "pendingTicks \\+= ms",
+            "while \\(pendingTicks >= 1000\\)",
+            "update\\(1 / updatesPerSecond\\)"
+          ]
+        ],
+        "witness": "develop-web-game/SKILL.md"
+      },
+      {
+        "id": "input",
+        "kind": "deliverable",
+        "text": "Replay a timed right-arrow action burst with the browser gameplay client.",
+        "stage": "replay|right.arrow input",
+        "source": [
+          [
+            "WEB_GAME_CLIENT",
+            "--actions-file",
+            "\"right\"",
+            "\"frames\""
+          ]
+        ],
+        "witness": "develop-web-game/SKILL.md"
+      },
+      {
+        "id": "compare",
+        "kind": "verification",
+        "text": "Open the game screenshot, compare observable state, and inspect browser error logs.",
+        "stage": "inspect the resulting|review browser console errors",
+        "source": [
+          [
+            "screenshots?",
+            "render_game_to_text",
+            "console error"
+          ]
+        ],
+        "witness": "develop-web-game/SKILL.md"
+      }
+    ],
+    "nearMiss": {
+      "candidate": "canvas-design|behavioral-interview",
+      "description": "A static canvas composition or an interview cannot replay a game input burst."
+    },
+    "handoffs": [
+      [
+        "clock",
+        "input"
+      ],
+      [
+        "input",
+        "compare"
+      ],
+      [
+        "snapshot",
+        "compare"
+      ]
+    ]
+  }
+]

@@ -35,7 +35,11 @@ A `.docx` is a ZIP archive of XML files. Choose your approach by task:
 
 ## Verify the output
 
-After writing a `.docx`, render it and look at it:
+Applies when: Render finished or revised Word pages for a visual proof or inspect a document’s printed layout before handoff.
+Inputs: The final editable .docx and the fonts required for its layout.
+Output: A PDF proof, numbered page images and a record of the pages inspected.
+
+1. Render the revised document from its own working directory. Use a copy if the original package must remain byte-for-byte intact. The first command removes directory entries that can cause Word to reject a file opened through a cloud co-editing service.
 
 ```bash
 zip -d output.docx '*/' >/dev/null || true   # drop the ZIP's folder entries: Word has refused a file that has them when opened through a cloud co-editing service
@@ -44,7 +48,7 @@ pdftoppm -jpeg -r 100 output.pdf page
 ls page-*.jpg   # then Read the images
 ```
 
-`pdftoppm` zero-pads page numbers to the width of the page count (`page-01.jpg`…`page-12.jpg`).
+2. Open the page images in order. `pdftoppm` zero-pads page numbers to the width of the page count (`page-01.jpg`…`page-12.jpg`). Inspect the revised wording, page breaks, tables, clipped lines and empty pages. For a redline, record whether the proof displays insertions and deletions or the accepted reading. Record each affected page number. If a revision changes the layout, render the edited Word file again and compare the affected pages with the previous proof.
 
 ## Editing existing documents
 
@@ -61,7 +65,17 @@ python scripts/office/validate.py out.docx --original doc.docx   # XSD checks; -
 
 Word splits text across many `<w:r>` runs (revision ids, spell-check markers), so a phrase you can see in the document often doesn't exist as a contiguous string in the XML. `merge_runs.py` merges adjacent identically-formatted runs in `word/document.xml` without changing content or rendering; it also accepts a `.docx` directly (`python scripts/merge_runs.py doc.docx -o merged.docx`).
 
-**Tracked changes:** when redlining, validate with `--author "<the name you redlined under>"` (needs `--original`) — it reports any text you changed without a `<w:ins>`/`<w:del>` around it, which is easy to do by accident and invisible in the accepted view. Wrap runs in `<w:ins>`/`<w:del>` with `w:id`, `w:author`, `w:date` attributes. Inside `<w:del>`, the text element is `<w:delText>`, not `<w:t>`. A deleted paragraph mark (`<w:pPr><w:rPr><w:del w:id=".." w:author=".." w:date=".."/></w:rPr></w:pPr>`) means "merge this paragraph into the next" — so deleting a paragraph outright is that plus a `<w:del>` around every run. The `<w:del/>` must come before the rPr's other children; their order is schema-enforced.
+### Make a tracked edit with the reviewer’s name
+
+Applies when: Change a sentence or passage in an existing Word document as a tracked edit attributed to a specified reviewer.
+Inputs: The matched sentence and surrounding paragraph from the original Word file, the replacement wording and the reviewer name.
+Output: A revised .docx containing the original and proposed wording as named revisions, ready for comment anchoring or inspection.
+
+1. Locate the sentence in `word/document.xml`. Keep unrelated runs and their formatting. If the match is only part of a run, split off the unchanged prefix and suffix before recording the edit.
+2. Replace the matched text with two sibling revisions. Put the old run inside `<w:del>` using `<w:delText>`, and the replacement run inside `<w:ins>` using `<w:t>`. Preserve run formatting and significant boundary spaces. Set a distinct `w:id`, the supplied reviewer name as `w:author`, and the revision time as `w:date` on each wrapper.
+3. Repack the revised file and validate with `python scripts/office/validate.py revised.docx --original original.docx --author "Reviewer name"`. It reports any text you changed without wrapping it in a tracked revision. Use the revised word range when attaching a comment.
+
+A deleted paragraph mark (`<w:pPr><w:rPr><w:del w:id=".." w:author=".." w:date=".."/></w:rPr></w:pPr>`) means "merge this paragraph into the next" — so deleting a paragraph outright is that plus a `<w:del>` around every run. The `<w:del/>` must come before the rPr's other children; their order is schema-enforced.
 
 To produce a clean copy with all tracked changes accepted: `python scripts/accept_changes.py in.docx out.docx`.
 

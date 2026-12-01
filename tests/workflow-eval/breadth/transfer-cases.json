@@ -1,0 +1,118 @@
+[
+  {
+    "id": "storyboard",
+    "family": "Product storytelling",
+    "prompt": "Storyboard a customer's first experience with the scheduling feature in six frames, from the problem to the breakthrough and life after the solution.",
+    "requirements": [
+      {
+        "id": "arc",
+        "kind": "deliverable",
+        "text": "Plan the six storyboard frames and show the character's breakthrough and improved state.",
+        "stage": "storyboard|six frames",
+        "source": [
+          [
+            "Frame 1",
+            "Frame 5",
+            "Frame 6",
+            "[Bb]reakthrough|Aha"
+          ]
+        ],
+        "witness": "storyboard/SKILL.md"
+      }
+    ],
+    "nearMiss": {
+      "candidate": "motion-frames",
+      "description": "Animation frames without a customer narrative"
+    }
+  },
+  {
+    "id": "decision",
+    "family": "Operational decisions",
+    "prompt": "Compare three venue options with a weighted decision matrix. Calculate each venue's total from the criterion weights and scores.",
+    "requirements": [
+      {
+        "id": "score",
+        "kind": "deliverable",
+        "text": "Compute the weighted total for each venue option using a weighted decision matrix.",
+        "stage": "weight|matrix",
+        "source": [
+          [
+            "weighted score",
+            "sum|[×*]|multiply|multiplication"
+          ]
+        ],
+        "witness": "decision-matrix/SKILL.md"
+      }
+    ],
+    "nearMiss": {
+      "candidate": "color|spreadsheet-format",
+      "description": "Presentation of a matrix without the weighted calculation"
+    }
+  },
+  {
+    "id": "journey",
+    "family": "Service design",
+    "prompt": "Map a new customer's journey from awareness to loyalty. Document their touchpoints and emotions at each stage.",
+    "requirements": [
+      {
+        "id": "experience",
+        "kind": "deliverable",
+        "text": "Map customer touchpoints and emotions across awareness, consideration and loyalty.",
+        "stage": "customer|touchpoint|emotion|journey",
+        "source": [
+          [
+            "touchpoints?",
+            "emotions?",
+            "awareness",
+            "loyalty"
+          ]
+        ],
+        "witness": "customer-journey-map/SKILL.md"
+      }
+    ],
+    "nearMiss": {
+      "candidate": "roadmap",
+      "description": "Feature ordering without customer experience stages"
+    }
+  },
+  {
+    "id": "storyboard-follow-through",
+    "family": "Product storytelling",
+    "prompt": "Illustrate a customer’s product journey in six panels. Show what goes wrong, how the person discovers the feature and how things improve afterward.",
+    "requirements": [
+      {
+        "id": "panels",
+        "kind": "deliverable",
+        "text": "Develop the customer’s six-panel product story.",
+        "stage": "six panels|product journey",
+        "source": [
+          [
+            "Frame 1",
+            "Frame 5",
+            "Frame 6",
+            "breakthrough|Aha"
+          ]
+        ],
+        "witness": "storyboard/SKILL.md"
+      },
+      {
+        "id": "development",
+        "kind": "deliverable",
+        "text": "Depict the problem, feature discovery and outcome in the continuing narrative.",
+        "stage": "show what goes wrong|discovers the feature",
+        "source": [
+          [
+            "problem|challenge",
+            "solution|feature",
+            "improved state|life after|resolution"
+          ]
+        ],
+        "witness": "storyboard/SKILL.md"
+      }
+    ],
+    "nearMiss": {
+      "candidate": "debugging-code|ddia-systems",
+      "description": "Software failure analysis without customer narrative development"
+    }
+  }
+]

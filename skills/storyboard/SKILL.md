@@ -14,6 +14,11 @@ This is not a UI mockup—it's a storytelling tool that brings the human side of
 ## Key Concepts
 
 ### The 6-Frame Storyboard Structure
+
+Applies when: Storyboard a customer experience or feature introduction as a six-frame visual narrative, from the original problem through the breakthrough to the improved outcome.
+Inputs: A main character, a concrete obstacle, the moment the feature helps and a visible consequence.
+Output: Six ordered frames showing the customer’s actions and emotional change. Use a short caption and a visible action in each panel.
+
 Based on classic narrative arcs, the 6-frame format follows this pattern:
 
 1. **Frame 1: Main Character** — Introduce the persona and their context
@@ -22,6 +27,8 @@ Based on classic narrative arcs, the 6-frame format follows this pattern:
 4. **Frame 4: The Solution Appears** — Introduce your product/feature
 5. **Frame 5: The "Aha" Moment** — Show the user experiencing the breakthrough
 6. **Frame 6: Life After the Solution** — Illustrate the improved state
+
+Keep the same person visible across the sequence. Give them a believable way to discover the feature, such as a colleague sharing it. Show the specific behavior that improves after the breakthrough and how the final outcome differs from the first panel.
 
 ### Why This Works
 - **Emotional engagement:** Stories create empathy in ways specs can't

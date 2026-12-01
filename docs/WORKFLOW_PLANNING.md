@@ -131,3 +131,7 @@ codex mcp get universal-ai-skills
 ```
 
 After configuration changes, open a fresh Codex session. On multi-part work, Codex uses planning even when the single-skill preflight only covers one requirement. Simple work retains direct skill loading.
+
+## How multi-stage coverage is tested
+
+The release suite gives the router ordinary requests with several deliverables. It verifies the returned sections against the actual bundle files and checks which stages depend on earlier work. For example, a slide-specific speaker-note revision must consume an editable deck, and a visual check must consume the revised presentation. A video mastering request requires the measured loudness to come from the assembled and normalized track. The same check runs for editorial, research, data, software and administrative workflows. [Coverage fixtures and scoring](../tests/workflow-eval/breadth/README.md)

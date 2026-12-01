@@ -1,6 +1,6 @@
 {
   "modes": {
-    "natural": {"positiveCovered": 33, "groundedFamilies": 16, "groundedPrecision": 0.5, "gapCorrect": 2, "deepComplete": 2},
+    "natural": {"positiveCovered": 55, "groundedFamilies": 18, "groundedPrecision": 0.5, "gapCorrect": 2, "deepComplete": 4},
     "structured": {"positiveCovered": 36, "groundedFamilies": 16, "groundedPrecision": 0.5, "gapCorrect": 2, "deepComplete": 2},
     "faceted": {"positiveCovered": 39, "groundedFamilies": 16, "groundedPrecision": 0.5, "gapCorrect": 2, "deepComplete": 2}
   }

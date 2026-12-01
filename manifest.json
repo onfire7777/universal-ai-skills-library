@@ -1,5 +1,5 @@
 {
-  "version": "2.5.0",
+  "version": "2.5.1",
   "generated": "2026-11-25",
   "description": "Universal AI Skills Library manifest - machine-readable catalog of the shared skill corpus. Skill directories live under skills/ and are searched, preflight-routed, and loaded on demand through skill-router.",
   "canonical_id_policy": "Canonical skill ids are kebab-case top-level directory names. Legacy display names and old source names are aliases only.",
@@ -2551,7 +2551,11 @@
     {
       "name": "data-analyst-engine",
       "directory": "skills/data-analyst-engine",
-      "description": "Comprehensive data analysis expertise covering statistical analysis, data visualization, exploratory data analysis, hypothesis testing, machine learning, data cleaning, and data storytelling."
+      "description": "Comprehensive data analysis expertise covering statistical analysis, data visualization, exploratory data analysis, hypothesis testing, machine learning, data cleaning, and data storytelling.",
+      "has_scripts": true,
+      "scripts": [
+        "scripts/grouped_means.py"
+      ]
     },
     {
       "name": "data-feeds",
@@ -2670,7 +2674,7 @@
     {
       "name": "deep-research",
       "directory": "skills/deep-research",
-      "description": "Multi-source deep research with evidence grading and contradiction detection. Use for any question requiring thorough investigation, competitive analysis, technology evaluation, or fact-finding across multiple sources. Triggers on: 'research this', 'deep dive into', 'investigate', 'what does the evidence say', 'compare options', 'find out about', 'analyze the landscape'."
+      "description": "Multi-source deep research, historical claim verification, evidence maps, source criticism and contradiction detection. Use for any question requiring thorough investigation, competitive analysis, technology evaluation, or fact-finding across multiple sources. Triggers on: 'research this', 'deep dive into', 'investigate', 'what does the evidence say', 'compare options', 'find out about', 'analyze the landscape'."
     },
     {
       "name": "deep-research-scholarly-analysis-engine",
@@ -3378,7 +3382,7 @@
     {
       "name": "email-marketing",
       "directory": "skills/email-marketing",
-      "description": "A brand product-launch email — masthead with wordmark, hero image block, headline lockup with skewed-italic accent, body copy, primary CTA, and a specifications grid. Pure HTML email layout (centered single column, table fallback). Use when the brief asks for an \"email\", \"newsletter blast\", \"MJML\", \"product launch email\", or \"email template\"."
+      "description": "A brand product-launch email — masthead with wordmark, hero image block, headline lockup with skewed-italic accent, body copy, primary CTA, and a specifications grid. Pure HTML email layout (centered single column, table fallback). Includes inbox-ready newsletters for older mail clients with inline styles. Use when the brief asks for an \"email\", \"newsletter blast\", \"MJML\", \"product launch email\", or \"email template\"."
     },
     {
       "name": "emailable-automation",
@@ -7348,6 +7352,15 @@
       "description": "Automate Prerender tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "presentation-handoff",
+      "directory": "skills/presentation-handoff",
+      "description": "Deliver editable PowerPoint presentations (.pptx files) from approved outlines, update presenter notes in existing decks, and inspect rendered slide images for layout problems.",
+      "has_scripts": true,
+      "scripts": [
+        "scripts/deck.py"
+      ]
+    },
+    {
       "name": "press-release",
       "directory": "skills/press-release",
       "description": "Write an Amazon-style press release that defines customer value before building. Use when aligning stakeholders on a new product, feature, or strategic bet."
@@ -8911,7 +8924,8 @@
       "description": "Statistical analysis toolkit. Hypothesis tests (t-test, ANOVA, chi-square), regression, correlation, Bayesian stats, power analysis, assumption checks, APA reporting, for academic research.",
       "has_scripts": true,
       "scripts": [
-        "scripts/assumption_checks.py"
+        "scripts/assumption_checks.py",
+        "scripts/paired_change.py"
       ]
     },
     {
@@ -10657,7 +10671,7 @@
       "description": "Automate Zyte API tasks via Rube MCP (Composio). Always search tools first for current schemas."
     }
   ],
-  "total_skills": 1795,
+  "total_skills": 1796,
   "alias_count": 259,
   "routing": {
     "primary_access": "skill-router skill <name>",

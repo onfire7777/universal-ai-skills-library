@@ -88,6 +88,11 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 	if standard != "" && !firstReadsStandard {
 		result = append(result, WorkflowRequirement{Text: "Extract and apply the " + standard + " guidelines and visual identity rules", Kind: "prerequisite"})
 	}
+	contextInput := ""
+	if len(parts) > 1 && contextStatement.MatchString(parts[0]) {
+		contextInput = parts[0]
+		parts = parts[1:]
+	}
 	for i, raw := range parts {
 		p := strings.TrimSpace(raw)
 		if standard != "" && strings.HasPrefix(strings.ToLower(p), "matches ") && !strings.Contains(strings.ToLower(p), " and ") {
@@ -99,8 +104,11 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 		kind := "deliverable"
 		if i == 0 && firstReadsStandard {
 			kind = "prerequisite"
-		} else if verificationWords.MatchString(p) && !fixingTest.MatchString(p) {
+		} else if (verificationWords.MatchString(p) || renderForCheck.MatchString(p)) && !fixingTest.MatchString(p) {
 			kind = "verification"
+		}
+		if i == 0 && contextInput != "" {
+			p += " (context: " + contextInput + ")"
 		}
 		if keyboardWords.MatchString(p) && interfaceWords.MatchString(prompt) && (kind == "verification" || strings.HasPrefix(strings.ToLower(p), "makes ")) {
 			if strings.HasPrefix(strings.ToLower(p), "makes ") && len(result) > 0 {
@@ -161,8 +169,25 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 				}
 				r.Text += " (context: " + subject + ")"
 			}
-		} else if previousWork != "" && depends && (refersBack || r.Kind == "verification") && previousContext != "" && workflowContext(r.Text) == "" {
+		} else if previousWork != "" && depends && (refersBack || r.Kind == "verification") && previousContext != "" && inheritsArtifactContext(previousContext, r.Text) {
 			r.Text += " (context: " + previousContext + ")"
+		}
+		if i > 0 && r.Kind == "deliverable" && analysisReadout.MatchString(r.Text) {
+			prior := result[i-1]
+			if prior.Kind == "verification" && checkedFindings.MatchString(prior.Text) {
+				r.DependsOn = []string{prior.ID}
+			}
+		}
+		if i > 0 && consumesPrecedingStage(r.Text) {
+			prior := result[i-1]
+			r.DependsOn = []string{prior.ID}
+			r.Text = handoffContext(workflowContext(prior.Text), r.Text)
+		} else if i > 0 && len(r.DependsOn) == 0 {
+			prior := result[i-1]
+			if len(prior.DependsOn) > 0 && coordinatedHandoff(prompt, prior.Text, r.Text) {
+				r.DependsOn = slices.Clone(prior.DependsOn)
+				r.Text = handoffContext(workflowContext(prior.Text), r.Text)
+			}
 		}
 		if r.Kind != "verification" {
 			previousWork = r.ID
@@ -310,12 +335,19 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 		}
 		names := requestedSkills(r, lookup)
 		scoped := retrievalRequirement(promptClauses, r)
+		scoped, describedOwner := describedArtifactScope(index, scoped, states)
 		methods := selectMethods(index, scoped, names, lookup, eligible)
 		methods = discoverAuthoredProcedures(index, &procedureContext, scoped, methods, lookup, eligible)
 		methods = discoverTaskDetails(index, scoped, methods, lookup, eligible)
-		methods = producerContinuations(index, scoped, methods, lookup, states)
+		bindFinalAssets := refersToPriorAssets(scoped) && len(r.Facets) == 0 && len(r.Elements) == 0 && r.Selection != "explicit"
+		if !bindFinalAssets {
+			methods = producerContinuations(index, scoped, methods, lookup, states)
+		}
 		completeAuthoredWorkflow(index, scoped, methods, lookup)
 		methods = includeDirectObjectives(index, scoped, methods, eligible)
+		methods = includeDeclaredMethods(index, plan.Prompt, scoped, methods, eligible)
+		methods = keepArtifactContributions(index, describedOwner, r, methods)
+		addArtifactFeatureSections(index, scoped, methods, lookup)
 		pinned := make(map[string][]WorkflowElement)
 		for _, ref := range r.Elements {
 			b := lookup[strings.ToLower(ref.Skill)]
@@ -384,6 +416,12 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 		}
 		methods = recoverSelectedProcedures(index, scoped, methods, lookup)
 		methods = declaredExaminedSubject(index, r, methods, lookup)
+		// Compare every discovered method against the actual previous outputs
+		// before ranking. A later generic example can use the same format
+		// without integrating the files the user asked to connect.
+		if bindFinalAssets {
+			methods = producerContinuations(index, scoped, methods, lookup, states)
+		}
 		methods = relevantWorkflowMethods(index, scoped, methods, lookup)
 		methods, operationGaps := groundWorkflowOperations(index, plan.Request.Prompt, r, methods, lookup, eligible)
 		stage.Gaps = append(stage.Gaps, operationGaps...)
@@ -509,7 +547,7 @@ func requestedSkills(r WorkflowRequirement, lookup map[string]*WorkflowBundle) [
 		n := strings.ToLower(r.Text[match[2]:match[3]])
 		if lookup[n] == nil {
 			spelling := r.Text[match[0]:match[1]]
-			if strings.HasPrefix(spelling, "$") || strings.HasPrefix(spelling, "`") || strings.Contains(n, "-") {
+			if strings.HasPrefix(spelling, "$") || strings.HasPrefix(spelling, "`") || strings.Contains(n, "-") && invocationBoundary.MatchString(r.Text[match[1]:]) {
 				names = append(names, n)
 			}
 			continue
@@ -535,6 +573,7 @@ func requestedSkills(r WorkflowRequirement, lookup map[string]*WorkflowBundle) [
 	return names
 }
 
+var invocationBoundary = regexp.MustCompile(`(?i)^\s*(?:$|[,.;:!?)]|(?:skill|workflow|to|for|and|twice|on|before|after)\b)`)
 var repeatPass = regexp.MustCompile(`(?i)^\s+(?:twice|two (?:times|passes)|in two (?:independent )?passes)\b`)
 var joinedSkill = regexp.MustCompile("(?i)^\\s*(?:,\\s*(?:and\\s+)?|and\\s+|\\+\\s*)`?([a-z0-9][a-z0-9-]*)`?")
 

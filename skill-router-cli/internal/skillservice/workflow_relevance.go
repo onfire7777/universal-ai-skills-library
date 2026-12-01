@@ -11,6 +11,9 @@ import (
 // Keep explicit passes, complementary concrete details, and all required
 // facets covered by the strongest remaining providers.
 func relevantWorkflowMethods(idx *WorkflowIndex, r WorkflowRequirement, methods []WorkflowContribution, lookup map[string]*WorkflowBundle) []WorkflowContribution {
+	methods = slices.DeleteFunc(methods, func(c WorkflowContribution) bool {
+		return adapterSubjectMismatch(idx, r, c, lookup[c.Skill])
+	})
 	if len(methods) < 2 || r.Selection == "explicit" {
 		return methods
 	}
@@ -227,7 +230,7 @@ func namesDeclaredFormat(text string, b *WorkflowBundle) bool {
 // pages of a specified office document. Require both the author's scope and
 // the proposed procedure to imply a different execution medium.
 var methodMedia = []struct{ scope, procedure *regexp.Regexp }{
-	{regexp.MustCompile(`(?i)\b(frontend interfaces?|web interfaces?|websites?|web applications?|web pages?)\b`), regexp.MustCompile(`(?i)\b(viewports?|DOM elements?|browser console|browser screenshots?|responsive breakpoint|CSS selectors?)\b`)},
+	{regexp.MustCompile(`(?i)\b(frontend interfaces?|web interfaces?|websites?|web applications?|web apps?|web pages?|browser debugging|Chrome DevTools)\b`), regexp.MustCompile(`(?i)\b(viewports?|DOM elements?|browser console|browser screenshots?|navigate_page|list_pages|evaluate_script|take_snapshot|responsive breakpoint|CSS selectors?)\b`)},
 	{regexp.MustCompile(`(?i)\b(mobile apps?|mobile applications?|iOS screens?|Android apps?)\b`), regexp.MustCompile(`(?i)\b(device simulator|Android emulator|iOS Simulator|touch targets?|navigation controller)\b`)},
 	{regexp.MustCompile(`(?i)\b(game audio|sound effects?|audio production)\b`), regexp.MustCompile(`(?i)\b(loudness|sample rate|audio channels?|sound banks?)\b`)},
 }
@@ -240,6 +243,9 @@ func sourceRequiresDifferentMedium(idx *WorkflowIndex, r WorkflowRequirement, b 
 		if owner == b {
 			return false
 		}
+	}
+	if differentNativeFileCheck(idx, r, b, c, formats) {
+		return true
 	}
 	for _, medium := range methodMedia {
 		if !medium.scope.MatchString(positiveDescription(b.SourceDescription)) || medium.scope.MatchString(r.Text) || medium.procedure.MatchString(r.Text) {

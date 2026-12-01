@@ -39,6 +39,21 @@ Provide world-class data analysis capabilities — from raw data ingestion throu
 - Check for impossible values: Negative ages, future dates, values outside valid range
 - Document every cleaning decision and its rationale
 
+### Calculate a mean for each group or calendar period
+
+Applies when: Calculate an average reading, daily count or other numeric measurement for each category, month or period from cleaned CSV rows.
+Inputs: A numeric measure, an existing group column and a key identifying one observation at the requested grain.
+Output: A sorted table of group labels, valid observation counts and means, plus counts of missing, duplicate and accepted rows.
+
+1. Confirm the unit of analysis. For a mean daily count, each complete day contributes once. If the input contains several events per day, obtain daily totals first. Keep the supplied month column when it already identifies the periods consistently.
+2. Check missing values and duplicate rows using the observation key. Reconcile conflicting measurements for a repeated key. Retain genuine zero counts and report how many incomplete observations were excluded. An unobserved date is missing unless the data contract establishes its count as zero.
+3. Calculate the per-group mean using the number of **valid observations in that group** as its denominator. With an audited pandas table, `clean.groupby(group_column)[value_column].mean()` gives the mean and `clean.groupby(group_column)[value_column].count()` gives its denominator. Inspect the counts before sending the series to a chart. [pandas grouped mean](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.mean.html)
+4. The [standard-library CLI](scripts/grouped_means.py) combines the audit and aggregation for a wide CSV. It collapses matching repeated measurements for the same key, fails on conflicting measurements, and writes accepted group statistics to stdout and the audit to stderr. The [example input](examples/service_volume.csv) produces means of 12 and 3 for its two months.
+
+```sh
+python3 scripts/grouped_means.py examples/service_volume.csv --group period --value requests --observation observation_id
+```
+
 ### Phase 3: Exploratory Data Analysis (EDA)
 **Univariate Analysis** (one variable at a time):
 - Numeric: histogram, box plot, descriptive stats (mean, median, std, skew, kurtosis)

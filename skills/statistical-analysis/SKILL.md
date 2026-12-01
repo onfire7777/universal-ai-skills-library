@@ -86,8 +86,8 @@ Use `references/test_selection_guide.md` for comprehensive guidance. Quick refer
 **Comparing Two Groups:**
 - Independent, continuous, normal → Independent t-test
 - Independent, continuous, non-normal → Mann-Whitney U test
-- Paired, continuous, normal → Paired t-test
-- Paired, continuous, non-normal → Wilcoxon signed-rank test
+- Paired observations with approximately normal within-person differences → paired t-test for the mean change.
+- Non-normal paired observations with plausibly symmetric differences → Wilcoxon signed-rank test for a location shift. Inspect the differences themselves. For asymmetric changes, use median-based inference as described below.
 - Binary outcome → Chi-square or Fisher's exact test
 
 **Comparing 3+ Groups:**
@@ -201,19 +201,21 @@ import pingouin as pg
 import numpy as np
 
 # Run independent t-test
-result = pg.ttest(group_a, group_b, correction='auto')
+result = pg.ttest(group_a, group_b, correction='auto').rename(
+    columns={'p-val': 'p_val', 'CI95%': 'CI95', 'cohen-d': 'cohen_d'}
+)
 
 # Extract results
 t_stat = result['T'].values[0]
 df = result['dof'].values[0]
-p_value = result['p-val'].values[0]
-cohens_d = result['cohen-d'].values[0]
-ci_lower = result['CI95%'].values[0][0]
-ci_upper = result['CI95%'].values[0][1]
+p_value = result['p_val'].values[0]
+cohens_d = result['cohen_d'].values[0]
+ci_lower, ci_upper = result['CI95'].values[0]
 
 # Report
 print(f"t({df:.0f}) = {t_stat:.2f}, p = {p_value:.3f}")
-print(f"Cohen's d = {cohens_d:.2f}, 95% CI [{ci_lower:.2f}, {ci_upper:.2f}]")
+print(f"95% CI for the mean difference: [{ci_lower:.2f}, {ci_upper:.2f}]")
+print(f"Absolute Cohen's d = {cohens_d:.2f}")
 ```
 
 #### ANOVA with Post-Hoc Tests
@@ -328,6 +330,21 @@ az.plot_posterior(trace, var_names=['difference'], ref_val=0)
 
 ## Effect Sizes
 
+### Paired nonparametric effect estimate and confidence interval
+
+Applies when: You need the size and uncertainty of a change in before-and-after scores from the same participants, including skewed scores or skewed within-person differences.
+Inputs: One row per participant, a stable ID, and two scores measured on the same numeric scale. Participants must be independent sampling units from a common population of changes.
+Output: Median within-person change in the original units, a two-sided distribution-free confidence interval, complete-pair count and excluded-pair count.
+
+1. Match observations by participant ID and calculate **after minus before** for each complete pair. Retain zero and tied changes. Summarize missing pairs and consider how missing follow-up affects whom the result represents.
+2. Report the sample median of those changes. For its confidence interval, sort the changes and use the paired order statistics at ranks `k` and `n − k + 1`. Choose the largest `k` with `2 × P(Binomial(n, 0.5) < k) ≤ 1 − confidence`. Equal values can give coincident endpoints. Ties can make coverage conservative. If no finite ranks attain the requested level, the script returns null endpoints for the unbounded interval. At 95% this occurs with fewer than six complete pairs.
+3. Run the bundled standard-library script and report the direction, score units, number of people and requested confidence level. The population target is the **median individual change**. Dependent clusters or repeated intervals from the same participant require a design-specific analysis. A Wilcoxon signed-rank test uses the sizes and signs of paired differences under symmetry. For asymmetric differences, the median interval can assess the null directly by checking whether it contains zero. [NIST Technical Note 2119, section 5.3](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2119.pdf#page=41) · [SciPy signed-rank documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.wilcoxon.html)
+
+```sh
+# CSV headers: person,before,after
+python3 scripts/paired_change.py paired_scores.csv --confidence 0.95
+```
+
 ### Always Calculate Effect Sizes
 
 **Effect sizes quantify magnitude, while p-values only indicate existence of an effect.**
@@ -351,9 +368,8 @@ See `references/effect_sizes_and_power.md` for comprehensive guidance.
 Most effect sizes are automatically calculated by pingouin:
 
 ```python
-# T-test returns Cohen's d
-result = pg.ttest(x, y)
-d = result['cohen-d'].values[0]
+# Standardized mean difference for independent groups
+d = pg.compute_effsize(x, y, paired=False, eftype='cohen')
 
 # ANOVA returns partial eta-squared
 aov = pg.anova(dv='score', between='group', data=df)
@@ -362,23 +378,6 @@ eta_p2 = aov['np2'].values[0]
 # Correlation: r is already an effect size
 corr = pg.corr(x, y)
 r = corr['r'].values[0]
-```
-
-### Confidence Intervals for Effect Sizes
-
-Always report CIs to show precision:
-
-```python
-from pingouin import compute_effsize_from_t
-
-# For t-test
-d, ci = compute_effsize_from_t(
-    t_statistic,
-    nx=len(group1),
-    ny=len(group2),
-    eftype='cohen'
-)
-print(f"d = {d:.2f}, 95% CI [{ci[0]:.2f}, {ci[1]:.2f}]")
 ```
 
 ---
