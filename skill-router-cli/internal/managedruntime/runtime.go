@@ -125,7 +125,12 @@ func unpack(f *os.File, dst string, nodeOnly bool) error {
 }
 func GSDRoot() (string, error) {
 	return provision("gsd-1.17.0-"+gsdDigest[:12], func(dst string) error {
-		f, err := os.Open(filepath.Join(platform.RepoDir(), "skills", "gsd-stats", "runtime", "gsd-core-1.17.0.tgz"))
+		const name = "gsd-core-1.17.0.tgz"
+		archive, err := packagePath(filepath.Join(platform.RepoDir(), "skills", "gsd-stats", "runtime", name), name, gsdDigest)
+		if err != nil {
+			return err
+		}
+		f, err := os.Open(archive)
 		if err != nil {
 			return err
 		}
