@@ -12,6 +12,12 @@ Use `--output /tmp/workflow-breadth.json` for case-level results and exact evide
 
 The release check also runs four separate plain-language cases for a six-frame customer storyboard, its narrative follow-up, a weighted decision matrix, and a customer journey map. Their results appear in `current.transferCases`. The 55-requirement totals use the original 24 cases.
 
+## Multi-stage requests and handoffs
+
+Nine additional plain-language requests cover archival research, subscriber email, tracked Word revisions, time-series visualization, API client delivery, live database indexing, storyboard-to-slide production, video mastering and browser-game input replay. The release gate checks 37 specific operations and 28 dependencies on the outputs of earlier stages. The expected methods and handoffs live in `depth-cases.json`. The router receives only each user's prompt.
+
+`current.depthCases` records the methods selected from the corpus and the actual stage IDs that connect them. A complete result needs an executable plan, a source section for every operation and one consistent assignment of operations to stages that satisfies every required dependency. Two disconnected mentions of a middle step cannot form a handoff. The result also has to span at least three distinct stages. The original 55 requirements retain their own scores.
+
 ## What the scores mean
 
 - **Natural prompt coverage** counts registered requirements supported by a section selected for a matching stage in the original user request.

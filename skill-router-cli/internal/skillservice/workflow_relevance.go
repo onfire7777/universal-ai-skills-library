@@ -11,6 +11,9 @@ import (
 // Keep explicit passes, complementary concrete details, and all required
 // facets covered by the strongest remaining providers.
 func relevantWorkflowMethods(idx *WorkflowIndex, r WorkflowRequirement, methods []WorkflowContribution, lookup map[string]*WorkflowBundle) []WorkflowContribution {
+	methods = slices.DeleteFunc(methods, func(c WorkflowContribution) bool {
+		return adapterSubjectMismatch(idx, r, c, lookup[c.Skill])
+	})
 	if len(methods) < 2 || r.Selection == "explicit" {
 		return methods
 	}

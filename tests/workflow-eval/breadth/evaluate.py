@@ -13,8 +13,11 @@ import subprocess
 import sys
 import tempfile
 
+from handoffs import register_handoffs, score_handoffs
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
+
 CASES = HERE / "cases.json"
 FACETS = HERE / "host-facets.json"
 BASELINE = HERE / "baseline.json"
@@ -314,7 +317,7 @@ def totals(rows, mode):
     return out
 
 
-def evaluate(binary, repo, cache, cases, label, modes, annotations, transfer_cases=()):
+def evaluate(binary, repo, cache, cases, label, modes, annotations, transfer_cases=(), depth_cases=()):
     with Router(binary, repo, cache) as router:
         rows = []
         for case in cases:
@@ -331,6 +334,14 @@ def evaluate(binary, repo, cache, cases, label, modes, annotations, transfer_cas
                 extra.append(row)
                 print(f"{label} transfer {case['id']}: {row['positiveCovered']}/{row['needed']}", flush=True)
             report["transferCases"] = extra
+        if depth_cases:
+            report["depthCases"] = []
+            for case in depth_cases:
+                row = score(case, "natural", router.plan({"prompt": case["prompt"]}), repo)
+                row["handoffs"] = score_handoffs(case, row)
+                report["depthCases"].append(row)
+                print(f"{label} depth {case['id']}: {row['positiveCovered']}/{row['needed']} methods, "
+                      f"{len(row['handoffs']['supported'])}/{len(case['handoffs'])} handoffs", flush=True)
         return report
 
 
@@ -379,17 +390,22 @@ def main():
         if unknown:
             parser.error(f"unknown cases: {sorted(unknown)}")
         cases = [c for c in cases if c["id"] in args.case_ids]
-    preregistration(cases, args.repo)
     transfer_cases = json.loads((HERE / "transfer-cases.json").read_text()) if args.gate else []
-    preregistration(transfer_cases, args.repo)
+    depth_path = HERE / "depth-cases.json"
+    depth_cases = json.loads(depth_path.read_text()) if args.gate else []
+    preregistration(cases + transfer_cases + depth_cases, args.repo)
+    for case in depth_cases:
+        register_handoffs(case)
     result = {"suiteSHA256": sha(CASES.read_bytes()), "hostFacetsSHA256": sha(FACETS.read_bytes())}
+    if args.gate:
+        result["depthSuiteSHA256"] = sha(depth_path.read_bytes())
     with tempfile.TemporaryDirectory(prefix="workflow-breadth-") as tmp:
         cache = args.cache or Path(tmp)
         baseline_modes = tuple(m for m in modes if m != "faceted")
         if args.baseline and baseline_modes:
             result["baseline"] = evaluate(args.baseline, args.baseline_repo or args.repo, cache / "baseline",
                                           cases, "baseline", baseline_modes, annotations)
-        result["current"] = evaluate(args.router, args.repo, cache / "current", cases, "current", modes, annotations, transfer_cases)
+        result["current"] = evaluate(args.router, args.repo, cache / "current", cases, "current", modes, annotations, transfer_cases, depth_cases)
     if args.gate:
         historical = json.loads(BASELINE.read_text())
         if result["suiteSHA256"] != historical["suiteSHA256"]:
@@ -398,6 +414,10 @@ def main():
         for row in result["current"]["transferCases"]:
             if not row["allCriteria"] or not row["executable"]:
                 result["gateFailures"].append(f"Plain-language transfer case {row['id']} lacks an executable, source-supported method")
+        for row in result["current"]["depthCases"]:
+            if not row["handoffs"]["complete"]:
+                result["gateFailures"].append(f"{row['id']}: {row['positiveCovered']}/{row['needed']} source-backed methods, "
+                                              f"missing handoffs {row['handoffs']['missing']}")
     if args.output:
         args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
     for which in ("baseline", "current"):

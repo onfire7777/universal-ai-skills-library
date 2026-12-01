@@ -88,6 +88,11 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 	if standard != "" && !firstReadsStandard {
 		result = append(result, WorkflowRequirement{Text: "Extract and apply the " + standard + " guidelines and visual identity rules", Kind: "prerequisite"})
 	}
+	contextInput := ""
+	if len(parts) > 1 && contextStatement.MatchString(parts[0]) {
+		contextInput = parts[0]
+		parts = parts[1:]
+	}
 	for i, raw := range parts {
 		p := strings.TrimSpace(raw)
 		if standard != "" && strings.HasPrefix(strings.ToLower(p), "matches ") && !strings.Contains(strings.ToLower(p), " and ") {
@@ -101,6 +106,9 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 			kind = "prerequisite"
 		} else if (verificationWords.MatchString(p) || renderForCheck.MatchString(p)) && !fixingTest.MatchString(p) {
 			kind = "verification"
+		}
+		if i == 0 && contextInput != "" {
+			p += " (context: " + contextInput + ")"
 		}
 		if keyboardWords.MatchString(p) && interfaceWords.MatchString(prompt) && (kind == "verification" || strings.HasPrefix(strings.ToLower(p), "makes ")) {
 			if strings.HasPrefix(strings.ToLower(p), "makes ") && len(result) > 0 {
@@ -168,6 +176,17 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 			prior := result[i-1]
 			if prior.Kind == "verification" && checkedFindings.MatchString(prior.Text) {
 				r.DependsOn = []string{prior.ID}
+			}
+		}
+		if i > 0 && consumesPrecedingStage(r.Text) {
+			prior := result[i-1]
+			r.DependsOn = []string{prior.ID}
+			r.Text = handoffContext(workflowContext(prior.Text), r.Text)
+		} else if i > 0 && len(r.DependsOn) == 0 {
+			prior := result[i-1]
+			if len(prior.DependsOn) > 0 && coordinatedHandoff(prompt, prior.Text, r.Text) {
+				r.DependsOn = slices.Clone(prior.DependsOn)
+				r.Text = handoffContext(workflowContext(prior.Text), r.Text)
 			}
 		}
 		if r.Kind != "verification" {

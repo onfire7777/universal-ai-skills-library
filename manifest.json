@@ -2551,7 +2551,11 @@
     {
       "name": "data-analyst-engine",
       "directory": "skills/data-analyst-engine",
-      "description": "Comprehensive data analysis expertise covering statistical analysis, data visualization, exploratory data analysis, hypothesis testing, machine learning, data cleaning, and data storytelling."
+      "description": "Comprehensive data analysis expertise covering statistical analysis, data visualization, exploratory data analysis, hypothesis testing, machine learning, data cleaning, and data storytelling.",
+      "has_scripts": true,
+      "scripts": [
+        "scripts/grouped_means.py"
+      ]
     },
     {
       "name": "data-feeds",

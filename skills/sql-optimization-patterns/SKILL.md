@@ -54,6 +54,26 @@ WHERE u.created_at > NOW() - INTERVAL '30 days';
 - **Rows**: Estimated rows returned
 - **Actual Time**: Real execution time
 
+### Measure the original PostgreSQL execution plan
+
+Applies when: Capture baseline timings and buffer usage for a slow PostgreSQL read before changing an index or query.
+Inputs: The actual SELECT, representative filter values, table statistics and a connection to the database being measured.
+Output: A baseline execution plan with actual rows, loops, scan nodes, elapsed execution time, shared hits and reads.
+
+1. Preserve the query, filter values and environment for the follow-up. `EXPLAIN ANALYZE` executes the statement. Use a representative read-only query and record whether the cache is cold or warm.
+2. Run the same SQL with `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)`. Save the original plan. Read execution time separately from planning time and optimizer cost. A buffer hit reached shared memory. A read required PostgreSQL to load the block, which may still have been in the operating system cache.
+3. Identify the relation, actual and estimated rows, loop count, scan type and index conditions. Large estimate errors or unexpected loops warrant investigation alongside the index design. The [example query](examples/order_history_plan.sql) can be captured with `psql -X -qAt -v ON_ERROR_STOP=1 -f examples/order_history_plan.sql > before.json`. [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/current/sql-explain.html)
+
+### Compare the index build with the baseline plan
+
+Applies when: Rerun a PostgreSQL query after an index build and compare scan type, actual time and buffer activity with the original execution plan.
+Inputs: The saved baseline, the identical read and filter parameters, and the completed, valid index.
+Output: Before/after scan strategy, index name and conditions, row count, buffer hits/reads and execution-time observations.
+
+1. Execute the [same plan capture](examples/order_history_plan.sql) against unchanged data. Repeat under comparable cache conditions.
+2. Walk the plan tree and inspect the `Seq Scan`, `Index Scan`, `Index Only Scan` or `Bitmap Heap Scan` nodes and their index conditions. Compare `Actual Rows` and `Actual Loops`, top-level `Execution Time` and shared block reads/hits. Node times are per loop and parent nodes include child work. Avoid summing node times across the whole tree.
+3. Verify the result rows independently. Explain a plan change in terms of selectivity and measured work. A sequential scan can be the right result for a small table or a broad filter. [PostgreSQL on using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)
+
 ### 2. Index Strategies
 
 Indexes are the most powerful optimization tool.

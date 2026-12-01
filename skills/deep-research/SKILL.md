@@ -35,9 +35,13 @@ Every claim gets a confidence tier:
 
 ### Build a historical evidence map for a disputed claim
 
-Write one testable proposition with its actor, event, date range and scope. Separate adoption of a decision, its publication, and its implementation if the records treat them as different events. Open the records and use the [historical evidence map](templates/historical-evidence-map.md) to log a passage, page or dated entry for each observation. Identify the original author and date even when reading a modern edition.
+Applies when: Turn a historical story into a question about what actually happened, then map the original records and later accounts supporting or disputing it.
+Inputs: The claim as stated, the proposed date or period, and the available accounts.
+Output: A testable proposition and a dated evidence map linking each observation to its source family.
 
-Group evidence for the claim, evidence against it, and material that supplies context. For each source, state exactly which part of the claim it supports or contradicts. Preserve conflicting accounts side by side. Mark an edited transcript, translation, reprint or article citing the same document with its source family, so repetitions don't become independent corroboration.
+1. Write the historical question as one testable proposition with its actor, event, date range and scope. Distinguish adoption of a decision, its publication, and its implementation. A vote may authorize a new fare. To establish when passengers actually paid it, look for a dated ticket or tariff. Carry the distinction into the evidence table.
+2. Open the records and use the [historical evidence map](templates/historical-evidence-map.md) to log a passage, page or dated entry for each observation. Identify the original author and date even when reading a modern edition.
+3. Group evidence for the claim, evidence against it, and material that supplies context. State which event each source supports or contradicts. Preserve conflicting accounts side by side. Mark an edited transcript, translation, reprint or article citing the same document with its source family, so repetitions don't become independent corroboration.
 
 ### Grade historical source quality and identify gaps
 

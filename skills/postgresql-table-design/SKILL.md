@@ -81,6 +81,22 @@ Enable with `ALTER TABLE tbl ENABLE ROW LEVEL SECURITY`. Create policies: `CREAT
 - **GiST**: ranges, geometry, exclusion constraints
 - **BRIN**: very large, naturally ordered data (time-series)—minimal storage overhead. Effective when row order on disk correlates with indexed column (insertion order or after `CLUSTER`).
 
+## Design and build a live composite B-tree index
+
+Applies when: An execution plan identifies a customer, account or other equality filter followed by a date or numeric range; an index must be built on a PostgreSQL table that continues to receive writes.
+Inputs: The measured query and its representative parameters, the relation and filter columns, existing indexes, and permission to build the approved index.
+Output: A composite index definition and a validated online build suitable for comparison against the original execution plan.
+
+1. Match the index prefix to the actual predicates. In `WHERE a = ? AND b > ?` a B-tree with leading equality column `a` and then range column `b` can restrict the scanned portion of the index. Check sort requirements and overlapping indexes before adding one. [PostgreSQL multicolumn indexes](https://www.postgresql.org/docs/current/indexes-multicolumn.html)
+2. To build that index while ordinary writes continue, run `CREATE INDEX CONCURRENTLY` outside a transaction block. The [example statement](examples/order_history_online_index.sql) builds `(customer_id, ordered_at)`. The concurrent build does extra work and can wait for transactions. Monitor `pg_stat_progress_create_index` while it is running.
+3. Confirm the schema, column order and validity using `pg_get_indexdef` and `pg_index.indisvalid`. An interrupted build may leave an invalid index; inspect it and decide how to remove or retry it before measuring performance. A matching name alone does not establish a successful build. [PostgreSQL concurrent index builds](https://www.postgresql.org/docs/current/sql-createindex.html)
+
+```sql
+SELECT i.indisvalid, pg_get_indexdef(i.indexrelid)
+FROM pg_index AS i
+WHERE i.indexrelid = to_regclass('order_history_customer_ordered_idx');
+```
+
 ## Partitioning
 
 - Use for very large tables (>100M rows) where queries consistently filter on partition key (often time/date).
