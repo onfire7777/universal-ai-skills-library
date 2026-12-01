@@ -431,6 +431,7 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 		methods = relevantWorkflowMethods(index, scoped, methods, lookup)
 		methods, operationGaps := groundWorkflowOperations(index, plan.Request.Prompt, r, methods, lookup, eligible)
 		stage.Gaps = append(stage.Gaps, operationGaps...)
+		methods = addStageProcedures(index, plan.Prompt, scoped, methods, lookup, eligible)
 		requestedPasses := map[string]int{}
 		for _, m := range methods {
 			if m.Requested {
