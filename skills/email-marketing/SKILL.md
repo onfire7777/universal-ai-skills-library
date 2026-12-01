@@ -34,13 +34,15 @@ od:
 Produce a single HTML email — centered, single column, no chrome around the
 email body. Treat it like a marketing artifact: one big idea, one CTA.
 
-## Send-ready HTML for legacy mail clients
+## Send-ready HTML newsletters for legacy mail clients
 
-For an email that will be sent to subscribers, start with the [legacy launch email template](templates/legacy-launch.html). Build its single-column layout with centered presentation tables and inline CSS. The outer table fills the viewport. The inner table is fluid on small screens and an Outlook conditional table sets its desktop width. Set essential padding, colors and font fallbacks on the cells themselves. Put the headline and offer in live text so the message remains readable with images off.
+Applies when: A newsletter needs to display a single readable column, an action button and an opt-out footer in older Outlook inboxes and other email clients.
+Inputs: The approved message text, sender address, action destination and unsubscribe URL or provider merge field.
+Output: A table-based HTML email with a plain-text alternative and results of the rendering and link checks.
 
-Preserve one primary call-to-action that describes the destination. Use an ordinary HTTPS link inside a solid-color table cell, then put a separate, visible unsubscribe link in the footer. Replace the address and links with the sender’s verified details or the email provider’s working merge fields. Escape untrusted copy and attribute values when populating the template, and check that the generated URLs point to their intended hosts.
-
-Deliver the HTML and equivalent plain-text part with the same offer and both destinations. Open the resulting message with styles and images disabled. At narrow and desktop widths, inspect reading order, text wrapping, the CTA and the footer. When Outlook or another named client is available, send to an authorized test inbox and record the client and result. Report which rendering checks you performed. [Mailchimp HTML email guidance](https://templates.mailchimp.com/getting-started/html-email-basics/)
+1. For a launch newsletter that will be sent to members or subscribers, start with the [legacy launch email template](templates/legacy-launch.html). Build its single-column layout with centered presentation tables and inline CSS. The outer table fills the viewport. The inner table is fluid on small screens and an Outlook conditional table sets its desktop width. Set essential padding, colors and font fallbacks on the cells themselves. Put the headline and offer in live text so they stay readable with images off.
+2. Give the primary call-to-action button one descriptive label and an ordinary HTTPS link inside a solid-color table cell. Add a visible link for readers to opt out at the bottom, beside the sender address. Replace both destinations and the address with verified details or the provider’s working merge fields. Escape untrusted copy and attribute values, then check that each generated URL points to its intended host.
+3. Deliver the HTML and equivalent plain-text part with the same offer and both destinations. Open the resulting message with styles and images disabled. At narrow and desktop widths, inspect reading order, text wrapping, the CTA and the footer. When Outlook or another named client is available, send to an authorized test inbox and record the client and result. Report which rendering checks you performed. [Mailchimp HTML email guidance](https://templates.mailchimp.com/getting-started/html-email-basics/)
 
 ## Browser design preview
 

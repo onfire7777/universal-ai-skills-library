@@ -59,11 +59,21 @@ func TestDescriptiveFollowupKeepsTheAuthoredArtifactScope(t *testing.T) {
 	}
 	r := WorkflowRequirement{Text: "Show how the person discovers the feature", DependsOn: []string{"first"}}
 	states := map[string]WorkflowStage{"first": {Contributions: []WorkflowContribution{{Skill: "editor", Elements: []WorkflowElement{hits[i].Element}}}}}
-	if got := describedArtifactScope(idx, r, states); !strings.Contains(got.Text, "Sequence of scenes") {
+	if got, owner := describedArtifactScope(idx, r, states); owner != "editor" || !strings.Contains(got.Text, "(artifact: editor)") {
 		t.Fatal("follow-up lost its source subject")
 	}
+	methods := []WorkflowContribution{
+		{Skill: "editor"},
+		{Skill: "related", Elements: []WorkflowElement{{Title: "Check the editor output"}}},
+		{Skill: "unrelated", Elements: []WorkflowElement{{Title: "Debug a failing test"}}},
+		{Skill: "independent", Requested: true},
+	}
+	filtered := keepArtifactContributions(idx, "editor", r, methods)
+	if len(filtered) != 3 || filtered[0].Skill != "editor" || filtered[1].Skill != "related" || filtered[2].Skill != "independent" {
+		t.Fatalf("lost a relevant or requested pass, or added an unrelated one: %+v", filtered)
+	}
 	r.Text = "Describe how a cache expires at midnight"
-	if describedArtifactScope(idx, r, states).Text != r.Text {
+	if got, owner := describedArtifactScope(idx, r, states); owner != "" || got.Text != r.Text {
 		t.Fatal("subject leaked into unrelated deliverable")
 	}
 }

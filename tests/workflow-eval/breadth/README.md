@@ -10,7 +10,7 @@ SKILL_ROUTER_BIN=/path/to/skill-router python3 tests/workflow-eval/breadth/evalu
 
 Use `--output /tmp/workflow-breadth.json` for case-level results and exact evidence locations. Use `--case diagram` to inspect one case. Use `--baseline /path/to/previous/skill-router --baseline-repo /path/to/previous/checkout` to compare against a frozen release on its matching corpus. A repeated local run can reuse `--cache /tmp/workflow-breadth-cache`. The evaluator keeps one MCP process per binary and evaluates three input modes. Frozen-version comparisons use natural and structured inputs, which are shared by the reference version.
 
-The release check also runs three separate plain-language cases for a six-frame customer storyboard, a weighted decision matrix, and a customer journey map. Their results appear in `current.transferCases`. The 55-requirement totals use the original 24 cases.
+The release check also runs four separate plain-language cases for a six-frame customer storyboard, its narrative follow-up, a weighted decision matrix, and a customer journey map. Their results appear in `current.transferCases`. The 55-requirement totals use the original 24 cases.
 
 ## What the scores mean
 

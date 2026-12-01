@@ -99,7 +99,7 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 		kind := "deliverable"
 		if i == 0 && firstReadsStandard {
 			kind = "prerequisite"
-		} else if verificationWords.MatchString(p) && !fixingTest.MatchString(p) {
+		} else if (verificationWords.MatchString(p) || renderForCheck.MatchString(p)) && !fixingTest.MatchString(p) {
 			kind = "verification"
 		}
 		if keyboardWords.MatchString(p) && interfaceWords.MatchString(prompt) && (kind == "verification" || strings.HasPrefix(strings.ToLower(p), "makes ")) {
@@ -316,15 +316,16 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 		}
 		names := requestedSkills(r, lookup)
 		scoped := retrievalRequirement(promptClauses, r)
-		scoped = describedArtifactScope(index, scoped, states)
+		scoped, describedOwner := describedArtifactScope(index, scoped, states)
 		methods := selectMethods(index, scoped, names, lookup, eligible)
 		methods = discoverAuthoredProcedures(index, &procedureContext, scoped, methods, lookup, eligible)
 		methods = discoverTaskDetails(index, scoped, methods, lookup, eligible)
 		methods = producerContinuations(index, scoped, methods, lookup, states)
-		methods = recoverArtifactFeatures(index, scoped, methods, eligible)
 		completeAuthoredWorkflow(index, scoped, methods, lookup)
 		methods = includeDirectObjectives(index, scoped, methods, eligible)
 		methods = includeDeclaredMethods(index, plan.Prompt, scoped, methods, eligible)
+		methods = keepArtifactContributions(index, describedOwner, r, methods)
+		addArtifactFeatureSections(index, scoped, methods, lookup)
 		pinned := make(map[string][]WorkflowElement)
 		for _, ref := range r.Elements {
 			b := lookup[strings.ToLower(ref.Skill)]

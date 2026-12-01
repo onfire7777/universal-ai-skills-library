@@ -41,9 +41,13 @@ Group evidence for the claim, evidence against it, and material that supplies co
 
 ### Grade historical source quality and identify gaps
 
-Classify primary sources by their relation to the event: a contemporary entry, an object, and a participant's later recollection warrant different weights. For a secondary source, follow its references to the underlying records and identify what interpretation the author adds. Rate each item's importance to this precise claim using access to the event, proximity in time, provenance, independence, and limitations. A fine edition of a memoir still transmits a recollection.
+Applies when: Weigh competing historical records to establish how much a disputed claim can be supported and where the evidence runs out.
+Inputs: A testable proposition, cited primary and secondary accounts, their dates and relationships.
+Output: A qualified judgment with reasons for each source’s weight, the questions the records cannot settle, and the next evidence to seek.
 
-For a missing record, name the period, collection or witness you checked, the open question, and the next record that could settle it. An absence can count against a claim only when the surviving record series should have included the event. Conclude with the best-supported reading, a confidence level with reasons, and what new evidence would change it.
+1. Classify primary sources by their relation to the event. A contemporary entry, an object, and a participant's later recollection warrant different weights. For a secondary source, follow its references to the underlying records and identify what interpretation the author adds.
+2. Compare competing accounts against the same proposition in the [historical evidence map](templates/historical-evidence-map.md). Weigh each by access to the event, proximity in time, provenance, independence, and limitations. Say what each witness could have observed. A fine edition of a memoir still transmits a recollection.
+3. State the strongest conclusion these records can establish and any unresolved contradiction. For a missing record, identify the collection and period searched, the open question, and the next record that could settle it. An absence can count against a claim only when the surviving series should have included the event. Give a confidence level with reasons and explain what new evidence would change it.
 
 ### Phase 4: Synthesize
 

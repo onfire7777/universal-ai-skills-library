@@ -63,10 +63,21 @@ def load_task(router, name, out):
     # Natural routing must identify the usable procedure or its template.
     chosen = next((e for e in candidates if asset in e.get("references", []) or e["file"] == asset), None)
     require(chosen, f"The natural {name} plan did not select a section delivering {asset}.")
-    locator = {k: chosen[k] for k in ("skill", "file", "startLine", "endLine", "digest")}
+    # The last instruction is a second task: weigh accounts or prepare the inbox layout.
+    followup = natural["stages"][-1]
+    methods = [c for c in followup["contributions"] if c["status"] != "blocked"]
+    title, incompatible = (
+        ("Grade historical source quality and identify gaps", "impeccable") if name == "history"
+        else ("Send-ready HTML newsletters for legacy mail clients", "image-to-code-skill")
+    )
+    operation = next((e for c in methods if c["skill"] == skill for e in c["elements"] if e["title"] == title), None)
+    require(operation and len(natural["stages"]) >= 2, f"Follow-up did not select {title}: {followup['requirement']['text']}")
+    require(not any(c["skill"] == incompatible for c in methods), f"Follow-up selected an incompatible medium: {incompatible}")
+    locators = [{k: e[k] for k in ("skill", "file", "startLine", "endLine", "digest")}
+                for e in ([chosen] if chosen == operation else [chosen, operation])]
     checks = (["source-records", "qualified-judgment"] if name == "history" else ["layout", "delivery-links"])
     plan = router.plan({"prompt": prompt, "requirements": [
-        {"id": name, "kind": "verification", "text": prompt, "selection": "explicit", "elements": [locator],
+        {"id": name, "kind": "verification", "text": prompt, "selection": "explicit", "elements": locators,
          "checks": [{"id": check, "text": check.replace("-", " "), "evidenceKind": "test"} for check in checks]}
     ]})
     require(not plan.get("gaps"), plan.get("gaps"))
@@ -91,7 +102,7 @@ def load_task(router, name, out):
     record = {"contribution": contribution["id"], "receipt": source["receipt"], "readFiles": read_files,
               "elements": [f"{e['file']}#L{e['startLine']}-L{e['endLine']}" for e in contribution["elements"]]}
     revision = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True).strip()
-    save(out / "source.json", {"locator": locator, "checkoutRevision": revision,
+    save(out / "source.json", {"locators": locators, "checkoutRevision": revision,
                                "entrypointSHA256": hashlib.sha256(source["body"].encode()).hexdigest(),
                                "template": asset, "templateSHA256": hashlib.sha256(assets[asset]).hexdigest()})
     save(out / "execution-plan.json", plan)

@@ -38,7 +38,7 @@
         "source": [
           [
             "weighted score",
-            "sum|[\u00d7*]|multiply|multiplication"
+            "sum|[×*]|multiply|multiplication"
           ]
         ],
         "witness": "decision-matrix/SKILL.md"
@@ -73,6 +73,46 @@
     "nearMiss": {
       "candidate": "roadmap",
       "description": "Feature ordering without customer experience stages"
+    }
+  },
+  {
+    "id": "storyboard-follow-through",
+    "family": "Product storytelling",
+    "prompt": "Illustrate a customer’s product journey in six panels. Show what goes wrong, how the person discovers the feature and how things improve afterward.",
+    "requirements": [
+      {
+        "id": "panels",
+        "kind": "deliverable",
+        "text": "Develop the customer’s six-panel product story.",
+        "stage": "six panels|product journey",
+        "source": [
+          [
+            "Frame 1",
+            "Frame 5",
+            "Frame 6",
+            "breakthrough|Aha"
+          ]
+        ],
+        "witness": "storyboard/SKILL.md"
+      },
+      {
+        "id": "development",
+        "kind": "deliverable",
+        "text": "Depict the problem, feature discovery and outcome in the continuing narrative.",
+        "stage": "show what goes wrong|discovers the feature",
+        "source": [
+          [
+            "problem|challenge",
+            "solution|feature",
+            "improved state|life after|resolution"
+          ]
+        ],
+        "witness": "storyboard/SKILL.md"
+      }
+    ],
+    "nearMiss": {
+      "candidate": "debugging-code|ddia-systems",
+      "description": "Software failure analysis without customer narrative development"
     }
   }
 ]

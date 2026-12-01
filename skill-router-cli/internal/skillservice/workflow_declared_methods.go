@@ -18,9 +18,9 @@ var descriptiveFollowup = regexp.MustCompile(`(?i)^(?:show|portray|illustrate|de
 // Qualifying the content of an artifact is a continuation of its author's
 // workflow. Require multiple terms from the new instruction in the prior
 // source body; an unrelated following deliverable retains its own scope.
-func describedArtifactScope(idx *WorkflowIndex, r WorkflowRequirement, states map[string]WorkflowStage) WorkflowRequirement {
+func describedArtifactScope(idx *WorkflowIndex, r WorkflowRequirement, states map[string]WorkflowStage) (WorkflowRequirement, string) {
 	if r.Selection == "explicit" || len(r.DependsOn) == 0 || !descriptiveFollowup.MatchString(r.Text) {
-		return r
+		return r, ""
 	}
 	idx.search.once.Do(func() { idx.search.build(idx.Bundles) })
 	words := procedureWords(idx, r.Text)
@@ -47,7 +47,7 @@ func describedArtifactScope(idx *WorkflowIndex, r WorkflowRequirement, states ma
 				}
 				if terms >= 2 && total > 0 && mass/total >= .3 && mass/total > best {
 					best = mass / total
-					chosen = c.Skill + " " + e.Title
+					chosen = c.Skill
 				}
 			}
 		}
@@ -55,7 +55,25 @@ func describedArtifactScope(idx *WorkflowIndex, r WorkflowRequirement, states ma
 	if chosen != "" {
 		r.Text += " (artifact: " + chosen + ")"
 	}
-	return r
+	return r, chosen
+}
+
+// The follow-up qualifies an already selected artifact. Keep a complementary
+// source when it actually names that artifact in its own instructions. A
+// shared word such as “problem” does not introduce a debugging assignment.
+func keepArtifactContributions(idx *WorkflowIndex, owner string, r WorkflowRequirement, methods []WorkflowContribution) []WorkflowContribution {
+	if owner == "" || len(r.Facets) > 0 || !slices.ContainsFunc(methods, func(c WorkflowContribution) bool { return c.Skill == owner }) {
+		return methods
+	}
+	artifact := strings.Join(workflowWords(owner), " ")
+	return slices.DeleteFunc(methods, func(c WorkflowContribution) bool {
+		if c.Skill == owner || c.Requested {
+			return false
+		}
+		return !slices.ContainsFunc(c.Elements, func(e WorkflowElement) bool {
+			return strings.Contains(" "+strings.Join(workflowWords(e.Title+" "+idx.sourceText(e)), " ")+" ", " "+artifact+" ")
+		})
+	})
 }
 
 // A local applicability declaration explains which operation a section

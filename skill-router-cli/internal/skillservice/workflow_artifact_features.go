@@ -24,6 +24,7 @@ func inheritsArtifactContext(previous, current string) bool {
 // A readout of the preceding analysis consumes its checked findings. Preserve
 // that verification as a dependency even when the readout introduces a new
 // medium for delivery.
+var renderForCheck = regexp.MustCompile(`(?i)^\s*(?:render|preview|open)\b[^.;]*\b(?:for|to enable)\s+(?:an? |the )?(?:visual |manual |independent )?(?:inspection|review|check)\b`)
 var analysisReadout = regexp.MustCompile(`(?i)\b(?:readout|summary of (?:the |these |those |our )?(?:findings|results|themes)|(?:findings|results) (?:brief|presentation|report))\b`)
 var checkedFindings = regexp.MustCompile(`(?i)\b(?:findings?|themes?|evidence|results?|hypotheses|conclusions?)\b`)
 
@@ -69,9 +70,9 @@ func artifactLineSupport(line string, declared map[string]bool, terms []procedur
 	return total >= 2 && encoded
 }
 
-func recoverArtifactFeatures(idx *WorkflowIndex, r WorkflowRequirement, methods []WorkflowContribution, eligible map[string]bool) []WorkflowContribution {
-	if r.Selection == "explicit" || len(r.Elements) > 0 || r.Kind != "deliverable" || slices.ContainsFunc(methods, func(c WorkflowContribution) bool { return c.Requested }) {
-		return methods
+func addArtifactFeatureSections(idx *WorkflowIndex, r WorkflowRequirement, methods []WorkflowContribution, lookup map[string]*WorkflowBundle) {
+	if r.Selection == "explicit" || len(r.Elements) > 0 || r.Kind != "deliverable" {
+		return
 	}
 	query := omittedMethod.ReplaceAllString(r.Text, " ")
 	qualifiers := map[string]bool{}
@@ -82,9 +83,9 @@ func recoverArtifactFeatures(idx *WorkflowIndex, r WorkflowRequirement, methods 
 	}
 	terms := procedureWords(idx, query)
 	medium := strings.ToLower(explicitMedium.FindString(query))
-	for i := range idx.Bundles {
-		b := &idx.Bundles[i]
-		if !eligible[b.Skill] {
+	for i := range methods {
+		b := lookup[methods[i].Skill]
+		if b == nil || !workflowBundleEligible(b) {
 			continue
 		}
 		desc := positiveDescription(b.SourceDescription)
@@ -114,17 +115,8 @@ func recoverArtifactFeatures(idx *WorkflowIndex, r WorkflowRequirement, methods 
 				}
 			}
 		}
-		if len(elements) == 0 {
-			continue
-		}
-		at := slices.IndexFunc(methods, func(c WorkflowContribution) bool { return c.Skill == b.Skill })
-		if at >= 0 {
-			addSourceElements(&methods[at], elements)
-			continue
-		}
-		methods = append(methods, WorkflowContribution{Skill: b.Skill, Reason: "Documents a source field for the requested artifact feature", Method: elements[0].Title, Elements: elements})
+		addSourceElements(&methods[i], elements)
 	}
-	return methods
 }
 
 // A native-file check needs evidence that it can operate on the declared
