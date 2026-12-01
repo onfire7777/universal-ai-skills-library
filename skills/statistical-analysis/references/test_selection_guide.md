@@ -13,10 +13,11 @@ This guide provides a decision tree for selecting appropriate statistical tests 
 - **Ordinal outcome**: Mann-Whitney U test
 
 #### Two Paired/Dependent Groups
-- **Continuous outcome, normally distributed**: Paired t-test
-- **Continuous outcome, non-normal**: Wilcoxon signed-rank test
+- **Approximately normal within-person differences**: Paired t-test for mean change.
+- **Non-normal, approximately symmetric within-person differences**: Wilcoxon signed-rank test for a location shift.
+- **Asymmetric within-person differences**: Estimate median after-minus-before change and use its order-statistic confidence interval to assess zero change. See the paired nonparametric effect section in `../SKILL.md`.
 - **Binary outcome**: McNemar's test
-- **Ordinal outcome**: Wilcoxon signed-rank test
+- **Ordered categories**: Consider a paired sign test on direction of change. A signed-rank test additionally requires meaningful, comparable magnitudes of the within-pair differences.
 
 #### Three or More Independent Groups
 - **Continuous outcome, normally distributed, equal variances**: One-way ANOVA

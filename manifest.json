@@ -8920,7 +8920,8 @@
       "description": "Statistical analysis toolkit. Hypothesis tests (t-test, ANOVA, chi-square), regression, correlation, Bayesian stats, power analysis, assumption checks, APA reporting, for academic research.",
       "has_scripts": true,
       "scripts": [
-        "scripts/assumption_checks.py"
+        "scripts/assumption_checks.py",
+        "scripts/paired_change.py"
       ]
     },
     {

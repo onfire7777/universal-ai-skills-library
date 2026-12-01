@@ -92,6 +92,9 @@ jobs:
       - name: Verify historical evidence grading and legacy email delivery
         run: python3 tests/workflow-eval/execution/research_email.py
 
+      - name: Verify paired effect and confidence interval from the selected procedure
+        run: python3 tests/workflow-eval/execution/paired_effect.py
+
       - name: Verify dashboard workflow evidence with real keyboard input
         run: node tests/workflow-eval/dashboard_e2e.mjs
 
