@@ -5,8 +5,8 @@
   "router_source": "skill-router-cli",
   "primary_binary": "skill-router",
   "compatibility_binary_aliases": [],
-  "skill_count": 1796,
-  "directories_total": 1796,
+  "skill_count": 1798,
+  "directories_total": 1798,
   "missing_skill_md": [],
   "alias_count": 259,
   "merged_legacy_directories": [

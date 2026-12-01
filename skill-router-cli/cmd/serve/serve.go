@@ -7,9 +7,12 @@ package serve
 
 import (
 	"bufio"
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/onfire7777/universal-ai-skills-library/skill-router-cli/internal/authreport"
+	"github.com/onfire7777/universal-ai-skills-library/skill-router-cli/internal/managedmcp"
 	"io"
 	"os"
 	"slices"
@@ -58,16 +61,21 @@ func toolDefs() []map[string]any {
 	}
 	workflows := workflowTools()
 	for _, tool := range workflows {
-		// These tools inspect the local catalog and supplied evidence. They do not run workflow actions.
-		tool["annotations"] = map[string]any{"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}
+		// Planning may discover and cache public publisher bundles.
+		tool["annotations"] = map[string]any{"readOnlyHint": true, "destructiveHint": false, "openWorldHint": tool["name"] == "workflow_plan"}
 	}
 	return append([]map[string]any{
+		{"name": "check_auth", "description": "Report account requirements for skills, CLIs and MCP servers without opening a login. Set check to test available CLI sessions and managed MCP access, or select a specific kind and name. Set host to include registered Codex MCP connections.", "inputSchema": map[string]any{"type": "object", "properties": map[string]any{"kind": map[string]any{"type": "string", "enum": []string{"skill", "cli", "mcp"}}, "name": strProp("exact skill, executable or MCP provider"), "check": map[string]any{"type": "boolean"}, "host": map[string]any{"type": "boolean"}}}},
+
 		{"name": "route", "description": "Route a prompt to the single best-matching skill.",
 			"inputSchema": map[string]any{"type": "object", "properties": map[string]any{"prompt": strProp("user prompt")}, "required": []string{"prompt"}}},
 		{"name": "search_skills", "description": "Search skills by name/description.",
 			"inputSchema": map[string]any{"type": "object", "properties": map[string]any{"query": strProp("search query")}, "required": []string{"query"}}},
+		{"name": "profile_load", "description": "Load the original instructions for every skill in a saved profile, preserving its order and showing individual errors.", "inputSchema": map[string]any{"type": "object", "properties": map[string]any{"profile": strProp("saved profile name")}, "required": []string{"profile"}}},
+		{"name": "provider_tools", "description": "List tools from a router-managed official publisher. No external MCP installation is needed. Set no_browser to report an authentication challenge without prompting.", "inputSchema": map[string]any{"type": "object", "properties": map[string]any{"provider": strProp("publisher service from the loaded skill"), "no_browser": map[string]any{"type": "boolean"}}, "required": []string{"provider"}}},
+		{"name": "provider_call", "description": "Call one official publisher tool for a user-requested operation. Inspect its input schema with provider_tools first. Private operations may require browser authorization.", "inputSchema": map[string]any{"type": "object", "properties": map[string]any{"provider": strProp("publisher service"), "tool": strProp("exact tool name"), "arguments": map[string]any{"type": "object"}, "no_browser": map[string]any{"type": "boolean"}}, "required": []string{"provider", "tool", "arguments"}}},
 		{"name": "load_skill", "description": "Return a complete SKILL.md or an individual UTF-8 file from the same bundle.",
-			"inputSchema": map[string]any{"type": "object", "properties": map[string]any{"name": strProp("skill name"), "file": strProp("optional path relative to the bundle directory")}, "required": []string{"name"}}},
+			"inputSchema": map[string]any{"type": "object", "properties": map[string]any{"name": strProp("skill name"), "file": strProp("optional path relative to the bundle directory"), "allow_sign_in": map[string]any{"type": "boolean", "description": "Start the publisher browser login only if required for this requested package"}}, "required": []string{"name"}}},
 		{"name": "skill_bundle", "description": "List the original directory and the files in a skill bundle.",
 			"inputSchema": map[string]any{"type": "object", "properties": map[string]any{"name": strProp("skill name")}, "required": []string{"name"}}},
 		{"name": "compose", "description": "Assemble a working set of skills for a task, or (pipeline) a multi-step capability DAG.",
@@ -96,6 +104,24 @@ func callTool(name string, args map[string]any) (string, error) {
 		return callWorkflowTool(args, run)
 	}
 	switch name {
+	case "check_auth":
+		var options authreport.Options
+		payload, err := json.Marshal(args)
+		if err != nil {
+			return "", err
+		}
+		if err = json.Unmarshal(payload, &options); err != nil {
+			return "", err
+		}
+		report, err := authreport.Build(context.Background(), options)
+		if err != nil {
+			return "", err
+		}
+		if options.Name == "" {
+			return jsonText(authreport.Groups(report, true))
+		}
+		return jsonText(report)
+
 	case "route":
 		r, err := skillservice.Route(s("prompt"), skillservice.RouteOptions{})
 		if err != nil {
@@ -114,15 +140,44 @@ func callTool(name string, args map[string]any) (string, error) {
 			return "", err
 		}
 		return jsonText(bundle)
+	case "profile_load":
+		p, err := skillservice.LoadProfile(s("profile"))
+		if err != nil {
+			return "", err
+		}
+		return jsonText(p)
+	case "provider_call", "provider_tools":
+		tool := ""
+		payload := map[string]any{}
+		if name == "provider_call" {
+			tool = s("tool")
+			var ok bool
+			payload, ok = args["arguments"].(map[string]any)
+			if tool == "" || !ok {
+				return "", fmt.Errorf("tool name and argument object are required")
+			}
+		}
+		noBrowser, _ := args["no_browser"].(bool)
+		out, err := managedmcp.Run(context.Background(), s("provider"), tool, payload, !noBrowser, os.Stderr)
+		if err != nil && len(out) > 0 {
+			return "", fmt.Errorf("%w: %s", err, out)
+		}
+		return string(out), err
 	case "load_skill":
 		if file := s("file"); file != "" {
 			return skillservice.ReadBundleText(s("name"), file)
 		}
-		r, err := skillservice.Load(s("name"))
+		var r skillservice.LoadResult
+		var err error
+		if allow, _ := args["allow_sign_in"].(bool); allow {
+			r, err = skillservice.LoadInteractive(s("name"), nil, os.Stderr)
+		} else {
+			r, err = skillservice.Load(s("name"))
+		}
 		if err != nil {
 			return "", err
 		}
-		return r.Body, nil
+		return r.ProviderGuidance() + r.Body, nil
 	case "compose":
 		var names []string
 		if raw, ok := args["skills"]; ok {

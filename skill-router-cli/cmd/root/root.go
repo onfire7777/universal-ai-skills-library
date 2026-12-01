@@ -2,6 +2,7 @@ package root
 
 import (
 	"fmt"
+	"os"
 
 	"github.com/fatih/color"
 	"github.com/spf13/cobra"
@@ -46,7 +47,7 @@ import (
 
 // Version is the CLI version. It is a var (not const) so release builds can
 // stamp it via -ldflags "-X .../cmd/root.Version=<tag>".
-var Version = "2.5.1"
+var Version = "2.6.0"
 
 var rootCmd = &cobra.Command{
 	Use:   "skill-router",
@@ -118,6 +119,9 @@ check optional MCP bridges, and expose local AI stack health.`,
 }
 
 func Execute() error {
+	if len(os.Args) == 3 && os.Args[1] == "skill" && os.Args[2] == "check-auth" {
+		rootCmd.SetArgs([]string{"skills", "read", "check-auth"})
+	}
 	return rootCmd.Execute()
 }
 

@@ -101,6 +101,16 @@ func buildRoutePreflight(prompt string, opts routeOptions) (routePreflight, erro
 		}
 		candidates = append(candidates, next)
 	}
+	if !maintenancePrompt && skillsShEnabled() && !workflowOutOfScope(prompt) {
+		remote := discoverRegistry(prompt)
+		candidates = append(candidates, remote...)
+		rawCandidates = append(rawCandidates, remote...)
+		for _, c := range remote {
+			if c.score > bestRaw.score {
+				bestRaw = c
+			}
+		}
+	}
 	sortRouteCandidates(candidates)
 	sortRouteCandidates(rawCandidates)
 
@@ -293,7 +303,7 @@ func printPreflightJSON(preflight routePreflight, explain bool) error {
 	if preflight.Best.name != "" {
 		best := routeCandidateJSON(preflight.Best)
 		out.Best = &best
-		if preflight.Decision == routeDecisionRoute && !out.WorkflowRecommended && best.Source == "canonical" && best.Eligible && workflowLoadAllowed(preflight.Prompt, best.Name) {
+		if preflight.Decision == routeDecisionRoute && !out.WorkflowRecommended && (best.Source == "canonical" || best.Source == "external:skills.sh") && best.Eligible && workflowLoadAllowed(preflight.Prompt, best.Name) {
 			out.WorkflowCandidate = best.Name
 		}
 	}

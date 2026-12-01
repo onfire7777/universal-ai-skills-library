@@ -27,6 +27,14 @@ sessions. The full corpus stays in `skills/`; each AI client gets compact
 instructions or a tiny wrapper that calls `skill-router` only when a real user
 prompt needs a matching skill.
 
+## Automatic Skills.sh routing in v2.6.0
+
+A fresh installation searches Skills.sh alongside local skills. The router sends short topic queries to Skills.sh and fetches supported text bundles from public GitHub repositories. It checks source hashes and screens the content before caching it. Set `SKILL_ROUTER_SKILLS_SH=0` for offline CLI use, or set `"skills_sh": {"enabled": false}` in config.json to disable discovery for the installation and its managed Codex hook.
+
+Use `skill-router auto "Write a pattern matching function in Gleam."` to route and load one skill. For a multi-part task, `skill-router skills workflow plan` considers local and remote skills together, including multiple contributors to the same stage. Skill loads describe recognized account requirements. Use `skill-router skills check-auth --kind cli --name vercel --check` for the current session.
+
+Standalone binaries include a small starter catalog. A configured checkout supplies the full local catalog. Public remote bundles are pinned in the user cache. Executable assets and packages that fail screening require separate review.
+
 ## Why It Exists
 
 | Problem | This repo's answer |

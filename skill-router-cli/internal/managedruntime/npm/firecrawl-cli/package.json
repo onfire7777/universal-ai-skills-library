@@ -1,0 +1,8 @@
+{
+  "name": "router-managed-firecrawl-cli",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "firecrawl-cli": "1.30.0"
+  }
+}

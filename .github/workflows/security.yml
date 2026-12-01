@@ -15,6 +15,9 @@ on:
 permissions:
   contents: read
 
+env:
+  SKILL_ROUTER_SKILLS_SH: "0"
+
 jobs:
   gitleaks:
     name: gitleaks secret scan

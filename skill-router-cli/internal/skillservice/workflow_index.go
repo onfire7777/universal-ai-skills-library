@@ -201,7 +201,7 @@ func BuildWorkflowIndex() (*WorkflowIndex, error) {
 	workflowSnapshot.Lock()
 	workflowSnapshot.source, workflowSnapshot.index = source, index
 	workflowSnapshot.Unlock()
-	return index, nil
+	return withRegistryIndex(index)
 }
 
 func indexWorkflowBundle(root *os.Root, s manifestSkill, cache string, previous workflowCacheEntry, knownPaths map[string]bool) (workflowCacheEntry, int, bool, error) {
@@ -281,6 +281,9 @@ func indexWorkflowBundle(root *os.Root, s manifestSkill, cache string, previous 
 			readWorkflowFrontmatter(f.content, &b)
 			break
 		}
+	}
+	if b.Source.Official != nil && b.Source.Official.Delivery == "publisher-handoff" {
+		b.AutomaticHold = true // a locator is not an executable workflow
 	}
 	result.Bundle = b
 	for _, f := range files {

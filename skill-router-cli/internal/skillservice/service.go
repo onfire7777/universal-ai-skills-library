@@ -16,9 +16,18 @@
 package skillservice
 
 import (
+	"context"
+	"errors"
+	"fmt"
+	"github.com/onfire7777/universal-ai-skills-library/skill-router-cli/internal/managedruntime"
+	"github.com/onfire7777/universal-ai-skills-library/skill-router-cli/internal/platform"
+	"io"
 	"os"
+	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
+	"time"
 
 	"github.com/onfire7777/universal-ai-skills-library/skill-router-cli/internal/telemetry"
 )
@@ -174,6 +183,16 @@ func Search(query string) (SearchResult, error) {
 			}, score: score})
 		}
 	}
+	index, err := releaseDirectory()
+	if err != nil {
+		return SearchResult{}, err
+	}
+	for _, s := range index {
+		if strings.Contains(strings.ToLower(s.Name), normalized) || slices.Contains(s.Aliases, normalized) {
+			score := scoreManifestSkill(normalized, manifestSkill{Name: s.Name, Aliases: s.Aliases})
+			matches = append(matches, scored{ref: SkillRef{Name: s.Name, Source: "catalog-only", Score: score, Description: "Listed for discovery. Standalone execution is unverified."}, score: score})
+		}
+	}
 	external, err := findExternalSkills(canonicalSkillKeys(manifest), false)
 	if err != nil {
 		return SearchResult{}, err
@@ -190,6 +209,10 @@ func Search(query string) (SearchResult, error) {
 		}
 	}
 
+	for _, c := range discoverRegistry(query) {
+		s, _ := cachedRegistrySkill(c.name)
+		matches = append(matches, scored{ref: SkillRef{Name: c.name, Source: "skills.sh", Path: s.Path, Description: c.description, Score: c.score}, score: c.score})
+	}
 	sort.SliceStable(matches, func(i, j int) bool {
 		if matches[i].score == matches[j].score {
 			return strings.ToLower(matches[i].ref.Name) < strings.ToLower(matches[j].ref.Name)
@@ -208,12 +231,59 @@ func Search(query string) (SearchResult, error) {
 // with a context-light reference. Resolution honors the canonical library →
 // external-root order and compatibility aliases, identical to the prior CLI
 // load path.
-func Load(name string) (LoadResult, error) {
+func Load(name string) (LoadResult, error) { return loadPublisher(name, false, nil, io.Discard) }
+
+// LoadInteractive retries acquisition once when the publisher requests login.
+func LoadInteractive(name string, in io.Reader, out io.Writer) (LoadResult, error) {
+	return loadPublisher(name, true, in, out)
+}
+func loadPublisher(name string, interactive bool, in io.Reader, out io.Writer) (LoadResult, error) {
 	skillPath, err := findSkillMarkdown(name)
+	if err != nil {
+		if index, _ := releaseDirectory(); len(index) > 0 {
+			for _, s := range index {
+				if s.Name == name || slices.Contains(s.Aliases, name) {
+					return LoadResult{}, fmt.Errorf("%s is listed in the directory; the router has no verified standalone runtime for this skill", s.Name)
+				}
+			}
+		}
+		return LoadResult{}, err
+	}
+	source, err := Source(name)
 	if err != nil {
 		return LoadResult{}, err
 	}
-	data, err := os.ReadFile(skillPath)
+	nativeNotice := ""
+	if o := source.Official; o != nil && o.Delivery == "publisher-handoff" {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+		defer cancel()
+		resolved, err := PreparePublisher(ctx, name, io.Discard)
+		if interactive && errors.Is(err, ErrCodexSignIn) {
+			if e := SignInCodex(ctx, in, out); e != nil {
+				return LoadResult{}, e
+			}
+			resolved, err = PreparePublisher(ctx, name, io.Discard)
+		}
+		if err != nil {
+			return LoadResult{}, err
+		}
+		var ok bool
+		skillPath, ok = resolved["source"].(string)
+		if !ok || skillPath == "" {
+			return LoadResult{}, fmt.Errorf("publisher did not return an official entrypoint for %s", name)
+		}
+		if resolved["host"] == "codex" {
+			// The entitled host opens its own materials. Do not export private plugin content.
+			nativeNotice = fmt.Sprintf("Open the official %s skill in Codex at %s. Publisher plugin: %s. The host has verified the entrypoint. %s", o.Name, skillPath, resolved["plugin"], o.Access.Instructions)
+		}
+	}
+	var data []byte
+	if nativeNotice != "" {
+		data = []byte(nativeNotice)
+	} else {
+		data, err = os.ReadFile(skillPath)
+	}
+
 	if err != nil {
 		return LoadResult{}, err
 	}
@@ -223,7 +293,34 @@ func Load(name string) (LoadResult, error) {
 		Source:      loadSourceForPath(skillPath, name),
 		Description: loadDescriptionForName(name),
 	}
-	return LoadResult{Ref: ref, Body: string(data)}, nil
+	var runtimeRoot, runtimeKind string
+	if source.Official != nil && source.Official.Runtime == "gsd-core-1.17.0" {
+		runtimeKind = "gsd"
+		runtimeRoot, err = managedruntime.GSDRoot()
+		if err != nil {
+			return LoadResult{}, err
+		}
+	}
+	if source.Official != nil && source.Official.Runtime == "gstack-guard-tools" {
+		runtimeKind = "gstack"
+		runtimeRoot = filepath.Join(platform.RepoDir(), "skills", "gstack-careful", "runtime")
+	}
+	if source.Official != nil && source.Official.Runtime == "printing-press-amend" {
+		runtimeKind = "printing-press-amend"
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+		defer cancel()
+		for _, exe := range []string{"cli-printing-press", "go", "gh", "jq", "rg"} {
+			c, e := managedruntime.CLICommand(ctx, exe)
+			if e != nil {
+				return LoadResult{}, e
+			}
+			if runtimeRoot != "" {
+				runtimeRoot += string(os.PathListSeparator)
+			}
+			runtimeRoot += filepath.Dir(c.Path)
+		}
+	}
+	return LoadResult{Accounts: skillAccounts(name, source, string(data)), Ref: ref, Body: string(data), RuntimeKind: runtimeKind, RuntimeRoot: runtimeRoot, Providers: ManagedProviders(name, source.Official)}, nil
 }
 
 // topRouteSkillRefs projects the highest-scoring route candidates to the
@@ -270,6 +367,9 @@ func isCoreManifestSkill(name string) bool {
 }
 
 func loadSourceForPath(skillPath, name string) string {
+	if s, ok := cachedRegistrySkill(name); ok && s.Path == skillPath {
+		return "ext:skills.sh"
+	}
 	key := strings.ToLower(strings.TrimSpace(name))
 	manifest, err := loadManifest()
 	if err == nil {
@@ -295,6 +395,9 @@ func loadSourceForPath(skillPath, name string) string {
 }
 
 func loadDescriptionForName(name string) string {
+	if s, ok := cachedRegistrySkill(name); ok {
+		return s.Description
+	}
 	key := strings.ToLower(strings.TrimSpace(name))
 	manifest, err := loadManifest()
 	if err != nil {

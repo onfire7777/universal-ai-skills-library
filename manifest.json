@@ -1,6 +1,6 @@
 {
-  "version": "2.5.1",
-  "generated": "2026-11-25",
+  "version": "2.6.0",
+  "generated": "2026-12-01",
   "description": "Universal AI Skills Library manifest - machine-readable catalog of the shared skill corpus. Skill directories live under skills/ and are searched, preflight-routed, and loaded on demand through skill-router.",
   "canonical_id_policy": "Canonical skill ids are kebab-case top-level directory names. Legacy display names and old source names are aliases only.",
   "core_skills": [
@@ -1762,6 +1762,11 @@
       "name": "chatwork-automation",
       "directory": "skills/chatwork-automation",
       "description": "Automate Chatwork tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "check-auth",
+      "directory": "skills/check-auth",
+      "description": "Tell the user what to sign into for the Universal AI Skills Router. Check authentication for skills, CLIs, and MCP servers, including existing sessions, API keys, OAuth consent and publisher host access."
     },
     {
       "name": "children-data-minimization",
@@ -9971,6 +9976,11 @@
       "description": "Automate Veo tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "vercel-cli",
+      "directory": "skills/vercel-cli",
+      "description": "Vercel CLI expert guidance. Use when deploying, managing environment variables, linking projects, viewing logs, querying metrics, managing domains, managing feature flags with vercel flags, or interacting with the Vercel platform from the command line."
+    },
+    {
       "name": "vercel-cli-with-tokens",
       "directory": "skills/vercel-cli-with-tokens",
       "description": "Deploy and manage projects on Vercel using token-based authentication. Use when working with Vercel CLI using access tokens rather than interactive login — e.g. \"deploy to vercel\", \"set up vercel\", \"add environment variables to vercel\"."
@@ -10671,7 +10681,7 @@
       "description": "Automate Zyte API tasks via Rube MCP (Composio). Always search tools first for current schemas."
     }
   ],
-  "total_skills": 1796,
+  "total_skills": 1798,
   "alias_count": 259,
   "routing": {
     "primary_access": "skill-router skill <name>",

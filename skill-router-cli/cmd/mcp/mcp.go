@@ -26,7 +26,6 @@ type Bridge struct {
 
 var bridges = []Bridge{
 	{Name: "skill-seekers", Port: 8875, Task: "UniversalAI-SkillSeekersMcp", LogFile: "skill-seekers-mcp.log"},
-	{Name: "mempalace", Port: 8876, Task: "UniversalAI-MemPalaceMcp", LogFile: "mempalace-mcp.log"},
 	{Name: "context-mode", Port: 8877, Task: "UniversalAI-ContextModeMcp", LogFile: "context-mode-mcp.log"},
 	{Name: "lightpanda", Port: 8878, Task: "UniversalAI-LightpandaMcp", LogFile: "lightpanda-mcp.log", Optional: true, RequiresPath: `\\.\pipe\dockerDesktopLinuxEngine`},
 }
@@ -36,7 +35,7 @@ var Cmd = &cobra.Command{
 	Use:   "mcp",
 	Short: "Control MCP bridge infrastructure (start, stop, status, logs, watchdog)",
 	Long: `Manage the MCP (Model Context Protocol) bridge infrastructure.
-Controls 4 bridges: skill-seekers (8875), mempalace (8876),
+Controls 3 bridges: skill-seekers (8875),
 context-mode (8877), lightpanda (8878).
 Includes watchdog management and log viewing.`,
 }
@@ -163,7 +162,7 @@ var logsCmd = &cobra.Command{
 				return nil
 			}
 		}
-		return fmt.Errorf("unknown bridge: %s (available: skill-seekers, mempalace, context-mode, lightpanda)", name)
+		return fmt.Errorf("unknown bridge: %s (available: skill-seekers, context-mode, lightpanda)", name)
 	},
 }
 

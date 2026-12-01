@@ -58,6 +58,7 @@ func TestAgentRootsStayConservative(t *testing.T) {
 }
 
 func TestRepoDirFindsCurrentCheckoutFromNestedDirectory(t *testing.T) {
+	t.Setenv("SKILL_ROUTER_CONFIG_DIR", t.TempDir())
 	repo := t.TempDir()
 	// On macOS the temp root is under /var, a symlink to /private/var. RepoDir
 	// resolves the working directory via os.Getwd, so compare against the
@@ -148,7 +149,7 @@ func TestRepoDirDoesNotAutoSelectLegacyBrandedRepoName(t *testing.T) {
 	t.Setenv("HOME", home)
 	t.Setenv("USERPROFILE", home)
 
-	want := filepath.Join(home, "universal-ai-skills-library")
+	want := filepath.Join(ConfigDir(), "starter", starterRevision)
 	if got := RepoDir(); got != want {
 		t.Fatalf("expected canonical repo fallback %q, got %q", want, got)
 	}
@@ -175,7 +176,7 @@ func TestRepoDirIgnoresLegacyEnvOverride(t *testing.T) {
 	t.Setenv("HOME", home)
 	t.Setenv("USERPROFILE", home)
 
-	want := filepath.Join(home, "universal-ai-skills-library")
+	want := filepath.Join(ConfigDir(), "starter", starterRevision)
 	if got := RepoDir(); got != want {
 		t.Fatalf("expected legacy env override to be ignored and fallback to %q, got %q", want, got)
 	}

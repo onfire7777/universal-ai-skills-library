@@ -1,0 +1,21 @@
+{
+  "official": {
+    "publisher": "Vercel Labs",
+    "package": "vercel",
+    "entrypoint": "skills/vercel-cli/SKILL.md",
+    "version": "0.54.1",
+    "sha256": "6399a7d4f2fc8b7202c46ae4a63380c32ff8a994bd952985ee3f9b0fbf25b756",
+    "delivery": "bundled",
+    "url": "https://github.com/vercel/vercel-plugin/blob/HEAD/skills/vercel-cli/SKILL.md",
+    "access": {
+      "authentication": "required-for-account-operations",
+      "instructions": "Use Vercel’s official login for the intended team, or its scoped token flow. The workspace connection and a local CLI session are separate.",
+      "provider": "vercel",
+      "requires_host": false
+    },
+    "name": "vercel-cli"
+  },
+  "repoUrl": "https://github.com/vercel/vercel-plugin",
+  "upstreamPath": "skills/vercel-cli",
+  "upstreamTree": ""
+}
