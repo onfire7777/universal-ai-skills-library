@@ -107,7 +107,7 @@ func validateWorkflowRecord(r WorkflowRecord) error {
 				hasPass = true
 			case "failed":
 				if r.Status == "verified" {
-					return fmt.Errorf("a failing check cannot verify a contribution")
+					return fmt.Errorf("a failing check cannot verify a contribution: report the outcome of the linked criterion. If a pre-fix test failed for the expected assertion, describe that raw failure in observation and mark the expected-red criterion passed. Keep unexpected failures failed")
 				}
 			default:
 				return fmt.Errorf("test evidence requires a passed or failed outcome")
@@ -214,7 +214,7 @@ func reviewCurrentWorkflow(req WorkflowReviewRequest) (WorkflowReview, error) {
 		}
 		if len(r.Elements) == 0 {
 			if len(elements) != 1 {
-				return WorkflowReview{}, fmt.Errorf("contribution %s: identify each element to which the evidence applies", r.Contribution)
+				return WorkflowReview{}, fmt.Errorf("contribution %s: identify each element to which the evidence applies in records[].elements using the address strings returned by workflow_load", r.Contribution)
 			}
 			for key := range elements {
 				r.Elements = []string{key}

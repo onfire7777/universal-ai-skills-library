@@ -47,7 +47,7 @@ import (
 
 // Version is the CLI version. It is a var (not const) so release builds can
 // stamp it via -ldflags "-X .../cmd/root.Version=<tag>".
-var Version = "2.6.1"
+var Version = "2.6.2"
 
 var rootCmd = &cobra.Command{
 	Use:   "skill-router",
