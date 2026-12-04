@@ -20,7 +20,7 @@ var canonicalSkillID = regexp.MustCompile(`^[a-z0-9][a-z0-9._-]{0,127}$`)
 
 func workflowHookCommand() *cobra.Command {
 	cmd := &cobra.Command{
-		Use: "codex-hook", Short: "Return a compact routing hint for a Codex UserPromptSubmit event on stdin", Args: cobra.NoArgs,
+		Use: "codex-hook", Short: "Route a Codex UserPromptSubmit event and dispatch eligible workflow plans", Args: cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			repo, _ := cmd.Flags().GetString("repo")
 			state, _ := cmd.Flags().GetString("state")
@@ -53,17 +53,30 @@ func workflowHookCommand() *cobra.Command {
 	return cmd
 }
 
+type codexPrompt struct {
+	Event   string `json:"hook_event_name"`
+	Session string `json:"session_id"`
+	Turn    string `json:"turn_id"`
+	Prompt  string `json:"prompt"`
+}
+
 func codexHookResult(in io.Reader, out io.Writer) error {
-	var event struct {
-		Event  string `json:"hook_event_name"`
-		Prompt string `json:"prompt"`
-	}
+	return routeCodexPrompt(in, out, dispatchWorkflowPlan)
+}
+
+func routeCodexPrompt(in io.Reader, out io.Writer, dispatch func(codexPrompt) (string, error)) error {
+	var event codexPrompt
 	if err := json.NewDecoder(in).Decode(&event); err != nil || event.Event != userPromptEvent || strings.TrimSpace(event.Prompt) == "" {
 		return nil
 	}
 	hint := "no clear skill matched."
 	if skillservice.RecommendWorkflowPlan(event.Prompt) {
-		hint = "plan this multi-part request with workflow_plan or skill-router skills workflow plan. Keep the original prompt, identify each deliverable and independent review, and use source facets for specific platform, format and action requirements. Give each acceptance check an ID and link its observed evidence."
+		receipt, err := dispatch(event)
+		if err != nil {
+			hint = "automatic workflow planning could not start. Call workflow_plan with the original prompt before proceeding."
+		} else {
+			hint = fmt.Sprintf("workflow_plan has been dispatched for this turn. Before starting the task, retrieve its result with skill-router skills workflow await --receipt %s. Use the returned plan with workflow_load for each applicable stage. If retrieval fails, call workflow_plan with the original prompt. Replan when requirements, independent checks or runtime evidence need refinement.", quoteReceipt(receipt))
+		}
 	} else {
 		route, err := skillservice.Route(event.Prompt, skillservice.RouteOptions{HookEvent: userPromptEvent})
 		switch {

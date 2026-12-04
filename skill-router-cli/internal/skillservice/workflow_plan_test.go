@@ -273,3 +273,25 @@ func TestNaturalWorkflowDistinguishesConjunctionFromDependency(t *testing.T) {
 		t.Fatalf("checks lost their shared prerequisite: %+v", serial)
 	}
 }
+
+func TestRecommendNamedPassesAndCoordinatedEditing(t *testing.T) {
+	for _, prompt := range []string{
+		"Apply $copywriting and $proofreading to this invitation.",
+		"$editor, $copy-check: review the draft.",
+		"Write an invitation and proofread the wording.",
+		"Summarize the discussion and draft an email.",
+	} {
+		if !RecommendWorkflowPlan(prompt) {
+			t.Errorf("missed multiple requested passes in %q", prompt)
+		}
+	}
+	for _, prompt := range []string{
+		"Show the difference between $5 and $20.",
+		"Print $PATH and $SHELL.",
+		"Use $copywriting for this invitation.",
+	} {
+		if RecommendWorkflowPlan(prompt) {
+			t.Errorf("unexpected plan for %q", prompt)
+		}
+	}
+}

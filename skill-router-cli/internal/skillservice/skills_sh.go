@@ -292,6 +292,11 @@ func discoverRegistry(prompt string) []routeCandidate {
 // Each distinct requirement participates in discovery even when it has local
 // matches. Subsequent load/review validates the saved plan without networking.
 func discoverWorkflowRegistry(reqs []WorkflowRequirement) {
+	// Automatic plans use the installed catalog and previously cached registry
+	// bundles. Interactive searches can still refresh those sources.
+	if os.Getenv("SKILL_ROUTER_SKILLS_SH_HOOK") == "1" {
+		return
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
 	seen := map[string]bool{}

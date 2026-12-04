@@ -219,3 +219,95 @@ func TestReorderedIndependentNamedReviewsPreserveDistinctCheckIdentities(t *test
 		t.Fatal(checks)
 	}
 }
+
+func TestBriefResponseFormatDoesNotCreateAnIndependentWorkflow(t *testing.T) {
+	for _, prompt := range []string{
+		"What is 8 plus 7? Please reply with the number only.",
+		"Name the capital of France. Answer in one word.",
+		"Respond in a single sentence. What is photosynthesis?",
+	} {
+		rs := naturalRequirements(prompt)
+		if RecommendWorkflowPlan(prompt) || len(rs) != 1 || len(rs[0].Limits) != 1 {
+			t.Errorf("expected one task with a retained reply format for %q, got %+v", prompt, rs)
+		}
+	}
+	for _, prompt := range []string{
+		"Compare the two rooms. Then check whether reversing the weights changes the winner. Reply with the result only.",
+		"Measure the audio peak. Do not resample the file. Answer with the number only.",
+	} {
+		if !RecommendWorkflowPlan(prompt) {
+			t.Errorf("substantive requirements lost for %q", prompt)
+		}
+	}
+}
+
+func TestSuppliedInputsAndReplyPlacementStayWithRequestedWork(t *testing.T) {
+	tests := []struct {
+		name            string
+		prompt          string
+		tasks           []string
+		data            []string
+		dataStage       int
+		placement       string
+		placementStages []int
+	}{
+		{"meeting", "Turn these meeting notes into a three-row action table with owners and deadlines. Then draft a short follow-up email for the people who attended. Notes: Ada will send the floor plan on Tuesday. Bo will confirm the chairs by Wednesday. Inez will publish the rota on Friday. Please give me both in this chat.",
+			[]string{"action table", "follow-up email"}, []string{"Notes: Ada will send the floor plan on Tuesday", "Bo will confirm the chairs by Wednesday", "Inez will publish the rota on Friday"}, 0, "Please give me both in this chat.", []int{0, 1}},
+		{"keyboard", "Write concise interface copy for a desktop settings dialog that switches from light mode to dark mode. Then give me a separate keyboard-only check for focus order, activating the switch, and closing the dialog. Put the copy and checklist in your reply.",
+			[]string{"interface copy", "keyboard-only check"}, nil, 0, "Put the copy and checklist in your reply.", []int{0, 1}},
+		{"scores", "Compare two library workshop rooms with a simple weighted score: travel convenience is 60% and seating comfort is 40%. Elm scores 9 and 4, while Ash scores 5 and 8. Check whether swapping the weights changes the winner, then give the librarian a one-sentence recommendation.",
+			[]string{"weighted score", "swapping the weights", "recommendation"}, []string{"Elm scores 9 and 4, while Ash scores 5 and 8"}, 0, "", nil},
+		{"frontloaded notes", "Notes: Álvaro will check the keyboard focus on the form. Bo will use the existing brand. Summarize the notes in a table. Separately, draft an invitation. Put the table in your reply.",
+			[]string{"table", "invitation"}, []string{"Notes: Álvaro will check the keyboard focus on the form", "Bo will use the existing brand"}, 0, "Put the table in your reply.", []int{0}},
+		{"new deliverable", "Write a summary. Give me the budget in your reply.", []string{"summary", "budget"}, nil, 0, "", nil},
+		{"inline score check", "Compare the scores. Elm scores 9 and 4, then check the total.", []string{"Compare", "check the total"}, []string{"Elm scores 9 and 4"}, 0, "", nil},
+		{"independent action after notes", "Summarize the notes. Notes: Ada will order chairs, then confirm the booking. Bo will lead, separately, draft an invitation.", []string{"Summarize", "draft an invitation"}, []string{"Notes: Ada will order chairs, then confirm the booking", "Bo will lead"}, 0, "", nil},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			rs, err := normalizeRequirements(WorkflowPlanRequest{Prompt: tc.prompt})
+			if err != nil || len(rs) != len(tc.tasks) {
+				t.Fatalf("requirements: %+v, error: %v", rs, err)
+			}
+			for i, r := range rs {
+				if !strings.Contains(r.Text, tc.tasks[i]) {
+					t.Fatalf("wrong task %d: %+v", i, r)
+				}
+				for _, data := range tc.data {
+					present := slices.ContainsFunc(r.Sources, func(s WorkflowTextSpan) bool { return s.Text == data })
+					if present != (i == tc.dataStage) || strings.Contains(r.Text, data) {
+						t.Fatalf("input scope: %+v", r)
+					}
+				}
+				if tc.placement != "" {
+					found := slices.ContainsFunc(r.Limits, func(s WorkflowTextSpan) bool { return s.Text == tc.placement })
+					if found != slices.Contains(tc.placementStages, i) {
+						t.Fatalf("reply placement scope: %+v", r)
+					}
+				}
+				for _, s := range append(slices.Clone(r.Sources), r.Limits...) {
+					if tc.prompt[s.Start:s.End] != s.Text {
+						t.Fatal(s)
+					}
+				}
+			}
+			if tc.name == "frontloaded notes" && len(rs[1].DependsOn) != 0 {
+				t.Fatal("independent invitation acquired a dependency", rs)
+			}
+		})
+	}
+}
+
+func TestStructuredRequirementsKeepOnlyTheirOwnSuppliedData(t *testing.T) {
+	prompt := "Summarize the meeting notes. Separately, draft an invitation. Notes: Ada will send a map. Bo will print it."
+	input := []WorkflowRequirement{{ID: "invitation", Text: "Draft an invitation"}, {ID: "summary", Text: "Summarize meeting notes"}}
+	rs, err := normalizeRequirements(WorkflowPlanRequest{Prompt: prompt, Requirements: input})
+	if err != nil || len(rs) != 2 || len(rs[0].Sources) != 0 || len(rs[1].Sources) != 2 || len(input[1].Sources) != 0 {
+		t.Fatal(rs, err)
+	}
+	for _, s := range rs[1].Sources {
+		if prompt[s.Start:s.End] != s.Text {
+			t.Fatal(s)
+		}
+	}
+}

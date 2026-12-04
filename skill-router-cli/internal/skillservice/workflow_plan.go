@@ -82,7 +82,21 @@ var explicitName = regexp.MustCompile("(?i)(?:\\$|(?:use|using|apply|invoke|load
 var requirementID = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$`)
 
 func naturalRequirements(prompt string) []WorkflowRequirement {
-	in := splitTaskIntent(prompt)
+	return requirementsFromIntent(prompt, splitTaskIntent(prompt))
+}
+
+func requirementsFromIntent(prompt string, in taskIntent) []WorkflowRequirement {
+	if len(in.inputs) > 0 {
+		// Domain keywords in quoted notes or scores describe input data. Only
+		// the request can introduce a prerequisite or a verification pass.
+		request := []byte(prompt)
+		for _, span := range in.inputs {
+			for i := span.Start; i < span.End; i++ {
+				request[i] = ' '
+			}
+		}
+		prompt = string(request)
+	}
 	var result []WorkflowRequirement
 	intake, haveIntake := intakeRequirement(prompt, in)
 	if haveIntake {
@@ -95,8 +109,8 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 		}
 		parts = append(parts, c.text)
 	}
-	if len(result) == 0 && len(parts) == 0 && len(in.limits) > 0 {
-		return []WorkflowRequirement{{ID: "step-1", Kind: "constraint", Text: "Clarify the requested positive action", NeedsInput: "No positive action was requested.", Limits: in.limits}}
+	if len(result) == 0 && len(parts) == 0 && (len(in.limits) > 0 || len(in.inputs) > 0) {
+		return []WorkflowRequirement{{ID: "step-1", Kind: "constraint", Text: "Clarify the requested positive action", NeedsInput: "No positive action was requested.", Limits: in.limits, Sources: in.inputs}}
 	}
 	// Context supplied by the user is an input to implementation. An accessibility
 	// constraint also calls for a separate observable check after the edit.
@@ -251,7 +265,11 @@ func RecommendWorkflowPlan(prompt string) bool {
 		return false
 	}
 	rs := naturalRequirements(prompt)
-	return len(rs) > 1 || slices.ContainsFunc(rs, func(r WorkflowRequirement) bool { return len(r.Limits) > 0 || r.NeedsInput != "" })
+	return len(rs) > 1 || slices.ContainsFunc(rs, func(r WorkflowRequirement) bool {
+		return r.NeedsInput != "" || multipleNamedPasses.MatchString(r.Text) || slices.ContainsFunc(r.Limits, func(limit WorkflowTextSpan) bool {
+			return !replyFormat.MatchString(limit.Text) && !replyPlacement.MatchString(limit.Text)
+		})
+	})
 }
 
 func normalizeRequirements(req WorkflowPlanRequest) ([]WorkflowRequirement, error) {

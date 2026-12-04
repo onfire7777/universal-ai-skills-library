@@ -17,6 +17,7 @@ func TestWorkflowCLIAndPromptHook(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Setenv("SKILL_ROUTER_REPO_DIR", fixture)
+	t.Setenv("SKILL_ROUTER_SKILLS_SH", "0")
 	t.Setenv("SKILL_ROUTER_CONFIG_DIR", t.TempDir())
 	t.Setenv("SKILL_ROUTER_SKILLS_SOURCE", filepath.Join(fixture, "skills"))
 	request := `{"prompt":"Organize files in the folder","requirements":[{"id":"tidy","text":"Organize files in the folder","skills":["file-organizer"]}]}`
@@ -61,7 +62,7 @@ func TestWorkflowCLIAndPromptHook(t *testing.T) {
 	hook := func(input string) string {
 		t.Helper()
 		var out bytes.Buffer
-		if err := codexHookResult(strings.NewReader(input), &out); err != nil {
+		if err := routeCodexPrompt(strings.NewReader(input), &out, func(event codexPrompt) (string, error) { return filepath.Join(t.TempDir(), "receipt"), nil }); err != nil {
 			t.Fatal(err)
 		}
 		return out.String()
@@ -69,8 +70,8 @@ func TestWorkflowCLIAndPromptHook(t *testing.T) {
 	if s := hook(`{"hook_event_name":"Stop","prompt":"Use the brand guidelines"}`); s != "" {
 		t.Fatalf("unrelated event routed: %s", s)
 	}
-	if s := hook(`{"hook_event_name":"UserPromptSubmit","prompt":"Refresh the dashboard to match our existing brand and make common tasks easier for keyboard users."}`); !strings.Contains(s, "plan this multi-part request") {
-		t.Fatalf("expected workflow recommendation: %s", s)
+	if s := hook(`{"hook_event_name":"UserPromptSubmit","prompt":"Refresh the dashboard to match our existing brand and make common tasks easier for keyboard users."}`); !strings.Contains(s, "workflow_plan has been dispatched") {
+		t.Fatalf("expected workflow dispatch: %s", s)
 	}
 	if s := hook(`{"hook_event_name":"UserPromptSubmit","prompt":"Organize and rename messy files in this folder"}`); !strings.Contains(s, "candidate file-organizer") {
 		t.Fatalf("expected single candidate: %s", s)

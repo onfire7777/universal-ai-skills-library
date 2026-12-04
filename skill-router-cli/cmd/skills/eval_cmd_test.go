@@ -22,6 +22,7 @@ func configureEvalCmdFixture(t *testing.T) {
 	t.Setenv("USERPROFILE", home)
 	t.Setenv("SKILL_ROUTER_SKILLS_DIR", filepath.Join(home, ".agent", "skills"))
 	t.Setenv("SKILL_ROUTER_EXTERNAL_SKILL_ROOTS", "")
+	t.Setenv("SKILL_ROUTER_SKILLS_SH", "0")
 	t.Setenv("SKILL_ROUTER_REPO_DIR", fixture)
 	t.Setenv("SKILL_ROUTER_CONFIG_DIR", t.TempDir())
 }

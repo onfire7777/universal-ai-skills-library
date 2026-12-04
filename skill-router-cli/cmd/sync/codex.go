@@ -34,8 +34,12 @@ user prompts. When absent, run one fallback from the canonical checkout
 %q using the router executable %q with arguments
 preflight --hook-event UserPromptSubmit --json -- <literal-user-prompt>.
 
-For work with multiple deliverables, constraints, named skills or checks, call
-workflow_plan even when preflight suggests a single candidate or has no match.
+When the hook supplies a planning receipt, run its workflow await command before
+delegating or starting the task. Use the returned plan for workflow_load. Call
+workflow_plan yourself when the receipt fails, the plan needs refinement, or
+multi-part work has no receipt. A single preflight candidate can cover only part
+of a request. Refine the plan when it lacks an independent pass, an acceptance
+criterion, a source facet or a required runtime binding.
 Keep the user's original task in the prompt. Identify the requirements separately
 and retain requested independent passes. Set requirements[].facets for details
 the sources must address, such as a platform, output format, action or check.

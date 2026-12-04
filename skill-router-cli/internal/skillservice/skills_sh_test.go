@@ -69,6 +69,15 @@ func TestRegistryScreenBeforePublishing(t *testing.T) {
 					t.Fatal("cached bytes changed")
 				}
 				before := calls
+				t.Setenv("SKILL_ROUTER_SKILLS_SH_HOOK", "1")
+				discoverWorkflowRegistry([]WorkflowRequirement{{Text: "Write an example in Rust."}})
+				if calls != before {
+					t.Fatal("an automatic workflow contacted the external registry")
+				}
+				index, err := withRegistryIndex(&WorkflowIndex{search: &workflowSearchIndex{}})
+				if err != nil || len(index.Bundles) != 1 || index.Bundles[0].Skill != registryName(hit) {
+					t.Fatalf("automatic workflow lost the screened cached skill: %v, %v", index, err)
+				}
 				registryCandidates(context.Background(), "Write a function in gleam.")
 				if calls != before {
 					t.Fatal("warm lookup contacted registry")

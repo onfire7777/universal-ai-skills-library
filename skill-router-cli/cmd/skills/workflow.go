@@ -50,7 +50,7 @@ func workflowCommand() *cobra.Command {
 		return writeWorkflowJSON(cmd, result)
 	}
 
-	group.AddCommand(index, plan, workflowHookCommand(),
+	group.AddCommand(index, plan, workflowHookCommand(), workflowAwaitCommand(), workflowWorkerCommand(),
 		workflowRequestCommand("search", "Find applicable source sections for a requirement", workflowio.Search),
 		workflowRequestCommand("load", "Read the full skills and supporting files for a planned stage", workflowio.Load),
 		workflowRequestCommand("review", "Check contribution records against the plan and supplied evidence", workflowio.Review),
