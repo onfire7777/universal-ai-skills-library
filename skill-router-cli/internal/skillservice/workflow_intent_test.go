@@ -311,3 +311,12 @@ func TestStructuredRequirementsKeepOnlyTheirOwnSuppliedData(t *testing.T) {
 		}
 	}
 }
+
+func TestLabeledMissingInputStillBlocksDependentWork(t *testing.T) {
+	prompt := "Notes: The ledger file is missing. List the inputs I need before reconciling it. Then reconcile the ledger."
+	steps := naturalRequirements(prompt)
+	if len(steps) != 2 || steps[0].Kind != "prerequisite" || !strings.Contains(steps[0].NeedsInput, "ledger") ||
+		!slices.Contains(steps[1].DependsOn, steps[0].ID) {
+		t.Fatalf("labeled missing input lost prerequisite: %+v", steps)
+	}
+}

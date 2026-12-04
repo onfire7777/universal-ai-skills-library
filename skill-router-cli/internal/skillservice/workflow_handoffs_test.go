@@ -44,7 +44,7 @@ func TestRecommendationFollowsCheckedDecisionEvidence(t *testing.T) {
 	if len(reqs) != 3 || !slices.Equal(reqs[2].DependsOn, []string{reqs[1].ID}) {
 		t.Fatalf("decision readout lost the checked result: %+v", reqs)
 	}
-	if checkedDecisionReadout(reqs[1], WorkflowRequirement{Kind: "deliverable", Text: "Separately, provide a book recommendation"}) || checkedDecisionReadout(reqs[1], WorkflowRequirement{Kind: "deliverable", Text: "Recommend a book about the winner"}) {
+	if checkedDecisionReadout(reqs[1], WorkflowRequirement{Kind: "deliverable", Text: "Give the librarian a parking recommendation"}) || checkedDecisionReadout(reqs[1], WorkflowRequirement{Kind: "deliverable", Text: "Separately, provide a book recommendation"}) || checkedDecisionReadout(reqs[1], WorkflowRequirement{Kind: "deliverable", Text: "Recommend a book about the winner"}) {
 		t.Fatal("linked an independent recommendation")
 	}
 	fixture := planningFixture(t)

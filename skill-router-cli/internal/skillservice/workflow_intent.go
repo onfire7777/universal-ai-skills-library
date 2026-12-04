@@ -116,6 +116,9 @@ func splitTaskIntent(prompt string) taskIntent {
 		if span.Text == "" {
 			continue
 		}
+		if absentInput.MatchString(span.Text) && intakeRequest.MatchString(prompt) {
+			in.missing = span.Text
+		}
 		inputBlock = suppliedInputKind(span.Text, inputBlock)
 		if inputBlock != "" {
 			inputKinds = append(inputKinds, inputBlock)
@@ -185,9 +188,6 @@ func splitTaskIntent(prompt string) taskIntent {
 				span = WorkflowTextSpan{from, from + len(raw), raw}
 			}
 			in.clauses = append(in.clauses, intentClause{text: text, span: span})
-		}
-		if absentInput.MatchString(raw) && intakeRequest.MatchString(prompt) {
-			in.missing = strings.TrimSpace(raw)
 		}
 	}
 	// Match supplied data to the action naming it, including when the data

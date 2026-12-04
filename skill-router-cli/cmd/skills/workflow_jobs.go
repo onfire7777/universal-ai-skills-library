@@ -305,7 +305,7 @@ func callHookPlanner(ctx context.Context, prompt string) ([]byte, error) {
 func workflowAwaitCommand() *cobra.Command {
 	cmd := &cobra.Command{Use: "await", Short: "Wait for a Codex hook receipt and read its verified workflow plan", Args: cobra.NoArgs}
 	dir := cmd.Flags().String("receipt", "", "Absolute turn receipt directory supplied by the Codex hook")
-	timeout := cmd.Flags().Duration("timeout", 90*time.Second, "Maximum time to wait for a completed receipt")
+	timeout := cmd.Flags().Duration("timeout", planWorkerTimeout+5*time.Second, "Maximum time to wait for a completed receipt")
 	cmd.RunE = func(cmd *cobra.Command, args []string) error {
 		if !filepath.IsAbs(*dir) || *timeout <= 0 || *timeout > 5*time.Minute {
 			return errors.New("use an absolute --receipt and positive --timeout up to 5m")

@@ -51,7 +51,7 @@ var contextStatement = regexp.MustCompile(`(?i)^(?:(?:our|the|my)\b.{1,100}?\b(?
 
 // A recommendation with no new subject can consume the outcome of a sensitivity
 // check. A recommendation about a separately named object keeps its own scope.
-var decisionReadout = regexp.MustCompile(`(?i)\b(?:recommendations?(?:\s+(?:from|based on|using)\s+(?:these|those|the)\s+(?:results|findings))?|recommend\s+(?:(?:an?|the|which)\s+(?:best\s+|winning\s+)?(?:option|alternative|choice)|one))\s*[.!?]?$`)
+var decisionReadout = regexp.MustCompile(`(?i)\b(?:(?:an?|the|your|our|give|deliver|provide|present|make|write|state)\s+(?:(?:brief|short|clear|concise|final|one[- ]sentence|single[- ]sentence)\s+)*recommendations?(?:\s+(?:from|based on|using)\s+(?:these|those|the)\s+(?:results|findings))?|recommend\s+(?:(?:an?|the|which)\s+(?:best\s+|winning\s+)?(?:option|alternative|choice)|one))\s*[.!?]?$`)
 var decisionCheck = regexp.MustCompile(`(?i)\b(?:sensitivity|(?:swapping|reversing|changing|varying|adjusting)\s+(?:the\s+)?weights?|(?:changes?|flips?|reverses?)\s+(?:the\s+)?(?:winner|ranking|decision|preferred option))\b`)
 var decisionRationale = regexp.MustCompile(`(?i)\b(?:sensitivity|trade[- ]offs?|weighted scores?|rationale|ranking|winning (?:choice|option)|best[- ]scoring option)\b`)
 var recommendationInstruction = regexp.MustCompile(`(?i)\b(?:(?:deliver|give|present|provide|make|write|state|include|justify|explain)\b[^.;!?\n]{0,100}\brecommendations?|recommend\s+(?:the|an?)\s+(?:best |winning |top[- ]ranked )?(?:option|choice|alternative))\b`)

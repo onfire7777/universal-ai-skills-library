@@ -165,3 +165,10 @@ func TestHookPlanFailureAndExpiry(t *testing.T) {
 		t.Fatal("expired private data retained")
 	}
 }
+
+func TestAwaitDefaultCoversWorkerDeadline(t *testing.T) {
+	timeout, err := workflowAwaitCommand().Flags().GetDuration("timeout")
+	if err != nil || timeout <= planWorkerTimeout {
+		t.Fatalf("reader timeout %v must include worker completion and receipt publication: %v", timeout, err)
+	}
+}
