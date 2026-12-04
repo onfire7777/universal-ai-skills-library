@@ -162,7 +162,7 @@ codex mcp get universal-ai-skills
 
 After configuration changes, open a fresh Codex session. For an eligible multi-part prompt the trusted submit hook starts a local worker that calls the router’s MCP `workflow_plan` tool with the original prompt. The worker uses the configured catalog and previously cached registry skills. The hook hands Codex a private, turn-specific receipt. This lets planning run under the existing host hook timeout while Mnemosyne runs its own prompt hook.
 
-Use `skill-router skills workflow await --receipt <path>` to wait for the result and verify its digest. The command prints the full plan for `workflow_load`. If planning fails, use the configured MCP or CLI planner directly. Refine the plan when the prompt requires additional checks, source facets or host tool bindings. For a single task, the hook continues to use preflight.
+Use `skill-router skills workflow await --receipt <path>` to wait for the result and verify its digest. The command prints the full plan for `workflow_load`. The plan includes the original prompt and is saved under the local hook state directory. Later eligible submissions prune receipts older than 24 hours and cap the recent history at 128 completed jobs. Save a task-local copy if a workflow must resume later. If planning fails, use the configured MCP or CLI planner directly. Refine the plan when the prompt requires additional checks, source facets or host tool bindings. For a single task, the hook continues to use preflight.
 
 ## How multi-stage coverage is tested
 

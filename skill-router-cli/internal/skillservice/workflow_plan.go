@@ -229,9 +229,9 @@ func requirementsFromIntent(prompt string, in taskIntent) []WorkflowRequirement 
 		} else if previousWork != "" && depends && (refersBack || r.Kind == "verification") && previousContext != "" && inheritsArtifactContext(previousContext, r.Text) {
 			r.Text += " (context: " + previousContext + ")"
 		}
-		if i > 0 && r.Kind == "deliverable" && analysisReadout.MatchString(r.Text) {
+		if i > 0 && r.Kind == "deliverable" {
 			prior := result[i-1]
-			if prior.Kind == "verification" && checkedFindings.MatchString(prior.Text) {
+			if (analysisReadout.MatchString(r.Text) && prior.Kind == "verification" && checkedFindings.MatchString(prior.Text)) || checkedDecisionReadout(prior, *r) {
 				r.DependsOn = []string{prior.ID}
 			}
 		}
@@ -531,6 +531,7 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 		methods, operationGaps := groundWorkflowOperations(index, plan.Request.Prompt, r, methods, lookup, eligible)
 		stage.Gaps = append(stage.Gaps, operationGaps...)
 		methods = addStageProcedures(index, plan.Prompt, scoped, methods, lookup, eligible)
+		methods = checkedDecisionMethods(index, r, methods, lookup, states)
 		methods = limitMethods(r, methods)
 		methods = readOnlyMeasurementSections(index, r, methods)
 		if namedOnly {

@@ -2,6 +2,7 @@ package skillservice
 
 import (
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -47,3 +48,55 @@ func coordinatedHandoff(prompt, previous, current string) bool {
 }
 
 var contextStatement = regexp.MustCompile(`(?i)^(?:(?:our|the|my)\b.{1,100}?\b(?:says|states|reports|repeats|asserts)\b|[[:alpha:]][^.!?]{0,60}?\bis\s+(?:slow|unavailable|unresponsive|outdated)\s+(?:in|when|on|for)\b)`)
+
+// A recommendation with no new subject can consume the outcome of a sensitivity
+// check. A recommendation about a separately named object keeps its own scope.
+var decisionReadout = regexp.MustCompile(`(?i)\b(?:recommendations?(?:\s+(?:from|based on|using)\s+(?:these|those|the)\s+(?:results|findings))?|recommend\s+(?:(?:an?|the|which)\s+(?:best\s+|winning\s+)?(?:option|alternative|choice)|one))\s*[.!?]?$`)
+var decisionCheck = regexp.MustCompile(`(?i)\b(?:sensitivity|(?:swapping|reversing|changing|varying|adjusting)\s+(?:the\s+)?weights?|(?:changes?|flips?|reverses?)\s+(?:the\s+)?(?:winner|ranking|decision|preferred option))\b`)
+var decisionRationale = regexp.MustCompile(`(?i)\b(?:sensitivity|trade[- ]offs?|weighted scores?|rationale|ranking|winning (?:choice|option)|best[- ]scoring option)\b`)
+var recommendationInstruction = regexp.MustCompile(`(?i)\b(?:(?:deliver|give|present|provide|make|write|state|include|justify|explain)\b[^.;!?\n]{0,100}\brecommendations?|recommend\s+(?:the|an?)\s+(?:best |winning |top[- ]ranked )?(?:option|choice|alternative))\b`)
+
+func checkedDecisionReadout(prior, next WorkflowRequirement) bool {
+	return prior.Kind == "verification" && next.Kind == "deliverable" && !independentWork.MatchString(next.Text) && decisionReadout.MatchString(next.Text) && decisionCheck.MatchString(prior.Text)
+}
+
+// Follow the verified producer only when its original instructions connect a
+// recommendation to the decision evidence. A cosmetic match such as sentence
+// count cannot justify selecting another skill to determine the winner.
+func checkedDecisionMethods(idx *WorkflowIndex, r WorkflowRequirement, methods []WorkflowContribution, lookup map[string]*WorkflowBundle, states map[string]WorkflowStage) []WorkflowContribution {
+	if len(r.DependsOn) != 1 || r.Selection == "explicit" || len(r.Skills)+len(r.Elements)+len(r.Facets) > 0 || slices.ContainsFunc(methods, func(c WorkflowContribution) bool { return c.Requested }) {
+		return methods
+	}
+	prior := states[r.DependsOn[0]]
+	if !checkedDecisionReadout(prior.Requirement, r) {
+		return methods
+	}
+	var grounded []WorkflowContribution
+	for _, c := range prior.Contributions {
+		b := lookup[c.Skill]
+		if b == nil || slices.ContainsFunc(grounded, func(g WorkflowContribution) bool { return g.Skill == c.Skill }) {
+			continue
+		}
+		var selected WorkflowElement
+		var procedure WorkflowProcedureLines
+		for _, e := range b.Elements {
+			if !applicableElement(e, r) || e.File != "SKILL.md" {
+				continue
+			}
+			for i, line := range strings.Split(idx.sourceText(e), "\n") {
+				if recommendationInstruction.MatchString(line) && decisionRationale.MatchString(line) && !sourceNegation.MatchString(line) {
+					selected = e
+					procedure = WorkflowProcedureLines{File: e.File, StartLine: e.StartLine + i, EndLine: e.StartLine + i, Purpose: "Use the checked decision evidence to deliver the recommendation."}
+					break
+				}
+			}
+			if selected.File != "" {
+				break
+			}
+		}
+		if selected.File != "" {
+			grounded = append(grounded, WorkflowContribution{Skill: c.Skill, Method: selected.Title, Elements: []WorkflowElement{selected}, ProcedureLines: []WorkflowProcedureLines{procedure}, Reason: "The preceding check's source explains how its decision evidence supports the recommendation."})
+		}
+	}
+	return grounded
+}
