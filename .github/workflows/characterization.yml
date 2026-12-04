@@ -72,6 +72,15 @@ jobs:
         # P@1 / MRR / Recall@5 / abstention REGRESS vs the committed baseline.
         run: python3 tests/routing-eval/run_eval.py --check
 
+      - name: Install the media tools required by workflow fixtures
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
+
       - name: Check multi-skill requirement coverage against the live corpus
         run: python3 tests/workflow-eval/run.py
 
@@ -91,10 +100,6 @@ jobs:
 
       - name: Verify read-only routing, timed captions and missing inputs through CLI and MCP
         run: |
-          if ! command -v ffmpeg >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
           for surface in cli mcp; do
             python3 tests/workflow-eval/utilization.py --surface "$surface" --cache "$RUNNER_TEMP/utilization-cache"
           done
