@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "wrangler": "4.170.0"
+    "wrangler": "4.171.0"
   }
 }
