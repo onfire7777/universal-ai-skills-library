@@ -65,7 +65,13 @@ func Build(ctx context.Context, o Options) (Report, error) {
 				continue
 			}
 			alias := o.Name != "" && slices.Contains(s.Aliases, o.Name)
-			e := Entry{"skill", s.Name, "", "unverified", "unknown", "Publisher access requirements are unverified."}
+			e := Entry{
+				Kind:        "skill",
+				Name:        s.Name,
+				Requirement: "unverified",
+				Status:      "unknown",
+				Action:      "Publisher access requirements are unverified.",
+			}
 			if p := s.Official; p != nil {
 				e.Provider = p.Access.Provider
 				if e.Provider == "" {
@@ -135,7 +141,14 @@ func Build(ctx context.Context, o Options) (Report, error) {
 		if err != nil {
 			return r, err
 		}
-		r.Entries = append(r.Entries, Entry{"skill", o.Name, "Skills.sh", "none-for-instructions", "no-sign-in", "The screened public skill is cached locally. Publisher operations may have separate account requirements."})
+		r.Entries = append(r.Entries, Entry{
+			Kind:        "skill",
+			Name:        o.Name,
+			Provider:    "Skills.sh",
+			Requirement: "none-for-instructions",
+			Status:      "no-sign-in",
+			Action:      "The screened public skill is cached locally. Publisher operations may have separate account requirements.",
+		})
 		for _, notice := range loaded.Accounts {
 			if o.Check && notice.Kind == "cli" {
 				for _, c := range clis {
@@ -157,7 +170,13 @@ func Build(ctx context.Context, o Options) (Report, error) {
 			}
 		}
 		if o.Kind == "cli" && o.Name != "" && len(r.Entries) == 0 {
-			add(Entry{"cli", o.Name, "", "unverified", "unknown", "The router has no verified account check for this executable. Consult its publisher."})
+			add(Entry{
+				Kind:        "cli",
+				Name:        o.Name,
+				Requirement: "unverified",
+				Status:      "unknown",
+				Action:      "The router has no verified account check for this executable. Consult its publisher.",
+			})
 		}
 	}
 	if o.Kind == "" || o.Kind == "mcp" {
@@ -241,7 +260,14 @@ func checkAll(ctx context.Context, o Options) (Report, error) {
 }
 
 func cliEntry(ctx context.Context, c cliPolicy, check bool) Entry {
-	e := Entry{"cli", c.Name, c.Provider, c.Requirement, "unchecked", c.Action}
+	e := Entry{
+		Kind:        "cli",
+		Name:        c.Name,
+		Provider:    c.Provider,
+		Requirement: c.Requirement,
+		Status:      "unchecked",
+		Action:      c.Action,
+	}
 	if c.Requirement == "none" {
 		e.Status = "no-sign-in"
 		return e
@@ -434,7 +460,14 @@ func hostEntries(ctx context.Context) ([]Entry, error) {
 	}
 	entries := make([]Entry, 0, len(servers))
 	for _, s := range servers {
-		e := Entry{"mcp", s.Name, "Codex host", "provider-managed", "host-auth-unconfirmed", "Use the owning host to check access to the selected operation."}
+		e := Entry{
+			Kind:        "mcp",
+			Name:        s.Name,
+			Provider:    "Codex host",
+			Requirement: "provider-managed",
+			Status:      "host-auth-unconfirmed",
+			Action:      "Use the owning host to check access to the selected operation.",
+		}
 		switch {
 		case !s.Enabled:
 			e.Status = "host-disabled"

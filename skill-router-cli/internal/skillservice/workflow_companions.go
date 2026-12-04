@@ -21,6 +21,7 @@ func procedure(task, stage, topic, section, query, reason string) stageProcedure
 }
 
 var stageProcedures = []stageProcedure{
+	procedure(`caption|subtitle|\bSRT\b`, `(?:display|render|overlay|show).{0,100}(?:sync|timing|timecode|timestamp)|(?:sync|timed).{0,80}(?:caption|cue|subtitle)`, `caption|subtitle|remotion`, `(?:startMs|startTime|timestamp).{0,120}(?:fps|frameRate).{0,600}durationInFrames`, "captions rendering sequences start frame duration page timing timestamps fps", "Converts caption timestamps into the start frame and display duration"),
 	procedure(`failing test|test.{0,35}fails|red[-– ]green|test.first|before.and.after test`, `regression|fail|verify.{0,30}(red|test|before)|red[-– ]green|test.{0,30}implementation|test.first`, `test.driven|regression.test`, `fail(?:s|ure).{0,180}(?:expected|right reason).{0,200}(?:missing|wrong reason|typo)`, "verify red watch it fail expected failure missing feature", "Checks that the regression fails for the intended reason"),
 	procedure(`\bgleam\b.*let assert|let assert.*\bgleam\b`, `paired test|test.{0,30}implementation|worked example|red[-– ]green`, `gleam`, `let assert (?:Ok|Error)\([^)]*\)\s*=`, "Gleam let assert Ok Result testing examples", "Shows the Gleam Result assertion used in the paired test"),
 	procedure(`\bpython\b.*(?:pattern|match.case)|(?:pattern|match.case).*\bpython\b`, `side.by.side|compar|equivalen|match.case|guarded pattern|translat`, `python`, `(?m)^\s*case\s+[^:\n]+\s+if\s+[^:\n]+:`, "Python match case guarded pattern", "Provides executable Python guarded-pattern syntax"),

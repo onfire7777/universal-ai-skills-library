@@ -71,7 +71,9 @@ func RoutePromptCLI(prompt string, opts CLIRouteOptions) error {
 // RunPreflightCLI reproduces the preflight command: it builds the preflight and
 // prints either the human-readable or JSON form, identical to the prior CLI.
 func RunPreflightCLI(prompt string, opts CLIRouteOptions, jsonOutput bool) error {
-	preflight, err := buildRoutePreflight(prompt, opts.internal())
+	internal := opts.internal()
+	internal.workflow = true
+	preflight, err := buildRoutePreflight(prompt, internal)
 	if err != nil {
 		return err
 	}

@@ -222,7 +222,17 @@ def run_router(
 ) -> subprocess.CompletedProcess:
     """Run the router. ``env`` overlays the process environment; ``cwd`` defaults
     to the repo root (the router's repo detection is CWD-based)."""
-    full_env = {**os.environ, **(env or {})}
+    # An installed profile can point its corpus at another checkout. Exercise
+    # the checkout (or fixture) under test even on an already configured host.
+    corpus = (env or {}).get("SKILL_ROUTER_REPO_DIR", cwd or repo_root())
+    full_env = {
+        **os.environ,
+        "SKILL_ROUTER_REPO_DIR": corpus,
+        "SKILL_ROUTER_SKILLS_SOURCE_DIR": os.path.join(corpus, "skills"),
+        "SKILL_ROUTER_MANIFEST": os.path.join(corpus, "manifest.json"),
+        "SKILL_ROUTER_SKILLS_SH": "0",
+        **(env or {}),
+    }
     return subprocess.run(
         [router_binary(), *args],
         cwd=cwd or repo_root(), capture_output=True, text=True, timeout=timeout,

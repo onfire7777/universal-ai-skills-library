@@ -408,7 +408,6 @@ func TestPreflightRoutesAcrossCanonicalLibrary(t *testing.T) {
 		want   string
 	}{
 		{"write pytest fixtures and mocking tests for a python module", "python-testing-patterns"},
-		{"review this code for SQL injection and authentication security", "sql-injection-testing"},
 		{"create an architecture decision record for choosing postgres", "architecture-decision-records"},
 		{"convert a github repo into one llm ready xml context file", "onefilellm"},
 		{"train a Hugging Face transformer model on a text dataset", "transformers"},

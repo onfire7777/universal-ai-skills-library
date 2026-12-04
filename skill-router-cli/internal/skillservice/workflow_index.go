@@ -24,22 +24,23 @@ import (
 // WorkflowElement describes a specific section in a specific file revision.
 // Text files have inclusive one-based lines. Opaque assets have a file locator.
 type WorkflowElement struct {
-	Skill         string          `json:"skill"`
-	File          string          `json:"file"`
-	Title         string          `json:"title"`
-	Context       []string        `json:"context,omitempty"`
-	Role          string          `json:"role"`
-	Purpose       string          `json:"purpose"`
-	AppliesWhen   string          `json:"appliesWhen,omitempty"`
-	Requires      []string        `json:"requires,omitempty"`
-	Produces      []string        `json:"produces,omitempty"`
-	References    []string        `json:"references,omitempty"`
-	StartLine     int             `json:"startLine,omitempty"`
-	EndLine       int             `json:"endLine,omitempty"`
-	SectionDigest string          `json:"sectionDigest"`
-	Digest        string          `json:"digest"`
-	Binary        bool            `json:"binary,omitempty"`
-	Origins       WorkflowOrigins `json:"origins"`
+	Procedure     []WorkflowProcedureSpan `json:"procedure,omitempty"`
+	Skill         string                  `json:"skill"`
+	File          string                  `json:"file"`
+	Title         string                  `json:"title"`
+	Context       []string                `json:"context,omitempty"`
+	Role          string                  `json:"role"`
+	Purpose       string                  `json:"purpose"`
+	AppliesWhen   string                  `json:"appliesWhen,omitempty"`
+	Requires      []string                `json:"requires,omitempty"`
+	Produces      []string                `json:"produces,omitempty"`
+	References    []string                `json:"references,omitempty"`
+	StartLine     int                     `json:"startLine,omitempty"`
+	EndLine       int                     `json:"endLine,omitempty"`
+	SectionDigest string                  `json:"sectionDigest"`
+	Digest        string                  `json:"digest"`
+	Binary        bool                    `json:"binary,omitempty"`
+	Origins       WorkflowOrigins         `json:"origins"`
 }
 
 // Origins distinguishes source text, bundle-wide declarations and inferred
@@ -93,7 +94,7 @@ type WorkflowHit struct {
 
 // Bump when section interpretation or tokenization changes.
 const workflowCacheVersion = "workflow-index-v4"
-const workflowParserRevision = "2026-11-section-digest-structured-eligibility"
+const workflowParserRevision = "2026-12-authored-procedure-spans"
 
 // The MCP process can reuse one immutable index after rechecking all source
 // digests. Holding only the last corpus bounds memory across checkouts.
@@ -294,6 +295,14 @@ func indexWorkflowBundle(root *os.Root, s manifestSkill, cache string, previous 
 		result.Bundle.Elements = append(result.Bundle.Elements, e...)
 		result.Terms = append(result.Terms, terms...)
 		result.Bodies = append(result.Bodies, bodies...)
+	}
+	// Authored roles are an index of existing source lines. Build them only
+	// after the entire bundle has passed the workflow eligibility decision.
+	if workflowBundleEligible(&result.Bundle) {
+		for i := range result.Bundle.Elements {
+			element := &result.Bundle.Elements[i]
+			element.Procedure = authoredProcedureSpans(*element, result.Bodies[i])
+		}
 	}
 	if cache != "" {
 		writeWorkflowCache(cacheFile, result)

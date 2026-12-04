@@ -43,6 +43,7 @@ const routeMatchLimit = 5
 // the exact-name/alias guardrail are preserved unchanged.
 func Route(prompt string, opts RouteOptions) (RouteResult, error) {
 	internal := routeOptions{
+		workflow:  opts.Workflow,
 		explain:   opts.Explain,
 		hookEvent: opts.HookEvent,
 	}
@@ -63,6 +64,7 @@ func Route(prompt string, opts RouteOptions) (RouteResult, error) {
 	result := RouteResult{
 		Prompt:    prompt,
 		Decision:  string(preflight.Decision),
+		Reason:    preflight.Reason,
 		Threshold: threshold,
 	}
 

@@ -123,7 +123,7 @@ func callTool(name string, args map[string]any) (string, error) {
 		return jsonText(report)
 
 	case "route":
-		r, err := skillservice.Route(s("prompt"), skillservice.RouteOptions{})
+		r, err := skillservice.Route(s("prompt"), skillservice.RouteOptions{Workflow: true})
 		if err != nil {
 			return "", err
 		}
@@ -327,6 +327,12 @@ func handleRequest(req rpcReq, params map[string]json.RawMessage, version string
 	if modern {
 		result["resultType"] = "complete"
 		result["_meta"] = map[string]any{serverInfoKey: serverInfo(version)}
+		// Discovery and listing are CacheableResult variants in stateless MCP.
+		// Their schemas are process-wide and contain no user-specific data.
+		if req.Method == "server/discover" || req.Method == "tools/list" {
+			result["ttlMs"] = 0
+			result["cacheScope"] = "public"
+		}
 	}
 	resp.Result = result
 	return resp

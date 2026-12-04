@@ -19,6 +19,7 @@ const (
 // translate between the two. optional drives the auto-command's quiet no-route
 // behavior; enforceHookEvent gates routing to user-prompt hook events only.
 type routeOptions struct {
+	workflow         bool
 	optional         bool
 	explain          bool
 	hookEvent        string
@@ -128,6 +129,10 @@ func buildRoutePreflight(prompt string, opts routeOptions) (routePreflight, erro
 	candidates = applySemanticRouting(candidates, prompt, model)
 	candidates, rerankerUsed := applyLearnedRerouting(candidates, prompt, model)
 
+	var unavailable string
+	if opts.workflow || opts.enforceHookEvent || opts.optional {
+		candidates, unavailable = checkedRouteCandidates(prompt, candidates, manifest)
+	}
 	preflight := routePreflight{
 		Prompt:       prompt,
 		HookEvent:    strings.TrimSpace(opts.hookEvent),
@@ -146,7 +151,9 @@ func buildRoutePreflight(prompt string, opts routeOptions) (routePreflight, erro
 	switch {
 	case !ok:
 		preflight.Decision = routeDecisionNoRoute
-		if bestRaw.score == 0 {
+		if unavailable != "" {
+			preflight.Reason = unavailable
+		} else if bestRaw.score == 0 {
 			preflight.Reason = "no lexical candidate survived preflight"
 		} else if bestRaw.evidence.uninstallIntent && !bestRaw.evidence.uninstallSupport {
 			preflight.Reason = fmt.Sprintf("best candidate %s scored %d but was rejected because the prompt asks for uninstall/removal and the skill does not support uninstall work", bestRaw.name, bestRaw.score)
@@ -303,7 +310,7 @@ func printPreflightJSON(preflight routePreflight, explain bool) error {
 	if preflight.Best.name != "" {
 		best := routeCandidateJSON(preflight.Best)
 		out.Best = &best
-		if preflight.Decision == routeDecisionRoute && !out.WorkflowRecommended && (best.Source == "canonical" || best.Source == "external:skills.sh") && best.Eligible && workflowLoadAllowed(preflight.Prompt, best.Name) {
+		if preflight.Decision == routeDecisionRoute && !out.WorkflowRecommended && (best.Source == "canonical" || best.Source == "external:skills.sh") && best.Eligible {
 			out.WorkflowCandidate = best.Name
 		}
 	}

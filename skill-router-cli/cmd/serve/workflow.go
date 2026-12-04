@@ -45,7 +45,9 @@ func workflowTools() []map[string]any {
 		"text":         text("One observable acceptance criterion for the work."),
 		"evidenceKind": choice("Kind of observation required to demonstrate this outcome.", "decision", "artifact", "test"),
 	}, "id", "text", "evidenceKind"))
+	span := object(map[string]any{"start": integer, "end": integer, "text": text("Exact literal prompt text from start inclusive to end exclusive in UTF-8 bytes.")}, "start", "end", "text")
 	requirement := object(map[string]any{
+		"sources": array(span), "limits": array(span), "needsInput": text("Missing input or prerequisite identified in this requirement."),
 		"id":        map[string]any{"type": "string", "pattern": `^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$`, "description": "Optional unique stage ID, used by dependsOn. Omit for an automatic ID."},
 		"text":      text("One concrete requirement. Give each independent review its own requirement."),
 		"kind":      choice("Deliverable to produce (default), prerequisite input, constraint to preserve, or verification to perform.", "deliverable", "prerequisite", "constraint", "verification"),
@@ -54,6 +56,7 @@ func workflowTools() []map[string]any {
 		"elements":  array(locator),
 		"facets":    facets,
 		"checks":    checks,
+		"inputs":    map[string]any{"type": "object", "additionalProperties": str, "description": "Named input artifacts and their observed revision or digest."},
 		"dependsOn": array(text("ID of another requirement in this request that must precede this one.")),
 	}, "text")
 	evidence := object(map[string]any{
@@ -77,10 +80,14 @@ func workflowTools() []map[string]any {
 	requirements["description"] = "Optional ordered requirements. The router derives them from prompt when omitted."
 	available := map[string]any{"type": []string{"array", "null"}, "items": str, "description": "Confirmed prerequisite IDs, e.g. tools:python3. Omit when unknown. An empty list means the verified inventory is empty."}
 
+	runtime := array(object(map[string]any{"kind": choice("Invocation surface.", "native", "mcp", "cli"), "provider": str, "name": text("Exact exposed operation or local executable."), "inputSchema": map[string]any{"type": "object"}, "account": choice("Operation-specific authorization evidence.", "none", "authorized", "unchecked", "denied")}, "kind", "name"))
+	runtime["description"] = "Visible operations in the current host session. Supply [] for a verified empty tool inventory. Managed MCP operations include the provider ID."
+	prior := array(object(map[string]any{"contribution": str, "receipt": str}, "contribution", "receipt"))
+	prior["maxItems"] = 64
 	return []map[string]any{
 		{"name": "workflow_search", "description": "Search applicable indexed source sections for one requirement within the task context. Use pagination or narrow by canonical skill. Pin relevant source locations and digests in workflow_plan requirements[].elements.", "inputSchema": object(map[string]any{"prompt": str, "query": str, "skill": str, "facets": facets, "offset": integer, "limit": integer}, "prompt", "query")},
-		{"name": "workflow_plan", "description": "Plan contributions from indexed canonical skill sections for each deliverable, constraint and check. Preserve the user’s named language or platform as a stage facet alongside the requested method. Use facets for specific source details and checks for outcomes that require observed evidence. Keep inputs that must be compared or applied together in one stage. Include explicit passes in requirements[].skills and confirmed prerequisites in available. Before executing each stage, call workflow_load with the returned plan and its requirement ID to read the selected contributions together.", "inputSchema": object(map[string]any{"prompt": text("Original task in full. A prompt alone is a valid request."), "requirements": requirements, "available": available}, "prompt")},
-		{"name": "workflow_load", "description": "Read full skills and files for a stage, optionally selecting one contribution by ID. Use manifest mode to inspect validated paths, sizes and digests before requesting full delivery.", "inputSchema": object(map[string]any{"plan": plan, "stage": str, "contribution": str, "mode": map[string]any{"type": "string", "enum": []string{"full", "manifest"}}}, "plan", "stage")},
+		{"name": "workflow_plan", "description": "Plan contributions from indexed canonical skill sections for each deliverable, constraint and check. Preserve the user’s named language or platform as a stage facet alongside the requested method. Use facets for specific source details and checks for outcomes that require observed evidence. Keep inputs that must be compared or applied together in one stage. Include explicit passes in requirements[].skills and confirmed prerequisites in available. Before executing each stage, call workflow_load with the returned plan and its requirement ID to read the selected contributions together.", "inputSchema": object(map[string]any{"prompt": text("Original task in full. A prompt alone is a valid request."), "requirements": requirements, "available": available, "runtime": runtime}, "prompt")},
+		{"name": "workflow_load", "description": "Read full skills and files for a stage, optionally selecting one contribution by ID. Use manifest mode to inspect validated paths, sizes and digests before requesting full delivery. Supply previousLoads from full loads of this plan to reuse text already received.", "inputSchema": object(map[string]any{"plan": plan, "stage": str, "contribution": str, "previousLoads": prior, "mode": map[string]any{"type": "string", "enum": []string{"full", "manifest"}}}, "plan", "stage")},
 		{"name": "workflow_review", "description": "Evaluate observed evidence against a workflow plan. Applied and verified require evidence and a full load receipt. Test outcomes evaluate the linked criterion: an observed pre-fix assertion failure satisfies an expected-red check. Record its raw runner result in observation and use passed for that criterion. Unexpected failures remain failed. Copy the applicable address strings from workflow_load contributions[].elements into each review record. Link observations to declared checks using evidence.checks. An empty records array reports pending work.", "inputSchema": object(map[string]any{"plan": plan, "records": array(record)}, "plan", "records")},
 	}
 }

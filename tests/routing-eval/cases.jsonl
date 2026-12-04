@@ -10,8 +10,8 @@
 #
 # --- Exact name / alias (deterministic guardrail; should route) -------------------------------
 {"id": "exact-firecrawl", "prompt": "use the firecrawl skill to crawl a documentation site", "expect": ["firecrawl"], "reject": [], "tags": ["exact-name"]}
-{"id": "exact-semgrep", "prompt": "run semgrep static analysis across this repository", "expect": ["semgrep"], "reject": [], "tags": ["exact-name"]}
-{"id": "exact-pdf", "prompt": "use the pdf skill to fill out and flatten this PDF form", "expect": ["pdf"], "reject": [], "tags": ["exact-name"]}
+{"id": "exact-semgrep", "prompt": "run semgrep static analysis across this repository", "expect": ["semgrep"], "reject": [], "tags": ["exact-name"], "heldTargets": ["semgrep"]}
+{"id": "exact-pdf", "prompt": "use the pdf skill to fill out and flatten this PDF form", "expect": ["pdf"], "reject": [], "tags": ["exact-name"], "heldTargets": ["pdf"]}
 {"id": "exact-xlsx", "prompt": "use the xlsx skill to build a spreadsheet with formulas and charts", "expect": ["xlsx"], "reject": [], "tags": ["exact-name"]}
 {"id": "exact-manim", "prompt": "animate this math explainer using manim", "expect": ["manim"], "reject": [], "tags": ["exact-name"]}
 {"id": "exact-sympy", "prompt": "use sympy to solve this integral symbolically", "expect": ["sympy"], "reject": [], "tags": ["exact-name"]}
@@ -24,10 +24,10 @@
 {"id": "para-tdd", "prompt": "I want to write a failing test first and then make it pass", "expect": ["test-driven-development"], "reject": [], "tags": ["paraphrase"], "required": true}
 {"id": "para-typesafety", "prompt": "add type hints and make this python module pass mypy strict", "expect": ["python-type-safety"], "reject": [], "tags": ["paraphrase"]}
 {"id": "para-pgdesign", "prompt": "design normalized postgres tables for a multi-tenant SaaS", "expect": ["postgresql-table-design"], "reject": [], "tags": ["paraphrase"]}
-{"id": "para-sqli", "prompt": "check whether this login form is vulnerable to SQL injection", "expect": ["sql-injection-testing"], "reject": [], "tags": ["paraphrase"]}
-{"id": "para-cve", "prompt": "scan my project dependencies for known CVEs", "expect": ["vulnerability-scanner"], "reject": [], "tags": ["paraphrase"]}
+{"id": "para-sqli", "prompt": "check whether this login form is vulnerable to SQL injection", "expect": ["sql-injection-testing"], "reject": [], "tags": ["paraphrase"], "heldTargets": ["sql-injection-testing"]}
+{"id": "para-cve", "prompt": "scan my project dependencies for known CVEs", "expect": ["vulnerability-scanner"], "reject": [], "tags": ["paraphrase"], "heldTargets": ["vulnerability-scanner"]}
 {"id": "para-a11y", "prompt": "audit this page for WCAG accessibility problems", "expect": ["accessibility-testing"], "reject": [], "tags": ["paraphrase"]}
-{"id": "para-gdpr", "prompt": "review how we handle user data for GDPR compliance", "expect": ["gdpr-compliance-audit"], "reject": [], "tags": ["paraphrase"]}
+{"id": "para-gdpr", "prompt": "review how we handle user data for GDPR compliance", "expect": ["gdpr-compliance-audit"], "reject": [], "tags": ["paraphrase"], "heldTargets": ["gdpr-compliance-audit"]}
 {"id": "para-phi", "prompt": "strip protected health information from this clinical dataset", "expect": ["hipaa-deidentification"], "reject": [], "tags": ["paraphrase"]}
 {"id": "para-companyresearch", "prompt": "put together a research brief on a company before a sales call", "expect": ["company-research"], "reject": [], "tags": ["paraphrase"]}
 {"id": "para-deepresearch", "prompt": "do a thorough multi-source, fact-checked research report on solid-state batteries", "expect": ["deep-research"], "reject": [], "tags": ["paraphrase"]}
@@ -41,7 +41,7 @@
 {"id": "para-docx", "prompt": "create a Word document with tracked changes and comments", "expect": ["docx"], "reject": [], "tags": ["paraphrase"]}
 {"id": "para-c4ai", "prompt": "crawl this website and convert the pages into llm-ready markdown", "expect": ["crawl4ai", "firecrawl"], "reject": [], "tags": ["paraphrase"]}
 {"id": "para-resume", "prompt": "tailor my resume to this specific job description", "expect": ["tailored-resume-generator"], "reject": [], "tags": ["paraphrase"]}
-{"id": "para-cleancode", "prompt": "refactor this function to be cleaner and easier to read", "expect": ["clean-code", "refactoring-patterns"], "reject": [], "tags": ["paraphrase"]}
+{"id": "para-cleancode", "prompt": "refactor this function to be cleaner and easier to read", "expect": ["clean-code", "refactoring-patterns"], "reject": [], "tags": ["paraphrase"], "heldTargets": ["clean-code"]}
 {"id": "para-errors", "prompt": "improve the error handling so failures are not swallowed silently", "expect": ["error-handling-patterns"], "reject": [], "tags": ["paraphrase"]}
 {"id": "para-apidesign", "prompt": "design a clean, consistent REST API for this service", "expect": ["api-design-principles"], "reject": [], "tags": ["paraphrase"]}
 {"id": "para-imagegen", "prompt": "generate an image of a misty mountain landscape at dawn", "expect": ["imagegen"], "reject": [], "tags": ["paraphrase"]}
@@ -50,8 +50,8 @@
 # --- Synonym / indirect intent (hard) ---------------------------------------------------------
 {"id": "syn-debug", "prompt": "this test is failing intermittently and I cannot figure out why", "expect": ["systematic-debugging", "systematic-debug"], "reject": [], "tags": ["synonym"]}
 {"id": "syn-brainstorm", "prompt": "help me shape a rough product idea before I start building it", "expect": ["brainstorming"], "reject": [], "tags": ["synonym"]}
-{"id": "syn-codereview", "prompt": "go over my pull request diff and flag correctness and quality issues", "expect": ["code-review"], "reject": [], "tags": ["synonym"]}
-{"id": "syn-secpatterns", "prompt": "find common security anti-patterns in my application code", "expect": ["security-testing-patterns", "semgrep"], "reject": [], "tags": ["synonym"]}
+{"id": "syn-codereview", "prompt": "go over my pull request diff and flag correctness and quality issues", "expect": ["code-review"], "reject": [], "tags": ["synonym"], "heldTargets": ["code-review"], "eligibleAlternatives": ["code-review-excellence"]}
+{"id": "syn-secpatterns", "prompt": "find common security anti-patterns in my application code", "expect": ["security-testing-patterns", "semgrep"], "reject": [], "tags": ["synonym"], "heldTargets": ["security-testing-patterns", "semgrep"]}
 # --- Ambiguous (multiple acceptable targets) --------------------------------------------------
 {"id": "amb-scrape", "prompt": "scrape a website and extract structured data from it", "expect": ["firecrawl", "crawl4ai", "scrape"], "reject": [], "tags": ["ambiguous"]}
 {"id": "amb-research", "prompt": "research a market opportunity for a new product", "expect": ["market-research", "company-research"], "reject": [], "tags": ["ambiguous"]}
@@ -77,7 +77,7 @@
 {"id": "overlap-playwright-checkout", "prompt": "Use Playwright to click buttons and verify the checkout page", "expect": ["webapp-testing"], "reject": ["crawl4ai"], "tags": ["skill-overlap"], "required": true}
 {"id": "overlap-causal-inference", "prompt": "Find confounding effects using a causal DAG in observational data", "expect": ["causal-inference-root-cause"], "reject": ["debug-root-cause"], "tags": ["skill-overlap"], "required": true}
 {"id": "overlap-crawl4ai", "prompt": "Use the crwl CLI to extract data from a website", "expect": ["crawl4ai"], "reject": ["webapp-testing"], "tags": ["skill-overlap"], "required": true}
-{"id": "overlap-review", "prompt": "Review this pull request for bugs before merging", "expect": ["code-review"], "reject": ["requesting-code-review"], "tags": ["skill-overlap"], "required": true}
+{"id": "overlap-review", "prompt": "Review this pull request for bugs before merging", "expect": ["code-review"], "reject": ["requesting-code-review"], "tags": ["skill-overlap"], "required": true, "heldTargets": ["code-review"], "eligibleAlternatives": ["code-review-excellence"]}
 {"id": "overlap-delegate-review", "prompt": "Delegate code review to an independent reviewer", "expect": ["requesting-code-review"], "reject": ["code-review"], "tags": ["skill-overlap"], "required": true}
-{"id": "overlap-compress-pdf", "prompt": "Compress this PDF file", "expect": ["pdf"], "reject": ["caveman-compress"], "tags": ["skill-overlap"], "required": true}
+{"id": "overlap-compress-pdf", "prompt": "Compress this PDF file", "expect": ["pdf"], "reject": ["caveman-compress"], "tags": ["skill-overlap"], "required": true, "heldTargets": ["pdf"]}
 {"id": "overlap-compress-memory", "prompt": "Compress this memory file", "expect": ["caveman-compress"], "reject": ["pdf"], "tags": ["skill-overlap"], "required": true}

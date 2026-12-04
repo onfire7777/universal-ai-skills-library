@@ -27,6 +27,33 @@ For precise coverage, the host agent identifies deliverables and constraints, sp
 
 Run `skill-router skills workflow plan --request request.json > plan.json`, or send the same object to the MCP tool `workflow_plan`. Use the optional `available` array for tools and runtimes whose availability the host has established. An empty array records a known empty inventory. When a dependency produces a gap, verify the prerequisite, include the confirmed value in a revised request and plan again. Hosts can request kinds `deliverable`, `constraint`, `prerequisite` and `verification`.
 
+A publisher can declare mandatory support files and exact operations in the existing `requires` frontmatter. The router also recognizes documented native calls, routed CLI and managed MCP calls in selected sections. The following example describes a document reader.
+
+```yaml
+requires:
+  helpers: [host/read.mjs]
+  operations: [mcp:docs/read_document]
+```
+
+Search results and selected plan elements include an optional `procedure` field for input, action, output, prerequisite and verification roles explicitly labeled by the author. Each entry points to inclusive source lines in the element’s file revision and includes a short excerpt. Unlabeled sections retain their existing full text and source addresses.
+
+Search hits and selected sections expose authored procedure roles in `procedure` when the source labels an input, action, output, prerequisite or verification. The locations and excerpts share the parent section's digest. `procedureLines`, when present on a contribution, identifies the specific lines to apply within a source that also documents broader operations.
+
+Natural-language plans retain source spans and constraints on each requirement. A clarification-only request for absent inputs produces an input gap. Explicit independent deliverables have distinct stages. Verification stages expose `checkActions` with the contributing file and line for shared checklist items. An exact publisher name stays attached to its eligibility decision, including a native handoff when required.
+
+For operational work, pass the session's tool inventory in `runtime`. Each record identifies a `kind` (CLI, managed MCP or native host), the exact `name`, its `provider` where applicable, the advertised `inputSchema`, and operation-specific `account` evidence. Use the lowercase wire values shown below. Omit the inventory when it is unknown. An empty array reports a verified empty inventory. For example, a host with a verified local FFmpeg can send the following request.
+
+```json
+{
+  "prompt": "Measure the integrated loudness in this WAV. Do not transcribe it.",
+  "runtime": [{"kind": "cli", "name": "ffmpeg", "account": "none"}]
+}
+```
+
+Inspect each contribution's `toolReadiness.state`. An advice-only contribution returns `instructions`. An operational contribution can be `ready`, `unconfirmed` or `unavailable`. Each named binding includes its source and the available operation schema. Host visibility and account access are separate. For managed services, use `provider_tools` for the actual operation schema and the existing scoped account check for authorization. The planner never calls a provider to perform the user's operation.
+
+Use `requirements[].inputs` to identify an observed file digest or immutable artifact revision. A replan can retain a review record when the same requirement, sources, bindings and consumed inputs still identify the same action. Include revisions for files that can change at the same path. Keep explicitly independent passes separate.
+
 If an unrequested connector is unavailable and another applicable source can do the work, the plan records the connector as a blocked optional contribution. Its reason remains visible in review. A named pass, a required source detail or a command that depends on the unavailable provider stays outstanding.
 
 ### Specify what the source must cover
@@ -73,9 +100,12 @@ Send the unedited plan object and a stage ID to MCP `workflow_load`. The CLI acc
 jq '{plan: ., stage: "keyboard"}' plan.json | skill-router skills workflow load > keyboard-load.json
 ```
 
+In manifest mode, inspect the entrypoint digest, asset sizes and required helpers before opening large sources. Full delivery remains available. When the session has already retained a full load, include `previousLoads` with its contribution ID and receipt. The loader rechecks the receipt against the current plan before marking repeated bytes as reused. Keep the earlier content available when applying that stage. A manifest has no full-load receipt.
+
 Read each contribution's full `body` and its relevant `assets`. Text assets carry their source text when available. Open a path-only asset locally if the selected step calls for it. Use each skill's referenced workflow, installed native CLI, or script as appropriate. Keep the receipt returned by the load alongside each contribution's ID. A shared action can use one observation for multiple elements when the action genuinely addressed all of them. Requested independent checks each need their own observation.
 
-When a stage is large, ask `workflow_load` for `"mode":"manifest"`. Its `assets` list includes the full entrypoint and each relevant file, with its checked absolute path, byte count and SHA-256. Manifest responses contain no load receipts. Blocked contributions and their reasons remain visible alongside any contributions ready to read.
+When a stage is large, ask `workflow_load` for `"mode":"manifest"`. Its `assets` list includes the full entrypoint and each relevant file, with its checked absolute path, byte count and SHA-256. Manifest responses contain no load receipts. Blocked contributions and their reasons remain visible alongside any contributions ready to read. When the only blocker is a missing session operation, the stage still allows inspection of its eligible source and existing required helpers. A missing required file prevents a complete load.
+
 
 Load one contribution at a time by adding `"contribution":"<id from the plan>"` to the stage request. If the MCP client truncates full output, save the complete CLI response in the task workspace. For example:
 
@@ -135,3 +165,5 @@ After configuration changes, open a fresh Codex session. On multi-part work, Cod
 ## How multi-stage coverage is tested
 
 The release suite gives the router ordinary requests with several deliverables. It verifies the returned sections against the actual bundle files and checks which stages depend on earlier work. For example, a slide-specific speaker-note revision must consume an editable deck, and a visual check must consume the revised presentation. A video mastering request requires the measured loudness to come from the assembled and normalized track. The same check runs for editorial, research, data, software and administrative workflows. [Coverage fixtures and scoring](../tests/workflow-eval/breadth/README.md)
+
+The utilization regression runs through either public transport. With the router built and FFmpeg on the path, run `python3 tests/workflow-eval/utilization.py --surface cli` and repeat with `--surface mcp`. It verifies input-only loudness against a generated WAV, receipt reuse, input revision invalidation, caption timing selection and a clarification-only request.

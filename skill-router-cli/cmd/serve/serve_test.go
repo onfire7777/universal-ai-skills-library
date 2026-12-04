@@ -250,6 +250,11 @@ func TestStatelessDiscoveryAndTools(t *testing.T) {
 	if discovery["capabilities"].(map[string]any)["tools"] == nil {
 		t.Fatalf("discovery did not advertise tools: %v", discovery)
 	}
+	for _, method := range []string{"discover", "list"} {
+		if result := results[method]; result["ttlMs"] != float64(0) || result["cacheScope"] != "public" {
+			t.Fatalf("%s response missing stateless cache fields: %v", method, result)
+		}
+	}
 	if tools := results["list"]["tools"].([]any); len(tools) != 13 {
 		t.Fatalf("expected thirteen tools, got %v", tools)
 	}

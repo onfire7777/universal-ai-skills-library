@@ -32,6 +32,7 @@ One JSON object per line (`#`-comment and blank lines ignored):
   route. `expect` is a *human* ground-truth label of the correct skill —
   authored independently of what the router currently does. Multi-skill `expect`
   captures genuinely ambiguous prompts.
+- **`heldTargets`** preserves the original catalog labels for complete packages held from automatic use. Count the remaining eligible labels in positive ranking metrics. Report a case with only held targets separately and require abstention or a documented, independently eligible `eligibleAlternatives` source that performs the requested operation. The gate rejects every marked held bundle advertised as eligible, including in mixed-target cases.
 - **`expect` empty → negative / abstention case.** The router should *not* route
   (or not to anything in `reject`). Covers off-domain chit-chat and the
   uninstall-intent guardrail.

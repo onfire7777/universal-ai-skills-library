@@ -89,6 +89,16 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      - name: Verify read-only routing, timed captions and missing inputs through CLI and MCP
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          for surface in cli mcp; do
+            python3 tests/workflow-eval/utilization.py --surface "$surface" --cache "$RUNNER_TEMP/utilization-cache"
+          done
+
       - name: Verify data, document and software workflows against real outputs
         run: python3 tests/workflow-eval/execution/run.py
 

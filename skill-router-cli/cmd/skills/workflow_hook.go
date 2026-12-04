@@ -69,8 +69,10 @@ func codexHookResult(in io.Reader, out io.Writer) error {
 		switch {
 		case err != nil:
 			hint = "unavailable. Use the configured fallback."
-		case route.Decision == "route" && route.Selected != nil && (route.Selected.Source == "core" || route.Selected.Source == "library" || route.Selected.Source == "ext:skills.sh") && canonicalSkillID.MatchString(route.Selected.Name) && skillservice.WorkflowSkillEligible(event.Prompt, route.Selected.Name):
+		case route.Decision == "route" && route.Selected != nil && (route.Selected.Source == "core" || route.Selected.Source == "library" || route.Selected.Source == "ext:skills.sh") && canonicalSkillID.MatchString(route.Selected.Name):
 			hint = fmt.Sprintf("candidate %s. For a single requirement, load this skill if it fits. For multiple requirements, call workflow_plan.", route.Selected.Name)
+		case route.Decision == "no_route" && route.Reason != "":
+			hint = "no clear skill matched. " + route.Reason
 		}
 	}
 	return json.NewEncoder(out).Encode(map[string]any{"hookSpecificOutput": map[string]string{"hookEventName": userPromptEvent, "additionalContext": "Universal AI Skills Router preflight: " + hint}})

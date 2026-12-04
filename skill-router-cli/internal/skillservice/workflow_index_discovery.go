@@ -2,7 +2,6 @@ package skillservice
 
 import (
 	"fmt"
-	"slices"
 	"strings"
 )
 
@@ -56,32 +55,30 @@ func SearchWorkflowElements(req WorkflowSearchRequest) (WorkflowSearchResult, er
 	if err != nil {
 		return out, err
 	}
+
+	allowed := map[string]bool{}
+	canonical := ""
+	skill := strings.ToLower(strings.TrimSpace(req.Skill))
+	if skill != "" {
+		b := workflowLookup(idx)[skill]
+		if reason := workflowUnavailableReason(b, req.Prompt, []WorkflowRequirement{r}); reason != "" {
+			out.Reason = "The requested skill is unavailable for this task: " + reason + "."
+			return out, nil
+		}
+		canonical = b.Skill
+	}
 	if !workflowTaskAllowed(req.Prompt, []WorkflowRequirement{r}) && !workflowIndexGroundsTask(idx, req.Prompt, []WorkflowRequirement{r}) {
 		out.Reason = "No eligible source grounds this task."
 		return out, nil
 	}
-	allowed := map[string]bool{}
-	canonical := ""
-	skill := strings.ToLower(strings.TrimSpace(req.Skill))
 	for i := range idx.Bundles {
 		b := &idx.Bundles[i]
-		if skill != "" && b.Skill != skill && !slices.Contains(b.Aliases, skill) {
-			continue
-		}
-		if !b.AutomaticHold && workflowBundleEligible(b) {
-			allowed[b.Skill] = true
-			if skill != "" {
-				canonical = b.Skill
-			}
-		}
+		allowed[b.Skill] = workflowUnavailableReason(b, req.Prompt, []WorkflowRequirement{r}) == ""
 	}
-	if skill != "" && canonical == "" {
-		out.Reason = "The requested skill is unavailable for this task."
-		return out, nil
-	}
+	effect := requestedPDFEdit(req.Query)
 	for _, hit := range idx.Search(facetQuery(req.Query, req.Facets), canonical, 0) {
 		e := hit.Element
-		if !allowed[e.Skill] || !usefulElement(e) {
+		if !allowed[e.Skill] || !usefulElement(e) || effect != nil && !effect.supports(hit.body) {
 			continue
 		}
 		visible := strings.Join([]string{e.File, e.Title, e.Role, e.Purpose, e.AppliesWhen, strings.Join(e.Context, " "), strings.Join(e.Requires, " "), strings.Join(e.Produces, " "), strings.Join(e.References, " ")}, " ")
@@ -100,7 +97,9 @@ func SearchWorkflowElements(req WorkflowSearchRequest) (WorkflowSearchResult, er
 		}
 		out.Total++
 	}
-	if len(matchers) > 0 && out.Total == 0 {
+	if effect != nil && out.Total == 0 {
+		out.Reason = "No eligible source documents " + effect.name + "."
+	} else if len(matchers) > 0 && out.Total == 0 {
 		out.Reason = "No eligible source section satisfies the requested facets."
 	}
 	return out, nil

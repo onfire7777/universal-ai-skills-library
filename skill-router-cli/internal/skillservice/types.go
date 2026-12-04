@@ -18,6 +18,8 @@ type SkillRef struct {
 // RouteOptions tunes a single Route call. The zero value reproduces the default
 // CLI routing behavior (no hook gating, no explain, default threshold).
 type RouteOptions struct {
+	Workflow bool // check full bundle eligibility before an automatic recommendation
+
 	HookEvent string
 	Explain   bool
 	MinScore  int // 0 => default automaticRouteMinScore (75)
@@ -28,6 +30,7 @@ type RouteOptions struct {
 // keeps its routeEvidence reachable inside the engine, and the single
 // post-sort/pre-choose hook lives in the pipeline (see Route).
 type RouteResult struct {
+	Reason    string     `json:"reason,omitempty"`
 	Prompt    string     `json:"prompt"`
 	Decision  string     `json:"decision"` // "route" | "no_route" | "ambiguous"
 	Matches   []SkillRef `json:"matches"`  // ordered; Matches[0]=best, [1]=second

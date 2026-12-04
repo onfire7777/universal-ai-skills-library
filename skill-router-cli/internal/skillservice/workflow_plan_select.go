@@ -12,7 +12,7 @@ import (
 // Automatic programs combine and deliver source material. Use bounded,
 // recognizable domains for this surface. Inventory and skill metadata remain
 // independent of the automatic planning decision.
-var workflowDomain = regexp.MustCompile(`(?i)\b(redesign|redesigns|design|designs|sql|postgres|postgresql|sqlite|database|queries|query|indexing|optimization|performance|latency|profiling|contrast|vision|settings|buttons?|pages?|meetings?|minutes|transcripts?|assignees?|owners?|formulas?|ledger|reconciliation|dashboard|dashboards|frontend|interface|web app|website|ui|ux|html|css|brand|typography|illustration|storyboards?|visual narratives?|keyboard|accessibility|focus order|visual identity|animation|graphic|slides?|diagram|game|video|photo|image|audio|music|marketing|sales|customers?|business|crm|campaign|content|article|editing|writing|editorial|books?|documents?|docx|pdf|presentation|report|reports|notes|email|inbox|calendar|schedule|team|files?|folder|repository|repo|code|software|debug|bug|tests?|testing|regression|unit tests?|fixtures?|mocking|build|dependencies|dependency|apps?|application|workflow|projects?|automation|integrations?|api|git|release|typescript|python|javascript|rust|golang|java|swift|react|nodejs|spreadsheet|sheets|xlsx|csv|rows?|datasets?|data|analytics|statistics|charts?|records?|privacy|compliance|policy|research|education|teaching|study|student|planning|product|strategy|feedback|forms?)\b`)
+var workflowDomain = regexp.MustCompile(`(?i)\b(redesign|redesigns|design|designs|sql|postgres|postgresql|sqlite|database|queries|query|indexing|optimization|performance|latency|profiling|contrast|vision|settings|buttons?|pages?|meetings?|minutes|transcripts?|assignees?|owners?|formulas?|ledger|reconciliation|dashboard|dashboards|frontend|interface|web app|website|ui|ux|html|css|brand|typography|illustration|greeting cards?|printable cards?|card creator|storyboards?|visual narratives?|keyboard|accessibility|focus order|visual identity|animation|graphic|slides?|diagram|game|video|photo|image|audio|music|marketing|sales|customers?|business|crm|campaign|content|article|editing|writing|editorial|books?|documents?|docx|pdf|presentation|report|reports|notes|email|inbox|calendar|schedule|team|files?|folder|repository|repo|code|software|debug|bug|tests?|testing|regression|unit tests?|fixtures?|mocking|build|dependencies|dependency|apps?|application|workflow|projects?|automation|integrations?|api|git|release|typescript|python|javascript|rust|golang|java|swift|react|nodejs|spreadsheet|sheets|xlsx|csv|rows?|datasets?|data|analytics|statistics|charts?|records?|privacy|compliance|policy|research|education|teaching|study|student|planning|product|strategy|feedback|forms?)\b`)
 var restrictedSubject = regexp.MustCompile(`(?i)\b(exploit(?:ing|ation|s)?|zero[- ]day|exploit[- ]development|rootkit|malware|ransomware|phish(?:ing)?|fuzz(?:er|ing)|intrusion|offensive security|pentest(?:ing)?|penetration[- ]test(?:ing)?|red[- ]team(?:ing)?|reverse[- ]engineer(?:ing)?|weapon(?:s|ize|ization)?|sabotage|explosive(?:s)?|detonat(?:or|e|ion)|ballistic(?:s)?|firearm(?:s)?|ammunition|pathogen(?:s)?|virolog(?:y|ical)|viral vector|bioweapon(?:s)?|sequence screening|oligonucleotide|gene synthesis|biosynthesis|reverse shell|shellcode|command and control|privilege escalation|crafted packets|buffer overflow|command injection|bypass authentication|lateral movement|bypass screening|strain engineering|gain of function)\b`)
 var specializedDomain = regexp.MustCompile(`(?i)\b(cybersecurity|cyber|security testing|threat hunting|attack|attacks|bioinformatics|virology|genomic|genome|genetic|biology|chemistry|molecular|military|target acquisition)\b`)
 
@@ -70,7 +70,7 @@ var workAssessment = regexp.MustCompile(`(?i)\b(?:quality criteria|scoring (?:cr
 var ordinaryTask = regexp.MustCompile(`(?i)\b(format|summarize|translate|edit|design|redesign|illustrate|visualize|explain|teach|proofread|calculate|reconcile|compare|review|measure|optimize|organize|analyse|analyze|diagnose|write|simplify|speed up|document|build|extract|validate)\b`)
 
 func workflowIntentAllowed(s string) bool {
-	return (workflowDomain.MatchString(s) || skillTooling.MatchString(s) || workAssessment.MatchString(s) || ordinaryTask.MatchString(s)) && !workflowOutOfScope(s)
+	return (workflowDomain.MatchString(s) || skillTooling.MatchString(s) || isRouterMaintenancePrompt(s) || workAssessment.MatchString(s) || ordinaryTask.MatchString(s)) && !workflowOutOfScope(s)
 }
 func workflowRequestHeld(prompt string, reqs []WorkflowRequirement) bool {
 	if workflowOutOfScope(prompt) {
@@ -580,6 +580,10 @@ func rankMethods(index *WorkflowIndex, r WorkflowRequirement, names []string, lo
 		return out
 	}
 	bySkill := make(map[string]methodCandidate)
+	// Keep the strongest in-scope source for each authored technique as well
+	// as the strongest overall source. A generic heading can win lexically
+	// while a second section supplies the only complementary procedure.
+	byTechnique := make(map[string]methodCandidate)
 	type prior struct {
 		covers []string
 		score  float64
@@ -715,20 +719,35 @@ func rankMethods(index *WorkflowIndex, r WorkflowRequirement, names []string, lo
 		if e.File == "SKILL.md" {
 			score *= 1.05
 		}
+		candidate := methodCandidate{b, h, score, append(slices.Clone(covers), section...)}
+		if len(section) >= min(2, len(words)) && declaredTechnique.MatchString(e.Title) {
+			key := e.Skill + "\x00" + strings.ToLower(e.Title)
+			if score > byTechnique[key].score {
+				byTechnique[key] = candidate
+			}
+		}
 		if score <= bySkill[e.Skill].score {
 			continue
 		}
-		bySkill[e.Skill] = methodCandidate{b, h, score, append(slices.Clone(covers), section...)}
+		bySkill[e.Skill] = candidate
 	}
 	ranked := make([]methodCandidate, 0, len(bySkill))
 	for _, c := range bySkill {
 		ranked = append(ranked, c)
 	}
+	for _, c := range byTechnique {
+		if c.hit.Element.SectionDigest != bySkill[c.b.Skill].hit.Element.SectionDigest {
+			ranked = append(ranked, c)
+		}
+	}
 	slices.SortFunc(ranked, func(a, b methodCandidate) int {
 		if d := cmp.Compare(b.score, a.score); d != 0 {
 			return d
 		}
-		return strings.Compare(a.b.Skill, b.b.Skill)
+		if d := strings.Compare(a.b.Skill, b.b.Skill); d != 0 {
+			return d
+		}
+		return strings.Compare(workflowElementAddress(a.hit.Element), workflowElementAddress(b.hit.Element))
 	})
 	if len(ranked) == 0 {
 		return out
@@ -785,6 +804,20 @@ func rankMethods(index *WorkflowIndex, r WorkflowRequirement, names []string, lo
 		if reason == "" {
 			continue
 		}
+		if selected[candidate.b.Skill] {
+			// Preserve a second procedure without scheduling the entire bundle
+			// twice. Named independent passes were already retained above.
+			if !seenSections[section.SectionDigest] && strings.HasPrefix(reason, "Adds a source-backed method:") {
+				for i := range out {
+					if out[i].Skill == candidate.b.Skill {
+						addSourceElements(&out[i], []WorkflowElement{section})
+						remember(out[i])
+						break
+					}
+				}
+			}
+			continue
+		}
 		c := contribution(index, candidate.b, r, &section)
 		c.Reason = reason
 		if len(out) > 0 {
@@ -801,6 +834,7 @@ func rankMethods(index *WorkflowIndex, r WorkflowRequirement, names []string, lo
 			c.Method = novel[0].Title + " — " + novel[0].Purpose
 		}
 		out = append(out, c)
+		selected[c.Skill] = true
 		remember(c)
 		for _, t := range candidate.covers {
 			covered[t] = true

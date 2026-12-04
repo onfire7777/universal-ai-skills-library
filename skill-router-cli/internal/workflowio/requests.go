@@ -48,10 +48,11 @@ func Plan(input io.Reader) (any, error) {
 
 func Load(input io.Reader) (any, error) {
 	request, err := decode[struct {
-		Plan         skillservice.WorkflowPlan `json:"plan"`
-		Stage        string                    `json:"stage"`
-		Contribution string                    `json:"contribution,omitempty"`
-		Mode         string                    `json:"mode,omitempty"`
+		Plan         skillservice.WorkflowPlan        `json:"plan"`
+		Stage        string                           `json:"stage"`
+		Contribution string                           `json:"contribution,omitempty"`
+		Mode         string                           `json:"mode,omitempty"`
+		Previous     []skillservice.WorkflowPriorLoad `json:"previousLoads,omitempty"`
 	}](input)
 	if err != nil {
 		return nil, err
@@ -59,7 +60,7 @@ func Load(input io.Reader) (any, error) {
 	if strings.TrimSpace(request.Stage) == "" {
 		return nil, errors.New("stage must be a requirement ID from the plan")
 	}
-	return skillservice.LoadWorkflowSelection(request.Plan, request.Stage, request.Contribution, request.Mode)
+	return skillservice.LoadWorkflowWithReceipts(request.Plan, request.Stage, request.Contribution, request.Mode, request.Previous)
 }
 
 func Review(input io.Reader) (any, error) {

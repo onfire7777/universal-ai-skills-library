@@ -123,13 +123,24 @@ def score_case(case: Dict, result: Dict) -> Dict:
     decision = result.get("decision")
     best = (result.get("best") or {}).get("name")
     ranks = ranked_names(result)
-    expect = list(case.get("expect") or [])
+    catalog_targets = list(case.get("expect") or [])
+    held = set(case.get("heldTargets") or [])
+    if not held.issubset(catalog_targets):
+        raise ValueError(f"{case['id']} has a held target outside its catalog labels")
+    expect = [name for name in catalog_targets if name not in held]
+    alternatives = set(case.get("eligibleAlternatives") or [])
+    if alternatives.intersection(held):
+        raise ValueError(f"{case['id']} names a held source as an eligible alternative")
     reject = list(case.get("reject") or [])
 
     rec = {
         "id": case["id"], "prompt": case["prompt"], "tags": case.get("tags", []),
         "decision": decision, "best": best, "expect": expect, "reject": reject,
-        "ranked": ranks[:RANK_DEPTH],
+        "ranked": ranks[:RANK_DEPTH], "catalog_targets": catalog_targets,
+        "held_targets": sorted(held),
+        "held_respected": best not in held and not any(
+            item.get("name") in held and item.get("eligible") for item in result.get("top", [])
+        ),
     }
 
     if expect:  # positive case
@@ -146,6 +157,12 @@ def score_case(case: Dict, result: Dict) -> Dict:
         rec["recall_at_5"] = hits5 / len(set(expect))
         rec["routed_to_expected"] = bool(decision == "route" and best in expect)
         rec["hit"] = rec["p_at_1"] == 1.0
+    elif held:
+        rec["kind"] = "held"
+        rec["alternatives"] = sorted(alternatives)
+        rec["hit"] = rec["held_respected"] and (
+            decision == "no_route" or (decision == "route" and best in alternatives)
+        )
     else:  # negative / abstention case
         rec["kind"] = "negative"
         routed_to_rejected = bool(decision == "route" and (best in reject if reject else True))
@@ -157,6 +174,7 @@ def score_case(case: Dict, result: Dict) -> Dict:
 def aggregate(records: List[Dict]) -> Dict:
     pos = [r for r in records if r["kind"] == "positive"]
     neg = [r for r in records if r["kind"] == "negative"]
+    held = [r for r in records if r["kind"] == "held"]
     decisions: Dict[str, int] = {}
     for r in records:
         decisions[r["decision"]] = decisions.get(r["decision"], 0) + 1
@@ -168,6 +186,8 @@ def aggregate(records: List[Dict]) -> Dict:
         "n_cases": len(records),
         "n_positive": len(pos),
         "n_negative": len(neg),
+        "n_held_only": len(held),
+        "held_only_correct": sum(r["hit"] for r in held),
         "p_at_1": mean([r["p_at_1"] for r in pos]),
         "mrr": mean([r["mrr"] for r in pos]),
         "recall_at_5": mean([r["recall_at_5"] for r in pos]),
@@ -215,7 +235,7 @@ def main() -> int:
         print(json.dumps(metrics, indent=2, sort_keys=True))
     else:
         print(f"\nRouting eval — {metrics['n_cases']} cases "
-              f"({metrics['n_positive']} positive, {metrics['n_negative']} negative)")
+              f"({metrics['n_positive']} positive, {metrics['n_negative']} negative, {metrics['n_held_only']} held-only)")
         print("─" * 60)
         print(f"  P@1                    {metrics['p_at_1']:.4f}")
         print(f"  MRR                    {metrics['mrr']:.4f}")
@@ -230,6 +250,8 @@ def main() -> int:
         print(f"\n{len(misses)} miss(es):")
         for r in misses:
             tgt = "/".join(r["expect"]) if r["kind"] == "positive" else f"reject {r['reject']}"
+            if r["kind"] == "held":
+                tgt = f"abstain or use a verified alternative {r['alternatives']}"
             print(f"  [{r['decision']:>9}] {r['id']}: want {tgt}; "
                   f"best={r['best']}; top={r['ranked'][:3]}")
             print(f"            prompt: {r['prompt']}")
@@ -242,6 +264,9 @@ def main() -> int:
             base = json.load(fh)
         regressions = []
         for case, result in zip(cases, records):
+            if not result["held_respected"] or (result["kind"] == "held" and not result["hit"]):
+                regressions.append(f"{case['id']}: held catalog target {result['held_targets']} "
+                                   f"requires abstention or a verified alternative, got {result['decision']} {result['best']}")
             if case.get("required") and not result.get("routed_to_expected", result["hit"]):
                 regressions.append(f"{case['id']}: expected {result['expect']}, "
                                    f"got {result['decision']} {result['best']}")

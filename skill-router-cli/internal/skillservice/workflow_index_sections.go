@@ -419,6 +419,13 @@ func workflowReferences(file, body string, known map[string]bool) []string {
 	for _, link := range workflowLinks.FindAllStringSubmatch(body, -1) {
 		add(link[1] + link[2])
 	}
+	// Publisher command examples often refer to assets under the skill directory.
+	// Only a recognized bundle-root variable may resolve a leading slash.
+	for _, match := range bundleVariablePath.FindAllStringSubmatch(body, -1) {
+		if known[match[1]] && match[1] != file {
+			set[match[1]] = true
+		}
+	}
 	for _, word := range workflowPaths.FindAllString(body, -1) {
 		add(word)
 	}

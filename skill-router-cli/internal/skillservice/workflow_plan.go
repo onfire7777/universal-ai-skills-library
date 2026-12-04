@@ -1,9 +1,6 @@
 package skillservice
 
 import (
-	"crypto/sha256"
-	"encoding/hex"
-	"encoding/json"
 	"fmt"
 	"reflect"
 	"regexp"
@@ -15,6 +12,7 @@ import (
 // A host can express requirements precisely, including independently requested
 // review passes. Natural-language decomposition is a fallback for CLI callers.
 type WorkflowPlanRequest struct {
+	Runtime      []WorkflowRuntimeTool `json:"runtime"` // nil means no session inventory was supplied
 	Prompt       string                `json:"prompt"`
 	Requirements []WorkflowRequirement `json:"requirements,omitempty"`
 	Available    []string              `json:"available"` // nil: host inventory unknown; []: known empty
@@ -27,15 +25,19 @@ type WorkflowElementRef struct {
 	Digest    string `json:"digest"`
 }
 type WorkflowRequirement struct {
-	Facets    []WorkflowFacet      `json:"facets,omitempty"`
-	Checks    []WorkflowCheck      `json:"checks,omitempty"`
-	Selection string               `json:"selection,omitempty"`
-	Elements  []WorkflowElementRef `json:"elements,omitempty"`
-	ID        string               `json:"id"`
-	Text      string               `json:"text"`
-	Kind      string               `json:"kind"`
-	Skills    []string             `json:"skills,omitempty"`
-	DependsOn []string             `json:"dependsOn,omitempty"`
+	Inputs     map[string]string    `json:"inputs,omitempty"` // artifact reference -> observed revision or content digest
+	Sources    []WorkflowTextSpan   `json:"sources,omitempty"`
+	Limits     []WorkflowTextSpan   `json:"limits,omitempty"`
+	NeedsInput string               `json:"needsInput,omitempty"`
+	Facets     []WorkflowFacet      `json:"facets,omitempty"`
+	Checks     []WorkflowCheck      `json:"checks,omitempty"`
+	Selection  string               `json:"selection,omitempty"`
+	Elements   []WorkflowElementRef `json:"elements,omitempty"`
+	ID         string               `json:"id"`
+	Text       string               `json:"text"`
+	Kind       string               `json:"kind"`
+	Skills     []string             `json:"skills,omitempty"`
+	DependsOn  []string             `json:"dependsOn,omitempty"`
 }
 type WorkflowPlan struct {
 	Prompt  string              `json:"prompt"`
@@ -44,25 +46,28 @@ type WorkflowPlan struct {
 	Gaps    []string            `json:"gaps,omitempty"`
 }
 type WorkflowStage struct {
+	CheckActions  []WorkflowCheckAction   `json:"checkActions,omitempty"`
 	FacetCoverage []WorkflowFacetCoverage `json:"facetCoverage,omitempty"`
 	Requirement   WorkflowRequirement     `json:"requirement"`
 	Contributions []WorkflowContribution  `json:"contributions"`
 	Gaps          []string                `json:"gaps,omitempty"`
 }
 type WorkflowContribution struct {
-	Grounding     []WorkflowFacetSource `json:"grounding,omitempty"`
-	Reason        string                `json:"reason"`
-	BlockedReason string                `json:"blockedReason,omitempty"`
-	Source        SkillSource           `json:"source"`
-	Optional      bool                  `json:"optional,omitempty"`
-	Requested     bool                  `json:"requested,omitempty"`
-	Reuses        map[string]string     `json:"reuses,omitempty"`
-	ID            string                `json:"id"`
-	Skill         string                `json:"skill"`
-	Revision      string                `json:"revision"`
-	Status        string                `json:"status"`
-	Method        string                `json:"method"`
-	Elements      []WorkflowElement     `json:"elements"`
+	ProcedureLines []WorkflowProcedureLines `json:"procedureLines,omitempty"`
+	ToolReadiness  WorkflowToolReadiness    `json:"toolReadiness"`
+	Grounding      []WorkflowFacetSource    `json:"grounding,omitempty"`
+	Reason         string                   `json:"reason"`
+	BlockedReason  string                   `json:"blockedReason,omitempty"`
+	Source         SkillSource              `json:"source"`
+	Optional       bool                     `json:"optional,omitempty"`
+	Requested      bool                     `json:"requested,omitempty"`
+	Reuses         map[string]string        `json:"reuses,omitempty"`
+	ID             string                   `json:"id"`
+	Skill          string                   `json:"skill"`
+	Revision       string                   `json:"revision"`
+	Status         string                   `json:"status"`
+	Method         string                   `json:"method"`
+	Elements       []WorkflowElement        `json:"elements"`
 }
 
 var requiredReference = regexp.MustCompile(`(?i)\b(always read|must read|read first|required reading|mandatory reference)\b`)
@@ -77,8 +82,22 @@ var explicitName = regexp.MustCompile("(?i)(?:\\$|(?:use|using|apply|invoke|load
 var requirementID = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9._-]{0,79}$`)
 
 func naturalRequirements(prompt string) []WorkflowRequirement {
-	parts := workflowClauses(prompt)
+	in := splitTaskIntent(prompt)
 	var result []WorkflowRequirement
+	intake, haveIntake := intakeRequirement(prompt, in)
+	if haveIntake {
+		result = append(result, intake)
+	}
+	parts := make([]string, 0, len(in.clauses))
+	for _, c := range in.clauses {
+		if haveIntake && slices.Contains(intake.Sources, c.span) {
+			continue
+		}
+		parts = append(parts, c.text)
+	}
+	if len(result) == 0 && len(parts) == 0 && len(in.limits) > 0 {
+		return []WorkflowRequirement{{ID: "step-1", Kind: "constraint", Text: "Clarify the requested positive action", NeedsInput: "No positive action was requested.", Limits: in.limits}}
+	}
 	// Context supplied by the user is an input to implementation. An accessibility
 	// constraint also calls for a separate observable check after the edit.
 	standard := existingStandard.FindString(prompt)
@@ -89,10 +108,11 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 		result = append(result, WorkflowRequirement{Text: "Extract and apply the " + standard + " guidelines and visual identity rules", Kind: "prerequisite"})
 	}
 	contextInput := ""
-	if len(parts) > 1 && contextStatement.MatchString(parts[0]) {
+	if len(parts) > 1 && (contextStatement.MatchString(parts[0]) || suppliedArtifact.MatchString(parts[0])) {
 		contextInput = parts[0]
 		parts = parts[1:]
 	}
+	explicitKeyboard := false
 	for i, raw := range parts {
 		p := strings.TrimSpace(raw)
 		if standard != "" && strings.HasPrefix(strings.ToLower(p), "matches ") && !strings.Contains(strings.ToLower(p), " and ") {
@@ -111,10 +131,15 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 			p += " (context: " + contextInput + ")"
 		}
 		if keyboardWords.MatchString(p) && interfaceWords.MatchString(prompt) && (kind == "verification" || strings.HasPrefix(strings.ToLower(p), "makes ")) {
-			if strings.HasPrefix(strings.ToLower(p), "makes ") && len(result) > 0 {
-				result[len(result)-1].Text += " and improve the usability of common tasks"
+			if kind == "verification" {
+				explicitKeyboard = true
+				p = "Test keyboard navigation, interactions and visible focus order. " + p
+			} else {
+				if strings.HasPrefix(strings.ToLower(p), "makes ") && len(result) > 0 {
+					result[len(result)-1].Text += " and improve the usability of common tasks"
+				}
+				continue
 			}
-			continue
 		}
 		// A stated teaching, coaching or facilitation objective and the user's
 		// immediate method describe one task. The method can establish coverage
@@ -125,7 +150,7 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 			result = append(result, WorkflowRequirement{Text: p, Kind: kind})
 		}
 	}
-	if keyboardWords.MatchString(prompt) && interfaceWords.MatchString(prompt) { // retain named passes in structured requests or text
+	if !explicitKeyboard && keyboardWords.MatchString(prompt) && interfaceWords.MatchString(prompt) { // retain named passes in structured requests or text
 		text := "Test keyboard navigation, interactions and visible focus order for the requested tasks"
 		for _, p := range parts {
 			if keyboardWords.MatchString(p) {
@@ -142,6 +167,9 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 	for i := range result {
 		r := &result[i]
 		r.ID = fmt.Sprintf("step-%d", i+1)
+		if r.NeedsInput != "" {
+			continue
+		}
 		if r.Kind == "prerequisite" {
 			prerequisites = append(prerequisites, r.ID)
 			continue
@@ -160,7 +188,22 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 		} else {
 			r.DependsOn = slices.Clone(prerequisites)
 		}
-		if i > 0 && directPriorSubject.MatchString(r.Text) {
+		producer, named := namedCheckProducer(result[:i], r.Text)
+		boundCheck := r.Kind == "verification" && named && !directPriorSubject.MatchString(r.Text)
+		if separateLead.MatchString(r.Text) {
+			r.DependsOn = nil
+		} else if boundCheck {
+			r.DependsOn = []string{producer}
+			for _, prior := range result[:i] {
+				if prior.ID == producer {
+					context := workflowContext(prior.Text)
+					if context != "" && inheritsArtifactContext(context, r.Text) {
+						r.Text += " (context: " + context + ")"
+					}
+					break
+				}
+			}
+		} else if i > 0 && directPriorSubject.MatchString(r.Text) {
 			previous := result[i-1]
 			if subject := antecedentSubject(previous.Text); subject != "" {
 				// Independent checks of the same delivered object share its prerequisite.
@@ -178,7 +221,7 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 				r.DependsOn = []string{prior.ID}
 			}
 		}
-		if i > 0 && consumesPrecedingStage(r.Text) {
+		if i > 0 && !boundCheck && consumesPrecedingStage(r.Text) {
 			prior := result[i-1]
 			r.DependsOn = []string{prior.ID}
 			r.Text = handoffContext(workflowContext(prior.Text), r.Text)
@@ -189,18 +232,26 @@ func naturalRequirements(prompt string) []WorkflowRequirement {
 				r.Text = handoffContext(workflowContext(prior.Text), r.Text)
 			}
 		}
+		if haveIntake && !independentWork.MatchString(r.Text) && referencesMissingInput(intake, r.Text) && !slices.Contains(r.DependsOn, result[0].ID) {
+			r.DependsOn = append(r.DependsOn, result[0].ID)
+		}
 		if r.Kind != "verification" {
 			previousWork = r.ID
 			previousContext = workflowContext(r.Text)
 			previousText = r.Text
 		}
 	}
+	attachIntent(result, in)
 	return result
 }
 
 // RecommendWorkflowPlan performs no corpus or filesystem I/O on the prompt hook.
 func RecommendWorkflowPlan(prompt string) bool {
-	return !workflowOutOfScope(prompt) && len(naturalRequirements(prompt)) > 1
+	if workflowOutOfScope(prompt) {
+		return false
+	}
+	rs := naturalRequirements(prompt)
+	return len(rs) > 1 || slices.ContainsFunc(rs, func(r WorkflowRequirement) bool { return len(r.Limits) > 0 || r.NeedsInput != "" })
 }
 
 func normalizeRequirements(req WorkflowPlanRequest) ([]WorkflowRequirement, error) {
@@ -210,6 +261,8 @@ func normalizeRequirements(req WorkflowPlanRequest) ([]WorkflowRequirement, erro
 	list := slices.Clone(req.Requirements)
 	if len(list) == 0 {
 		list = naturalRequirements(req.Prompt)
+	} else {
+		applyIntentLimits(req.Prompt, list)
 	}
 	if len(list) > 256 {
 		return nil, fmt.Errorf("a plan supports at most 256 requirements")
@@ -224,11 +277,23 @@ func normalizeRequirements(req WorkflowPlanRequest) ([]WorkflowRequirement, erro
 			return nil, fmt.Errorf("invalid or repeated requirement id %q", r.ID)
 		}
 		ids[r.ID] = true
+		for _, spans := range [][]WorkflowTextSpan{r.Sources, r.Limits} {
+			for _, span := range spans {
+				if span.Start < 0 || span.End <= span.Start || span.End > len(req.Prompt) || req.Prompt[span.Start:span.End] != span.Text {
+					return nil, fmt.Errorf("%s has a text span that does not match the original prompt", r.ID)
+				}
+			}
+		}
 		if r.Selection != "" && r.Selection != "explicit" && r.Selection != "discover" {
 			return nil, fmt.Errorf("%s has unknown selection %q", r.ID, r.Selection)
 		}
 		if r.Selection == "explicit" && len(r.Skills) == 0 && len(r.Elements) == 0 {
 			return nil, fmt.Errorf("%s explicit selection requires skills or section locators", r.ID)
+		}
+		for reference, revision := range r.Inputs {
+			if strings.TrimSpace(reference) == "" || strings.TrimSpace(revision) == "" {
+				return nil, fmt.Errorf("%s requires a nonempty reference and revision for each input artifact", r.ID)
+			}
 		}
 		if err := validateWorkflowFacets(r.Facets); err != nil {
 			return nil, fmt.Errorf("%s: %w", r.ID, err)
@@ -284,6 +349,9 @@ func PlanWorkflow(req WorkflowPlanRequest) (WorkflowPlan, error) {
 	return plan, err
 }
 func buildWorkflowPlan(req WorkflowPlanRequest, discover bool) (WorkflowPlan, *WorkflowIndex, error) {
+	if err := validateRuntimeInventory(req.Runtime); err != nil {
+		return WorkflowPlan{}, nil, err
+	}
 	requirements, err := normalizeRequirements(req)
 	if err != nil {
 		return WorkflowPlan{}, nil, err
@@ -302,24 +370,26 @@ func buildWorkflowPlan(req WorkflowPlanRequest, discover bool) (WorkflowPlan, *W
 	}
 	if !workflowTaskAllowed(req.Prompt, requirements) && !workflowIndexGroundsTask(index, req.Prompt, requirements) {
 		plan.Gaps = []string{"This task has no eligible automatic workflow."}
+		lookup := workflowLookup(index)
+		for _, r := range requirements {
+			for _, name := range requestedSkills(r, lookup) {
+				if reason := workflowUnavailableReason(lookup[strings.ToLower(name)], req.Prompt, requirements); reason != "" {
+					plan.Gaps = append(plan.Gaps, r.ID+": "+name+": "+reason)
+				}
+			}
+		}
 		return plan, nil, nil
 	}
 	return planWithIndex(plan, index, requirements), index, nil
 }
 func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []WorkflowRequirement) WorkflowPlan {
-	lookup := make(map[string]*WorkflowBundle)
-	eligible := make(map[string]bool)
+	lookup := workflowLookup(index)
+	eligible := make(map[string]bool, len(index.Bundles))
 	for i := range index.Bundles {
 		b := &index.Bundles[i]
-		lookup[b.Skill] = b
-		for _, a := range b.Aliases {
-			lookup[a] = b
-		}
-		eligible[b.Skill] = workflowBundleEligible(b)
-		if eligible[b.Skill] && strings.HasPrefix(b.Skill, "skills-sh-") {
-			eligible[b.Skill] = registryWorkflowMatches(plan.Prompt, requirements, b)
-		}
+		eligible[b.Skill] = workflowUnavailableReason(b, plan.Prompt, requirements) == ""
 	}
+	prerequisites := verifiedPrerequisites(plan.Request)
 	taken := make(map[string]*WorkflowBundle)
 	previousActions := make(map[string]string)
 	states := make(map[string]WorkflowStage)
@@ -332,6 +402,13 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 		facets, inheritedGaps := inheritWorkflowFacets(r, states)
 		r.Facets = facets
 		stage := WorkflowStage{Requirement: r, Contributions: []WorkflowContribution{}, Gaps: inheritedGaps}
+		if r.NeedsInput != "" {
+			stage.Gaps = append(stage.Gaps, "User input required: "+r.NeedsInput)
+			states[r.ID] = stage
+			plan.Stages = append(plan.Stages, stage)
+			plan.Gaps = append(plan.Gaps, r.ID+": "+stage.Gaps[len(stage.Gaps)-1])
+			continue
+		}
 		var blockedDeps []string
 		for _, d := range r.DependsOn {
 			if len(states[d].Gaps) > 0 {
@@ -342,6 +419,10 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 		names := requestedSkills(r, lookup)
 		scoped := retrievalRequirement(promptClauses, r)
 		scoped, describedOwner := describedArtifactScope(index, scoped, states)
+		namedOnly := len(names) > 0 && (invocationOnly.MatchString(r.Text) || len(publisherSurfaceNames(r.Text, lookup)) > 0)
+		if namedOnly {
+			scoped.Selection = "explicit"
+		}
 		methods := selectMethods(index, scoped, names, lookup, eligible)
 		methods = discoverAuthoredProcedures(index, &procedureContext, scoped, methods, lookup, eligible)
 		methods = discoverTaskDetails(index, scoped, methods, lookup, eligible)
@@ -358,7 +439,7 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 		for _, ref := range r.Elements {
 			b := lookup[strings.ToLower(ref.Skill)]
 			if b == nil || !eligible[b.Skill] {
-				stage.Gaps = append(stage.Gaps, "Requested section is unavailable for this workflow: "+ref.Skill)
+				stage.Gaps = append(stage.Gaps, "Requested section is unavailable for this workflow: "+ref.Skill+" ("+workflowUnavailableReason(b, plan.Prompt, requirements)+")")
 				continue
 			}
 			j := slices.IndexFunc(b.Elements, func(e WorkflowElement) bool {
@@ -412,7 +493,7 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 		for _, n := range names {
 			b := lookup[strings.ToLower(n)]
 			if b == nil || !eligible[b.Skill] {
-				stage.Gaps = append(stage.Gaps, "Requested skill is unavailable for this workflow: "+n)
+				stage.Gaps = append(stage.Gaps, "Requested skill is unavailable for this workflow: "+n+" ("+workflowUnavailableReason(b, plan.Prompt, requirements)+")")
 			}
 		}
 		if len(r.Facets) > 0 {
@@ -432,25 +513,45 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 		methods, operationGaps := groundWorkflowOperations(index, plan.Request.Prompt, r, methods, lookup, eligible)
 		stage.Gaps = append(stage.Gaps, operationGaps...)
 		methods = addStageProcedures(index, plan.Prompt, scoped, methods, lookup, eligible)
+		methods = limitMethods(r, methods)
+		methods = readOnlyMeasurementSections(index, r, methods)
+		if namedOnly {
+			methods = slices.DeleteFunc(methods, func(c WorkflowContribution) bool { return !c.Requested })
+		}
+		methods, effectGap := groundPDFEdit(index, r, methods, eligible, names, lookup)
+		if len(names) == 0 && len(r.Elements) == 0 && pendingPDFCopy(r, states) {
+			methods = nil
+		}
+		if effectGap != "" {
+			stage.Gaps = append(stage.Gaps, effectGap)
+		}
 		requestedPasses := map[string]int{}
 		for _, m := range methods {
 			if m.Requested {
 				requestedPasses[m.Skill]++
 			}
 		}
+		passWithinSkill := map[string]int{}
 		for _, m := range methods {
 			b := lookup[m.Skill]
-			reason := incompatibility(b, taken, plan.Request.Available)
+			reason := incompatibility(b, taken, prerequisites)
+			m.ToolReadiness = bindWorkflowTools(index, b, m, r, plan.Request)
+			if reason == "" {
+				reason = m.ToolReadiness.Reason
+			}
 
 			deps := make([]string, 0, len(r.DependsOn))
 			for _, d := range r.DependsOn {
 				for _, c := range states[d].Contributions {
-					deps = append(deps, c.ID)
+					if !c.Optional {
+						deps = append(deps, c.ID)
+					}
 				}
 			}
-			signature, _ := json.Marshal([]any{r, b.Skill, b.Revision, len(stage.Contributions), m.Elements, deps})
-			sum := sha256.Sum256(signature)
-			m.ID = r.ID + "-" + hex.EncodeToString(sum[:12])
+			slices.Sort(deps)
+			passWithinSkill[m.Skill]++
+			signature := actionIdentity(r, b, m, deps, passWithinSkill[m.Skill], m.ToolReadiness)
+			m.ID = r.ID + "-" + signature
 			m.Revision = b.Revision
 			m.Status = "planned"
 			if len(blockedDeps) > 0 {
@@ -471,7 +572,7 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 			if reason == "" && requestedPasses[m.Skill] < 2 && !(r.Kind == "verification" && m.Requested) && !strings.Contains(strings.ToLower(r.Text), "independent") {
 				for _, e := range m.Elements {
 					address := workflowElementAddress(e)
-					key := strings.Join([]string{r.Kind, strings.ToLower(strings.Join(strings.Fields(r.Text), " ")), strings.Join(deps, ","), m.Skill, m.Revision, address}, "\x00")
+					key := signature + "\x00" + address
 					if prior := previousActions[key]; prior != "" && prior != m.ID {
 						if m.Reuses == nil {
 							m.Reuses = make(map[string]string)
@@ -496,6 +597,7 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 				}
 			}
 		}
+		stage.CheckActions = stageCheckActions(index, stage)
 		states[r.ID] = stage
 		plan.Stages = append(plan.Stages, stage)
 		for _, gap := range stage.Gaps {
@@ -575,6 +677,11 @@ func requestedSkills(r WorkflowRequirement, lookup map[string]*WorkflowBundle) [
 			}
 			names = append(names, name)
 			tail = tail[p[1]:]
+		}
+	}
+	for _, n := range publisherSurfaceNames(r.Text, lookup) {
+		if !slices.Contains(names, n) {
+			names = append(names, n)
 		}
 	}
 	return names

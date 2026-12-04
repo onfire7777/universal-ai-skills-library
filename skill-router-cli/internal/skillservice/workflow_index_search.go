@@ -13,6 +13,7 @@ type workflowSearchIndex struct {
 	once      sync.Once
 	profiles  []procedureProfile
 	bodies    [][]string
+	canonical map[string]string
 	positions map[string]map[string]int
 	terms     [][]string
 	docs      []workflowDoc
@@ -71,6 +72,13 @@ func (idx *WorkflowIndex) Search(query, skill string, limit int) []WorkflowHit {
 		return nil
 	}
 	skill = strings.ToLower(strings.TrimSpace(skill))
+	if skill != "" {
+		name, ok := s.canonical[skill]
+		if !ok {
+			return nil
+		}
+		skill = name
+	}
 	type score struct{ sum, coverage float64 }
 	scores := map[int]score{}
 	totalWeight := 0.0
@@ -81,7 +89,7 @@ func (idx *WorkflowIndex) Search(query, skill string, limit int) []WorkflowHit {
 		for _, x := range p {
 			d := s.docs[x.doc]
 			b := &idx.Bundles[d.bundle]
-			if skill != "" && b.Skill != skill && !slices.Contains(b.Aliases, skill) {
+			if skill != "" && b.Skill != skill {
 				continue
 			}
 			sc := scores[x.doc]
@@ -120,6 +128,10 @@ func (idx *WorkflowIndex) Search(query, skill string, limit int) []WorkflowHit {
 
 func (s *workflowSearchIndex) build(bundles []WorkflowBundle) {
 	s.postings = map[string][]workflowPosting{}
+	s.canonical = make(map[string]string, len(bundles))
+	for name, b := range workflowLookup(&WorkflowIndex{Bundles: bundles}) {
+		s.canonical[name] = b.Skill
+	}
 	s.positions = make(map[string]map[string]int, len(bundles))
 	for i, b := range bundles {
 		s.profiles = append(s.profiles, newProcedureProfile(&b))

@@ -46,6 +46,13 @@ to inspect alternative sections. Pin their skill, file, lines and digest in the
 revised requirement. For a single requirement, load a clearly matching hook
 candidate (workflow_candidate from fallback JSON) with skill-router skill <name>.
 
+For tool-dependent work, pass the exact operations visible in this session in
+runtime, including kind, name, provider, input schema and operation-specific
+account status when known. Include observed artifact revisions or digests in
+requirements[].inputs when carrying evidence across replans. Check each
+contribution's toolReadiness before execution. Use previousLoads to refer to
+full load receipts when a stage needs source bytes you already have.
+
 Use workflow_load with the plan and stage ID. Read the returned full SKILL.md
 and supporting files before applying each contribution. Open local file pointers
 when the selected workflow calls for them. For large responses, request manifest
@@ -62,7 +69,11 @@ CLI equivalents from the canonical checkout are skill-router skills workflow
 search, plan, load and review. Each accepts --request <file> or a JSON request on stdin.
 Use each selected skill's full bundle (skills bundle, skills path, skills install)
 and installed CLIs with their native arguments in the task's working directory
-(skill-router cli <executable> -- <native-arguments>). Keep the full catalog in
+(skill-router cli <executable> -- <native-arguments>). Load the official skill
+with skill-router skill <name> and open native publisher entrypoints in their
+authorized host. For managed services, use provider_tools and provider_call
+or the corresponding skill-router mcp commands. Use skill-router skills
+check-auth for account requirements. Keep the full catalog in
 the checkout and memory under the host's existing memory instructions.
 `, repo, router) + routerBlockEnd
 	merged, err := mergeRouterBlock(string(previous), block)
