@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verification.schema.json",
+  "$defs": {
+    "matchValue": {"type": "string", "enum": ["yes", "no", "partial", "n/a"]},
+    "textField": {
+      "type": "object",
+      "properties": {
+        "match": {"$ref": "#/$defs/matchValue"},
+        "extracted": {"type": ["string", "null"]},
+        "found": {"type": ["string", "null"]}
+      },
+      "required": ["match", "extracted", "found"],
+      "additionalProperties": false
+    }
+  },
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "ref_id": {"type": "string", "pattern": "^ref-\\d+$"},
+      "status": {
+        "type": "string",
+        "enum": ["CORRECT", "MINOR_INCONSISTENCY", "MAJOR_INCONSISTENCY", "SKIPPED"]
+      },
+      "matched_source": {
+        "type": ["string", "null"],
+        "enum": ["openalex", "crossref", "arxiv", "web_search", null]
+      },
+      "matched_fields": {
+        "type": ["object", "null"],
+        "properties": {
+          "title": {"$ref": "#/$defs/textField"},
+          "authors": {
+            "type": "object",
+            "properties": {
+              "match": {"$ref": "#/$defs/matchValue"},
+              "extracted": {"type": ["array", "null"], "items": {"type": ["string", "array"]}},
+              "found": {"type": ["array", "null"], "items": {"type": "string"}}
+            },
+            "required": ["match", "extracted", "found"],
+            "additionalProperties": false
+          },
+          "year": {"$ref": "#/$defs/textField"},
+          "journal": {"$ref": "#/$defs/textField"},
+          "pages": {"$ref": "#/$defs/textField"},
+          "doi": {"$ref": "#/$defs/textField"}
+        },
+        "required": ["title", "authors", "year", "journal", "pages", "doi"],
+        "additionalProperties": false
+      },
+      "discrepancies": {
+        "type": "array",
+        "items": {"type": "string"}
+      },
+      "openalex_id": {"type": ["string", "null"]},
+      "crossref_doi": {"type": ["string", "null"]},
+      "arxiv_id": {"type": ["string", "null"]},
+      "source_urls": {
+        "type": "array",
+        "items": {"type": "string", "pattern": "^https?://\\S+$"}
+      },
+      "fulltext_source": {
+        "type": ["string", "null"],
+        "enum": ["openalex", "arxiv", "pmc", "publisher", "web_search", null]
+      },
+      "fulltext_url": {"type": ["string", "null"], "pattern": "^https?://\\S+$"}
+    },
+    "required": ["ref_id", "status"],
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "$comment": "CORRECT: a record was found and no field is partial or no (titleless catalog refs require authors and year to be 'yes').",
+        "if": {"properties": {"status": {"const": "CORRECT"}}},
+        "then": {
+          "required": ["matched_fields"],
+          "properties": {
+            "matched_fields": {
+              "type": "object",
+              "properties": {
+                "title": {"properties": {"match": {"enum": ["yes", "n/a"]}}},
+                "authors": {"properties": {"match": {"enum": ["yes", "n/a"]}}},
+                "year": {"properties": {"match": {"enum": ["yes", "n/a"]}}},
+                "journal": {"properties": {"match": {"enum": ["yes", "n/a"]}}},
+                "pages": {"properties": {"match": {"enum": ["yes", "n/a"]}}},
+                "doi": {"properties": {"match": {"enum": ["yes", "n/a"]}}}
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "matched_source": {"enum": ["openalex", "crossref", "arxiv"]},
+              "matched_fields": {
+                "type": "object",
+                "properties": {
+                  "title": {"properties": {"match": {"const": "n/a"}}}
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "matched_fields": {
+                "type": "object",
+                "properties": {
+                  "authors": {"properties": {"match": {"const": "yes"}}},
+                  "year": {"properties": {"match": {"const": "yes"}}}
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "$comment": "MINOR_INCONSISTENCY: title and authors are not 'no', and at least one field is partial or no (titleless refs also require authors and year to be 'yes' or 'partial').",
+        "if": {"properties": {"status": {"const": "MINOR_INCONSISTENCY"}}},
+        "then": {
+          "required": ["matched_fields"],
+          "properties": {
+            "matched_fields": {
+              "type": "object",
+              "properties": {
+                "title": {"properties": {"match": {"enum": ["yes", "partial", "n/a"]}}},
+                "authors": {"properties": {"match": {"enum": ["yes", "partial", "n/a"]}}}
+              },
+              "if": {"properties": {"title": {"properties": {"match": {"const": "n/a"}}}}},
+              "then": {
+                "properties": {
+                  "authors": {"properties": {"match": {"enum": ["yes", "partial"]}}},
+                  "year": {"properties": {"match": {"enum": ["yes", "partial"]}}}
+                }
+              },
+              "anyOf": [
+                {"properties": {"title": {"properties": {"match": {"const": "partial"}}}}},
+                {"properties": {"authors": {"properties": {"match": {"const": "partial"}}}}},
+                {"properties": {"year": {"properties": {"match": {"enum": ["partial", "no"]}}}}},
+                {"properties": {"journal": {"properties": {"match": {"enum": ["partial", "no"]}}}}},
+                {"properties": {"pages": {"properties": {"match": {"enum": ["partial", "no"]}}}}},
+                {"properties": {"doi": {"properties": {"match": {"enum": ["partial", "no"]}}}}}
+              ]
+            }
+          }
+        }
+      },
+      {
+        "$comment": "MAJOR_INCONSISTENCY: no record found, title or authors is 'no', or titleless ref has authors/year 'no' or 'n/a'.",
+        "if": {"properties": {"status": {"const": "MAJOR_INCONSISTENCY"}}},
+        "then": {
+          "anyOf": [
+            {"not": {"required": ["matched_fields"]}},
+            {"properties": {"matched_fields": {"type": "null"}}},
+            {"properties": {"matched_fields": {"type": "object", "properties": {"title": {"properties": {"match": {"const": "no"}}}}}}},
+            {"properties": {"matched_fields": {"type": "object", "properties": {"authors": {"properties": {"match": {"const": "no"}}}}}}},
+            {
+              "properties": {
+                "matched_fields": {
+                  "type": "object",
+                  "properties": {"title": {"properties": {"match": {"const": "n/a"}}}},
+                  "anyOf": [
+                    {"properties": {"authors": {"properties": {"match": {"enum": ["no", "n/a"]}}}}},
+                    {"properties": {"year": {"properties": {"match": {"enum": ["no", "n/a"]}}}}}
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "$comment": "SKIPPED: a non-paper reference that web search did not find.",
+        "if": {"properties": {"status": {"const": "SKIPPED"}}},
+        "then": {"properties": {"matched_fields": {"type": "null"}}}
+      }
+    ]
+  }
+}

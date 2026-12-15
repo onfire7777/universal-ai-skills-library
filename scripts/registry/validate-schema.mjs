@@ -24,7 +24,8 @@
  *     skill has a violation. This is the plan's "--warn then --error" ramp.
  */
 
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join, resolve } from "node:path";
 import { extractFrontMatterBlock, collapseWhitespace } from "./lib/frontmatter.mjs";
@@ -182,8 +183,13 @@ let schema;
 try { schema = JSON.parse(readFileSync(SCHEMA_PATH, "utf8")); }
 catch (e) { fail(`cannot load schema ${SCHEMA_PATH}: ${e.message}`); }
 
-let dirs;
-try { dirs = readdirSync(SKILLS_DIR).filter((d) => statSync(join(SKILLS_DIR, d)).isDirectory()).sort(); }
+let dirs, publisher;
+try {
+  publisher = JSON.parse(readFileSync(join(REPO_ROOT, "docs", "publisher-bundles.json"), "utf8"));
+  // Match both registry generators. A sibling link is not a second skill.
+  dirs = readdirSync(SKILLS_DIR, { withFileTypes: true })
+    .filter((d) => d.isDirectory()).map((d) => d.name).sort();
+}
 catch (e) { fail(`cannot read skills dir ${SKILLS_DIR}: ${e.message}`); }
 
 const trackedProps = Object.keys(schema.properties);
@@ -208,8 +214,13 @@ for (const dir of dirs) {
 
   const out = [];
   validate(fm, schema, schema, dir, out);
-  // Cross-file invariant the JSON Schema cannot express: name MUST equal dir id.
-  if (typeof fm.name === "string" && fm.name !== dir) {
+  // Keep a namespaced publisher's authored name only for the exact reviewed bytes.
+  // Validate both spellings against the canonical ID format.
+  const pin = publisher.bundles[dir];
+  if (typeof fm.name === "string" && fm.name !== dir && pin?.name === fm.name &&
+      pin.skillSha256 === createHash("sha256").update(raw).digest("hex")) {
+    validate(dir, schema.properties.name, schema, dir + ".directory", out);
+  } else if (typeof fm.name === "string" && fm.name !== dir) {
     out.push({ path: `${dir}.name`, msg: `name "${fm.name}" != directory id "${dir}"` });
     nameMismatch++;
   }

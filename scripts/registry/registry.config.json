@@ -544,6 +544,807 @@
     ],
     "zoho-mail-automation": [
       "zoho_mail-automation"
+    ],
+    "a11y-debugging": [
+      "chrome-devtools-plugin-a11y-debugging"
+    ],
+    "accidental-data-loss-prevention": [
+      "data-agent-kit-plugin-accidental-data-loss-prevention"
+    ],
+    "agents-sdk": [
+      "cloudflare-agents-sdk"
+    ],
+    "alphafold-database-fetch-and-analyze": [
+      "alphafold_database_fetch_and_analyze",
+      "structural-biology-alphafold-database-fetch-and-analyze"
+    ],
+    "alphafold-kinome": [
+      "alphafold_kinome",
+      "structural-biology-alphafold-kinome"
+    ],
+    "alphagenome-atlas-website-links": [
+      "alphagenome_atlas_website_links",
+      "genomics-alphagenome-atlas-website-links"
+    ],
+    "android-cli": [
+      "android-cli-plugin-android-cli"
+    ],
+    "android-device-hub": [
+      "android-cli-plugin-android-device-hub",
+      "android-cli-plugin-device-hub",
+      "device-hub"
+    ],
+    "artifacts": [
+      "cloudflare-artifacts"
+    ],
+    "basin": [
+      "cloudflare-basin"
+    ],
+    "bigquery-ai-ml": [
+      "data-agent-kit-plugin-bigquery-ai-ml"
+    ],
+    "bigquery-bigframes": [
+      "data-agent-kit-plugin-bigquery-bigframes"
+    ],
+    "bigquery-data-transfer-service": [
+      "data-agent-kit-plugin-bigquery-data-transfer-service"
+    ],
+    "bigquery-entity-resolution": [
+      "data-agent-kit-plugin-bigquery-entity-resolution"
+    ],
+    "bigquery-graph-author": [
+      "data-agent-kit-plugin-bigquery-graph-author"
+    ],
+    "bigquery-graph-query": [
+      "data-agent-kit-plugin-bigquery-graph-query"
+    ],
+    "bigquery-observability": [
+      "data-agent-kit-plugin-bigquery-observability"
+    ],
+    "bigquery-optimization": [
+      "data-agent-kit-plugin-bigquery-optimization"
+    ],
+    "bigquery-troubleshooting": [
+      "data-agent-kit-plugin-bigquery-troubleshooting"
+    ],
+    "bigtable-basics": [
+      "data-agent-kit-plugin-bigtable-basics"
+    ],
+    "biomolecular-structure-viewer": [
+      "biomolecular_structure_viewer",
+      "structural-biology-biomolecular-structure-viewer"
+    ],
+    "building-data-apps": [
+      "data-agent-kit-plugin-building-data-apps"
+    ],
+    "cf-cli": [
+      "cloudflare-cf-cli"
+    ],
+    "chembl-database": [
+      "chembl_database",
+      "chemistry-chembl-database"
+    ],
+    "cheminformatics-core": [
+      "cheminformatics_core",
+      "chemistry-cheminformatics-core"
+    ],
+    "cheminformatics-doc2mol": [
+      "cheminformatics_doc2mol",
+      "chemistry-cheminformatics-doc2mol"
+    ],
+    "cheminformatics-ml": [
+      "cheminformatics_ml",
+      "chemistry-cheminformatics-ml"
+    ],
+    "cheminformatics-physics": [
+      "cheminformatics_physics",
+      "chemistry-cheminformatics-physics"
+    ],
+    "cheminformatics-reactions": [
+      "cheminformatics_reactions",
+      "chemistry-cheminformatics-reactions"
+    ],
+    "chemistry-credentials": [
+      "genomics-credentials"
+    ],
+    "chemistry-uv": [
+      "genomics-uv",
+      "scientific-literature-uv",
+      "structural-biology-uv",
+      "uv"
+    ],
+    "chemistry-workflow-skill-creator": [
+      "genomics-workflow-skill-creator",
+      "scientific-literature-workflow-skill-creator",
+      "structural-biology-workflow-skill-creator",
+      "workflow-skill-creator",
+      "workflow_skill_creator"
+    ],
+    "chrome-extensions": [
+      "modern-web-guidance-plugin-chrome-extensions"
+    ],
+    "citation-check-viewer": [
+      "citation_check_viewer",
+      "scientific-literature-citation-check-viewer"
+    ],
+    "citation-checker": [
+      "citation_checker",
+      "scientific-literature-citation-checker"
+    ],
+    "clinical-trials-database": [
+      "clinical_trials_database",
+      "scientific-literature-clinical-trials-database"
+    ],
+    "clinvar-database": [
+      "clinvar_database",
+      "genomics-clinvar-database"
+    ],
+    "cloud-databases-onboarding": [
+      "data-agent-kit-plugin-cloud-databases-onboarding"
+    ],
+    "cloudflare": [
+      "cloudflare-cloudflare"
+    ],
+    "cloudflare-app-bootstrap": [
+      "cloudflare-cloudflare-app-bootstrap"
+    ],
+    "cloudflare-email-service": [
+      "cloudflare-cloudflare-email-service"
+    ],
+    "cloudflare-one": [
+      "cloudflare-cloudflare-one"
+    ],
+    "cloudflare-one-migrations": [
+      "cloudflare-cloudflare-one-migrations"
+    ],
+    "compose-preview": [
+      "android-cli-plugin-compose-preview"
+    ],
+    "cookie-debugging": [
+      "chrome-devtools-plugin-cookie-debugging"
+    ],
+    "curate-context": [
+      "data-agent-kit-plugin-curate-context"
+    ],
+    "curated-dataset-viewer": [
+      "curated_dataset_viewer",
+      "scientific-literature-curated-dataset-viewer"
+    ],
+    "dart-add-unit-test": [
+      "flutter-dart-add-unit-test"
+    ],
+    "dart-build-cli-app": [
+      "flutter-dart-build-cli-app"
+    ],
+    "dart-collect-coverage": [
+      "flutter-dart-collect-coverage"
+    ],
+    "dart-fix-runtime-errors": [
+      "flutter-dart-fix-runtime-errors"
+    ],
+    "dart-generate-test-mocks": [
+      "flutter-dart-generate-test-mocks"
+    ],
+    "dart-migrate-to-checks-package": [
+      "flutter-dart-migrate-to-checks-package"
+    ],
+    "dart-resolve-package-conflicts": [
+      "flutter-dart-resolve-package-conflicts"
+    ],
+    "dart-run-static-analysis": [
+      "flutter-dart-run-static-analysis"
+    ],
+    "dart-setup-ffi-assets": [
+      "flutter-dart-setup-ffi-assets"
+    ],
+    "dart-use-doc-examples": [
+      "flutter-dart-use-doc-examples"
+    ],
+    "dart-use-ffigen": [
+      "flutter-dart-use-ffigen"
+    ],
+    "dart-use-path-package": [
+      "flutter-dart-use-path-package"
+    ],
+    "dart-use-pattern-matching": [
+      "flutter-dart-use-pattern-matching"
+    ],
+    "dart-use-primary-constructors": [
+      "flutter-dart-use-primary-constructors"
+    ],
+    "dart-write-documentation": [
+      "flutter-dart-write-documentation"
+    ],
+    "data-autocleaning": [
+      "data-agent-kit-plugin-data-autocleaning"
+    ],
+    "dataform-bigquery": [
+      "data-agent-kit-plugin-dataform-bigquery"
+    ],
+    "dataset-curator": [
+      "dataset_curator",
+      "scientific-literature-dataset-curator"
+    ],
+    "dbsnp-database": [
+      "dbsnp_database",
+      "genomics-dbsnp-database"
+    ],
+    "dbt-bigquery": [
+      "data-agent-kit-plugin-dbt-bigquery"
+    ],
+    "debug-optimize-lcp": [
+      "chrome-devtools-plugin-debug-optimize-lcp"
+    ],
+    "discover-assets": [
+      "data-agent-kit-plugin-discover-assets"
+    ],
+    "durable-objects": [
+      "cloudflare-durable-objects"
+    ],
+    "embl-ebi-ols": [
+      "embl_ebi_ols",
+      "genomics-embl-ebi-ols"
+    ],
+    "encode-ccres-database": [
+      "encode_ccres_database",
+      "genomics-encode-ccres-database"
+    ],
+    "enforcing-resource-attribution": [
+      "data-agent-kit-plugin-enforcing-resource-attribution"
+    ],
+    "ensembl-database": [
+      "ensembl_database",
+      "genomics-ensembl-database"
+    ],
+    "extension-to-functions-codebase": [
+      "extension_to_functions_codebase",
+      "firebase-extension-to-functions-codebase"
+    ],
+    "federate-lakehouse-catalog": [
+      "data-agent-kit-plugin-federate-lakehouse-catalog"
+    ],
+    "firebase-ai-logic-basics": [
+      "firebase-firebase-ai-logic-basics",
+      "firebase_ai_logic_basics"
+    ],
+    "firebase-app-hosting-basics": [
+      "firebase-firebase-app-hosting-basics",
+      "firebase_app_hosting_basics"
+    ],
+    "firebase-auth-basics": [
+      "firebase-firebase-auth-basics",
+      "firebase_auth_basics",
+      "firebase-authentication"
+    ],
+    "firebase-basics": [
+      "firebase-firebase-basics",
+      "firebase_basics"
+    ],
+    "firebase-crashlytics": [
+      "firebase-firebase-crashlytics",
+      "firebase_crashlytics"
+    ],
+    "firebase-data-connect": [
+      "firebase-firebase-data-connect",
+      "firebase-firebase-data-connect-basics",
+      "firebase_data_connect_basics"
+    ],
+    "firebase-firestore": [
+      "firebase-firebase-firestore",
+      "firebase_firestore"
+    ],
+    "firebase-hosting-basics": [
+      "firebase-firebase-hosting-basics",
+      "firebase_hosting_basics"
+    ],
+    "firebase-remote-config-basics": [
+      "firebase-firebase-remote-config-basics",
+      "firebase_remote_config_basics"
+    ],
+    "firebase-security-rules-auditor": [
+      "firebase-firebase-security-rules-auditor",
+      "firebase_security_rules_auditor"
+    ],
+    "firestore-rules-creation": [
+      "firebase-firestore-rules-creation",
+      "firestore_rules_creation"
+    ],
+    "flagship": [
+      "cloudflare-flagship"
+    ],
+    "flutter-add-integration-test": [
+      "flutter-flutter-add-integration-test"
+    ],
+    "flutter-add-widget-preview": [
+      "flutter-flutter-add-widget-preview"
+    ],
+    "flutter-add-widget-test": [
+      "flutter-flutter-add-widget-test"
+    ],
+    "flutter-apply-architecture-best-practices": [
+      "flutter-flutter-apply-architecture-best-practices"
+    ],
+    "flutter-build-responsive-layout": [
+      "flutter-flutter-build-responsive-layout"
+    ],
+    "flutter-fix-layout-issues": [
+      "flutter-flutter-fix-layout-issues"
+    ],
+    "flutter-implement-json-serialization": [
+      "flutter-flutter-implement-json-serialization"
+    ],
+    "flutter-setup-declarative-routing": [
+      "flutter-flutter-setup-declarative-routing"
+    ],
+    "flutter-setup-localization": [
+      "flutter-flutter-setup-localization"
+    ],
+    "flutter-use-http-package": [
+      "flutter-flutter-use-http-package"
+    ],
+    "frameworks-on-cloudflare": [
+      "cloudflare-frameworks-on-cloudflare"
+    ],
+    "gateway-workers": [
+      "cloudflare-gateway-workers"
+    ],
+    "gcp-composer-troubleshooting": [
+      "data-agent-kit-plugin-gcp-composer-troubleshooting"
+    ],
+    "gcp-data-pipelines": [
+      "data-agent-kit-plugin-gcp-data-pipelines"
+    ],
+    "gcp-dataflow": [
+      "data-agent-kit-plugin-gcp-dataflow"
+    ],
+    "gcp-managed-airflow-dag-authoring": [
+      "data-agent-kit-plugin-gcp-managed-airflow-dag-authoring"
+    ],
+    "gcp-managed-airflow-migrations": [
+      "data-agent-kit-plugin-gcp-managed-airflow-migrations"
+    ],
+    "gcp-managed-airflow-recommendations": [
+      "data-agent-kit-plugin-gcp-managed-airflow-recommendations"
+    ],
+    "gcp-managed-spark-upgrades": [
+      "data-agent-kit-plugin-gcp-managed-spark-upgrades"
+    ],
+    "gcp-pipeline-orchestration": [
+      "data-agent-kit-plugin-gcp-pipeline-orchestration"
+    ],
+    "gcp-pipeline-provisioning": [
+      "data-agent-kit-plugin-gcp-pipeline-provisioning"
+    ],
+    "gcp-spark": [
+      "data-agent-kit-plugin-gcp-spark"
+    ],
+    "gcp-spark-observability": [
+      "data-agent-kit-plugin-gcp-spark-observability"
+    ],
+    "gcp-spark-troubleshooting": [
+      "data-agent-kit-plugin-gcp-spark-troubleshooting"
+    ],
+    "gcs-security-assessment": [
+      "data-agent-kit-plugin-gcs-security-assessment"
+    ],
+    "gemini-api-cli": [
+      "gemini-api-gemini-api-cli",
+      "gemini-api-shell"
+    ],
+    "gemini-api-dev": [
+      "gemini-api-gemini-api-dev",
+      "gemini-api-development",
+      "gemini-api-app",
+      "develop-gemini-api-app"
+    ],
+    "gemini-live-api-dev": [
+      "gemini-api-gemini-live-api-dev"
+    ],
+    "gemini-omni-flash-api": [
+      "gemini-api-gemini-omni-flash-api"
+    ],
+    "genie-4-live-world": [
+      "gemini-api-genie-4-live-world"
+    ],
+    "gnomad-database": [
+      "genomics-gnomad-database",
+      "gnomad_database"
+    ],
+    "google-antigravity-sdk": [
+      "google-antigravity-sdk-google-antigravity-sdk"
+    ],
+    "google-cloud-storage-basics": [
+      "data-agent-kit-plugin-google-cloud-storage-basics"
+    ],
+    "google-cloud-storage-bucket-architect": [
+      "data-agent-kit-plugin-google-cloud-storage-bucket-architect"
+    ],
+    "google-cloud-storage-fuse": [
+      "data-agent-kit-plugin-google-cloud-storage-fuse"
+    ],
+    "google-maps-platform": [
+      "google-maps-platform-google-maps-platform"
+    ],
+    "gsd-add-tests": [
+      "local-gsd-add-tests"
+    ],
+    "gsd-ai-integration-phase": [
+      "local-gsd-ai-integration-phase"
+    ],
+    "gsd-audit-fix": [
+      "local-gsd-audit-fix"
+    ],
+    "gsd-audit-milestone": [
+      "local-gsd-audit-milestone"
+    ],
+    "gsd-audit-uat": [
+      "local-gsd-audit-uat"
+    ],
+    "gsd-autonomous": [
+      "local-gsd-autonomous"
+    ],
+    "gsd-capture": [
+      "local-gsd-capture"
+    ],
+    "gsd-cleanup": [
+      "local-gsd-cleanup"
+    ],
+    "gsd-code-review": [
+      "local-gsd-code-review"
+    ],
+    "gsd-complete-milestone": [
+      "local-gsd-complete-milestone"
+    ],
+    "gsd-config": [
+      "local-gsd-config"
+    ],
+    "gsd-debug": [
+      "local-gsd-debug"
+    ],
+    "gsd-discuss-phase": [
+      "local-gsd-discuss-phase"
+    ],
+    "gsd-docs-update": [
+      "local-gsd-docs-update"
+    ],
+    "gsd-eval-review": [
+      "local-gsd-eval-review"
+    ],
+    "gsd-execute-phase": [
+      "local-gsd-execute-phase"
+    ],
+    "gsd-explore": [
+      "local-gsd-explore"
+    ],
+    "gsd-extract-learnings": [
+      "local-gsd-extract-learnings"
+    ],
+    "gsd-fast": [
+      "local-gsd-fast"
+    ],
+    "gsd-forensics": [
+      "local-gsd-forensics"
+    ],
+    "gsd-graphify": [
+      "local-gsd-graphify"
+    ],
+    "gsd-health": [
+      "local-gsd-health"
+    ],
+    "gsd-help": [
+      "local-gsd-help"
+    ],
+    "gsd-import": [
+      "local-gsd-import"
+    ],
+    "gsd-inbox": [
+      "local-gsd-inbox"
+    ],
+    "gsd-ingest-docs": [
+      "local-gsd-ingest-docs"
+    ],
+    "gsd-manager": [
+      "local-gsd-manager"
+    ],
+    "gsd-map-codebase": [
+      "local-gsd-map-codebase"
+    ],
+    "gsd-milestone-summary": [
+      "local-gsd-milestone-summary"
+    ],
+    "gsd-mvp-phase": [
+      "local-gsd-mvp-phase"
+    ],
+    "gsd-new-milestone": [
+      "local-gsd-new-milestone"
+    ],
+    "gsd-new-project": [
+      "local-gsd-new-project"
+    ],
+    "gsd-next": [
+      "local-gsd-next"
+    ],
+    "gsd-ns-ideate": [
+      "local-gsd-ns-ideate"
+    ],
+    "gsd-ns-manage": [
+      "local-gsd-ns-manage"
+    ],
+    "gsd-ns-project": [
+      "local-gsd-ns-project"
+    ],
+    "gsd-ns-review": [
+      "local-gsd-ns-review"
+    ],
+    "gsd-ns-workflow": [
+      "local-gsd-ns-workflow"
+    ],
+    "gsd-onboard": [
+      "local-gsd-onboard"
+    ],
+    "gsd-pause-work": [
+      "local-gsd-pause-work"
+    ],
+    "gsd-phase": [
+      "local-gsd-phase"
+    ],
+    "gsd-plan-phase": [
+      "local-gsd-plan-phase"
+    ],
+    "gsd-plan-review-convergence": [
+      "local-gsd-plan-review-convergence"
+    ],
+    "gsd-pr-branch": [
+      "local-gsd-pr-branch"
+    ],
+    "gsd-profile-user": [
+      "local-gsd-profile-user"
+    ],
+    "gsd-progress": [
+      "local-gsd-progress"
+    ],
+    "gsd-quick": [
+      "local-gsd-quick"
+    ],
+    "gsd-quick-batch": [
+      "local-gsd-quick-batch"
+    ],
+    "gsd-resume-work": [
+      "local-gsd-resume-work"
+    ],
+    "gsd-review": [
+      "local-gsd-review"
+    ],
+    "gsd-review-backlog": [
+      "local-gsd-review-backlog"
+    ],
+    "gsd-secure-phase": [
+      "local-gsd-secure-phase"
+    ],
+    "gsd-settings": [
+      "local-gsd-settings"
+    ],
+    "gsd-ship": [
+      "local-gsd-ship"
+    ],
+    "gsd-sketch": [
+      "local-gsd-sketch"
+    ],
+    "gsd-spec-phase": [
+      "local-gsd-spec-phase"
+    ],
+    "gsd-spike": [
+      "local-gsd-spike"
+    ],
+    "gsd-stats": [
+      "local-gsd-stats"
+    ],
+    "gsd-surface": [
+      "local-gsd-surface"
+    ],
+    "gsd-thread": [
+      "local-gsd-thread"
+    ],
+    "gsd-ui-phase": [
+      "local-gsd-ui-phase"
+    ],
+    "gsd-ui-review": [
+      "local-gsd-ui-review"
+    ],
+    "gsd-ultraplan-phase": [
+      "local-gsd-ultraplan-phase"
+    ],
+    "gsd-undo": [
+      "local-gsd-undo"
+    ],
+    "gsd-update": [
+      "local-gsd-update"
+    ],
+    "gsd-validate-phase": [
+      "local-gsd-validate-phase"
+    ],
+    "gsd-verify-work": [
+      "local-gsd-verify-work"
+    ],
+    "gsd-workspace": [
+      "local-gsd-workspace"
+    ],
+    "gsd-workstreams": [
+      "local-gsd-workstreams"
+    ],
+    "gtex-database": [
+      "genomics-gtex-database",
+      "gtex_database"
+    ],
+    "human-protein-atlas-database": [
+      "human_protein_atlas_database",
+      "structural-biology-human-protein-atlas-database"
+    ],
+    "inspect-in-devtools": [
+      "chrome-devtools-plugin-inspect-in-devtools"
+    ],
+    "interpro-database": [
+      "interpro_database",
+      "structural-biology-interpro-database"
+    ],
+    "jaspar-database": [
+      "genomics-jaspar-database",
+      "jaspar_database"
+    ],
+    "k2": [
+      "cloudflare-k2"
+    ],
+    "literature-search-arxiv": [
+      "literature_search_arxiv",
+      "scientific-literature-literature-search-arxiv"
+    ],
+    "literature-search-biorxiv": [
+      "literature_search_biorxiv",
+      "scientific-literature-literature-search-biorxiv"
+    ],
+    "literature-search-europepmc": [
+      "literature_search_europepmc",
+      "scientific-literature-literature-search-europepmc"
+    ],
+    "managed-mlflow-cli": [
+      "data-agent-kit-plugin-managed-mlflow-cli"
+    ],
+    "managed-mlflow-notebook": [
+      "data-agent-kit-plugin-managed-mlflow-notebook"
+    ],
+    "managing-python-dependencies": [
+      "data-agent-kit-plugin-managing-python-dependencies"
+    ],
+    "map-ncbi-taxonomy": [
+      "map_ncbi_taxonomy",
+      "scientific-literature-map-ncbi-taxonomy"
+    ],
+    "map-uberon": [
+      "map_uberon",
+      "scientific-literature-map-uberon"
+    ],
+    "memory-leak-debugging": [
+      "chrome-devtools-plugin-memory-leak-debugging"
+    ],
+    "ml-best-practices": [
+      "data-agent-kit-plugin-ml-best-practices"
+    ],
+    "modern-web-guidance": [
+      "modern-web-guidance-plugin-modern-web-guidance"
+    ],
+    "nextjs-on-cloudflare": [
+      "cloudflare-nextjs-on-cloudflare"
+    ],
+    "nlm-skill": [
+      "local-nlm-skill"
+    ],
+    "notebook-guidance": [
+      "data-agent-kit-plugin-notebook-guidance"
+    ],
+    "openfda-database": [
+      "openfda_database",
+      "scientific-literature-openfda-database"
+    ],
+    "opentargets-database": [
+      "genomics-opentargets-database",
+      "opentargets_database"
+    ],
+    "paper-finder": [
+      "paper_finder",
+      "scientific-literature-paper-finder"
+    ],
+    "paper-processing": [
+      "paper_processing",
+      "scientific-literature-paper-processing"
+    ],
+    "pdb-database": [
+      "pdb_database",
+      "structural-biology-pdb-database"
+    ],
+    "printing-press-amend": [
+      "local-printing-press-amend"
+    ],
+    "printing-press-library": [
+      "local-printing-press-library"
+    ],
+    "pubchem-database": [
+      "chemistry-pubchem-database",
+      "pubchem_database"
+    ],
+    "pymol": [
+      "structural-biology-pymol"
+    ],
+    "quickgo-database": [
+      "genomics-quickgo-database",
+      "quickgo_database"
+    ],
+    "rdkit-general": [
+      "chemistry-rdkit-general",
+      "rdkit_general"
+    ],
+    "reactome-database": [
+      "reactome_database",
+      "structural-biology-reactome-database"
+    ],
+    "sandbox-migrate-to-next": [
+      "cloudflare-sandbox-migrate-to-next"
+    ],
+    "sandbox-next": [
+      "cloudflare-sandbox-next"
+    ],
+    "sandbox-stable": [
+      "cloudflare-sandbox-stable"
+    ],
+    "schema-mapping": [
+      "data-agent-kit-plugin-schema-mapping"
+    ],
+    "science-overview": [
+      "science-overview-science-overview",
+      "science_overview"
+    ],
+    "scientific-literature-credentials": [
+      "structural-biology-credentials"
+    ],
+    "scientific-literature-openalex": [
+      "scientific-literature-literature-search-openalex"
+    ],
+    "string-database": [
+      "string_database",
+      "structural-biology-string-database"
+    ],
+    "troubleshooting": [
+      "chrome-devtools-plugin-troubleshooting"
+    ],
+    "turnstile-spin": [
+      "cloudflare-turnstile-spin"
+    ],
+    "ucsc-conservation-and-tfbs": [
+      "genomics-ucsc-conservation-and-tfbs",
+      "ucsc_conservation_and_tfbs"
+    ],
+    "unibind-database": [
+      "genomics-unibind-database",
+      "unibind_database"
+    ],
+    "uniprot-database": [
+      "structural-biology-uniprot-database",
+      "uniprot_database"
+    ],
+    "workers-best-practices": [
+      "cloudflare-workers-best-practices"
+    ],
+    "workers-development": [
+      "cloudflare-workers-development"
+    ],
+    "workers-profiling": [
+      "cloudflare-workers-profiling"
+    ],
+    "wrangler": [
+      "cloudflare-wrangler"
+    ],
+    "xcode-project-setup": [
+      "firebase-xcode-project-setup",
+      "xcode_project_setup"
     ]
   },
   "descriptionOverrides": {
@@ -553,7 +1354,8 @@
     "gbrain": "Universal adapter for Garry Tan's GBrain personal knowledge brain. Use when the user asks for GBrain, brain-first retrieval, local PGLite brain setup, gbrain query/search/import/sync/embed, GBrain skills, Minions, durable agent jobs, soul-audit, brain maintenance, or integrating GBrain with gstack, Hermes, OpenClaw, Claude Code, or Codex.",
     "scaffold-nextjs": "Scaffolds a production-ready Next.js turborepo with TypeScript, Tailwind CSS, the shadcn/ui CLI, Blode UI components from the ui.blode.co registry, blode-icons-react, Oxlint, Oxfmt, Ultracite, and Vercel deployment. Use when creating a new Next.js app, bootstrapping a turborepo, scaffolding a web project, starting a new website, or asking \"create a Next.js project.",
     "shopify-development": "Build Shopify apps, extensions, themes using GraphQL Admin API, Shopify CLI, Polaris UI, and Liquid. TRIGGER: \"shopify\", \"shopify app\", \"checkout extension\", \"admin extension\", \"POS extension\", \"shopify theme\", \"liquid template\", \"polaris\", \"shopify graphql\", \"shopify webhook\", \"shopify billing\", \"app subscription\", \"metafields\", \"shopify functions",
-    "ui-animation": "Creates, reviews, and debugs UI motion and animation implementations. Covers springs, gestures, drag interactions, clip-path reveals, easing, timing, and animation review. Use when designing, implementing, or reviewing motion, CSS transitions, keyframes, framer-motion, spring animations, asking \"add animations to\", \"make this feel smooth\", \"review my animations\", \"should this animate\", or \"add a swipe gesture"
+    "ui-animation": "Creates, reviews, and debugs UI motion and animation implementations. Covers springs, gestures, drag interactions, clip-path reveals, easing, timing, and animation review. Use when designing, implementing, or reviewing motion, CSS transitions, keyframes, framer-motion, spring animations, asking \"add animations to\", \"make this feel smooth\", \"review my animations\", \"should this animate\", or \"add a swipe gesture",
+    "xcode-project-setup": "Add Swift packages and link files in Xcode projects (.pbxproj) for iOS apps, including Firebase and Alamofire."
   },
   "buildManifest": {
     "schema": "universal-ai-skills-build-manifest/v2",

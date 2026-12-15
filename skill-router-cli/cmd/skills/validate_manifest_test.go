@@ -147,3 +147,30 @@ func TestIsUnsafeManifestDir(t *testing.T) {
 		}
 	}
 }
+
+func TestManifestDistinguishesPublisherScripts(t *testing.T) {
+	repo := t.TempDir()
+	t.Setenv("SKILL_ROUTER_REPO_DIR", repo)
+	for _, id := range []string{"one", "two"} {
+		dir := filepath.Join(repo, "skills", id)
+		if err := os.MkdirAll(filepath.Join(dir, "scripts"), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, "SKILL.md"), []byte("Same instructions"), 0644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, "scripts", "task.py"), []byte(id), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	writeManifest(t, repo, `{"library_skills":[{"name":"one","directory":"skills/one","has_scripts":true,"scripts":["scripts/task.py"]},{"name":"two","directory":"skills/two","has_scripts":true,"scripts":["scripts/task.py"]}]}`)
+	if r, err := validateManifest(); err != nil || !r.OK {
+		t.Fatalf("distinct scripts: %+v, %v", r, err)
+	}
+	if err := os.WriteFile(filepath.Join(repo, "skills", "two", "scripts", "task.py"), []byte("one"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if r, err := validateManifest(); err == nil || len(r.DuplicateContent) != 1 {
+		t.Fatalf("identical scripts: %+v, %v", r, err)
+	}
+}

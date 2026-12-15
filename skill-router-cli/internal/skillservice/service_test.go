@@ -1,6 +1,7 @@
 package skillservice
 
 import (
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -157,5 +158,23 @@ func TestRouteTypedResultContract(t *testing.T) {
 		if result.Matches[0].Source != "core" {
 			t.Fatalf("Matches[0].Source=%q, want \"core\" (core manifest skill)", result.Matches[0].Source)
 		}
+	}
+}
+
+func TestSearchRanksExactPublisherIDFirst(t *testing.T) {
+	fixtureRepo(t)
+	t.Setenv("SKILL_ROUTER_SKILLS_SH", "0")
+	path := filepath.Join(t.TempDir(), "manifest.json")
+	t.Setenv("SKILL_ROUTER_MANIFEST", path)
+	data := `{"library_skills":[
+		{"name":"gsd-help","aliases":["gsd next"]},
+		{"name":"gsd-next"}
+	]}`
+	if err := os.WriteFile(path, []byte(data), 0644); err != nil {
+		t.Fatal(err)
+	}
+	r, err := Search("GSD-NEXT")
+	if err != nil || len(r.Matches) < 2 || r.Matches[0].Name != "gsd-next" || r.Matches[0].Source != "library" {
+		t.Fatalf("canonical ID must outrank fuzzy matches: %+v, %v", r, err)
 	}
 }

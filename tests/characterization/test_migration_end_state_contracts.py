@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
 
@@ -54,8 +55,27 @@ class MigrationEndStateContractsTest(unittest.TestCase):
         canonical_dirs = {
             path.relative_to(ROOT).as_posix()
             for path in (ROOT / "skills").iterdir()
-            if path.is_dir()
+            if path.is_dir() and not path.is_symlink()
         }
+        # Like the Go and Node generators, count directories only. Every sibling
+        # link must use a registered alias and target exactly one canonical ID.
+        root = ROOT / "skills"
+        links = read_json("docs/publisher-bundles.json")["links"]
+        for path in root.iterdir():
+            if path.is_symlink():
+                self.assertIn(path.name, links)
+        for alias, target in links.items():
+            self.assertEqual(alias.replace("_", "-"), target)
+            self.assertIn(f"skills/{target}", canonical_dirs)
+            self.assertIn(alias, next(s for s in skills if s["name"] == target)["aliases"])
+            link = root / alias
+            if link.is_symlink():
+                self.assertEqual(link.readlink().as_posix(), target)
+                self.assertEqual(link.resolve(strict=True), root / target)
+            else:
+                # Git on Windows can check out the link payload as a regular file.
+                self.assertEqual(sys.platform, "win32")
+                self.assertEqual(link.read_bytes(), target.encode())
         cli_safe_name = re.compile(r"^[a-z0-9][a-z0-9-]*$")
         retired_branding = re.compile(r"(^|[-_])(mana|manus)([-_]|$)", re.IGNORECASE)
         offenders: list[str] = []

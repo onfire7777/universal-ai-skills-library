@@ -9,6 +9,7 @@
  * router reads it unchanged.
  */
 import test from "node:test";
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -201,5 +202,34 @@ test("--check (faithful default) reports manifest in sync today", () => {
     const generated = normalizeForCompare(key, serialize(built));
     const committed = normalizeForCompare(key, readCommitted(rel));
     assert.equal(generated, committed, `${rel} drifted`);
+  }
+});
+
+test("publisher imports retain the reviewed files, notices and canonical entries", () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "docs", "publisher-bundles.json")));
+  const names = new Set(skills.map(s => s.name));
+  for (const [id, pin] of Object.entries(catalog.bundles)) {
+    assert.ok(names.has(id), id);
+    assert.doesNotMatch(id, /gbrain|mempalace/i);
+    for (const origin of Object.keys(pin.origins)) {
+      assert.ok(catalog.sources[origin]?.license && catalog.sources[origin].source, origin);
+    }
+    const root = path.join(REPO_ROOT, "skills", id);
+    const filenames = fs.readdirSync(root, { recursive: true })
+      .map(file => file.split(path.sep).join("/"))
+      .filter(file => fs.lstatSync(path.join(root, file)).isFile()).sort();
+    assert.ok(pin.existing || filenames.includes("LICENSE.publisher"), id);
+    const hash = createHash("sha256");
+    for (const name of filenames) {
+      const data = fs.readFileSync(path.join(root, name));
+      const digest = createHash("sha256").update(data).digest("hex");
+      if (name === "SKILL.md") assert.equal(digest, pin.skillSha256, id);
+      hash.update(name + "\0" + digest + "\n");
+    }
+    assert.equal(hash.digest("hex"), pin.bundleSha256, id);
+    for (const { path: file, canonical } of Object.values(pin.embedded || {})) {
+      assert.deepEqual(fs.readFileSync(path.join(root, file)),
+        fs.readFileSync(path.join(REPO_ROOT, "skills", canonical, "SKILL.md")));
+    }
   }
 });

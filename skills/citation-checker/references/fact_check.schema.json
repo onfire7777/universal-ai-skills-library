@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fact_check.schema.json",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "ref_id": {"type": "string", "pattern": "^ref-\\d+$"},
+      "claim": {"type": "string"},
+      "verdict": {
+        "type": "string",
+        "enum": ["SUPPORTED", "INCONCLUSIVE", "NO_FULLTEXT"]
+      },
+      "evidence": {
+        "oneOf": [
+          {"type": "string"},
+          {"type": "array", "items": {"type": "string"}}
+        ]
+      },
+      "evidence_full": {"type": "string"},
+      "evidence_tags": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {"type": "integer"},
+          "minItems": 2,
+          "maxItems": 3
+        }
+      },
+      "rationale": {"type": "string"}
+    },
+    "required": ["ref_id", "claim", "verdict", "evidence", "rationale"],
+    "additionalProperties": false
+  }
+}

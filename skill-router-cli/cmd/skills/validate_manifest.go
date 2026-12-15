@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"sort"
@@ -103,17 +104,22 @@ func validateManifest() (manifestValidation, error) {
 			continue
 		}
 		skillPath := filepath.Join(platform.RepoDir(), filepath.FromSlash(dir), "SKILL.md")
-		if _, err := os.Stat(skillPath); err != nil {
+		_, statErr := os.Stat(skillPath)
+		if statErr != nil {
 			result.MissingSkillMD = append(result.MissingSkillMD, skill.Directory)
-		} else if data, err := os.ReadFile(skillPath); err == nil {
-			sum := sha256.Sum256([]byte(registry.SkillBody(string(data))))
-			contentHashes[sum] = append(contentHashes[sum], skill.Name)
 		}
 		skillDir := filepath.Dir(skillPath)
 		actualScripts, err := listSkillScripts(skillDir)
 		if err != nil {
 			result.ScriptMetadataMismatches = append(result.ScriptMetadataMismatches, fmt.Sprintf("%s: cannot scan scripts: %v", skill.Name, err))
 			continue
+		}
+		if statErr == nil {
+			sum, err := implementationDigest(skillDir, actualScripts)
+			if err != nil {
+				return result, fmt.Errorf("digest %s: %w", skill.Name, err)
+			}
+			contentHashes[sum] = append(contentHashes[sum], skill.Name)
 		}
 		listedScripts := normalizeScriptList(skill.Scripts)
 		if skill.HasScripts != (len(actualScripts) > 0) || !equalStringSlices(listedScripts, actualScripts) {
@@ -251,4 +257,49 @@ func equalStringSlices(left, right []string) bool {
 		}
 	}
 	return true
+}
+
+// An identical instruction body can dispatch to different publisher scripts.
+// Ignore display metadata as before, but include the actual script paths and
+// content. Never follow a script link out of the bundle during validation.
+func implementationDigest(dir string, scripts []string) ([32]byte, error) {
+	var result [32]byte
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return result, err
+	}
+	defer root.Close()
+	data, err := root.ReadFile("SKILL.md")
+	if err != nil {
+		return result, err
+	}
+	result = sha256.Sum256([]byte(registry.SkillBody(string(data))))
+	if len(scripts) == 0 {
+		return result, nil
+	}
+	h := sha256.New()
+	h.Write(result[:])
+	for _, script := range scripts {
+		name := filepath.FromSlash(script)
+		info, err := root.Lstat(name)
+		if err != nil {
+			return result, err
+		}
+		if !info.Mode().IsRegular() {
+			return result, fmt.Errorf("expected regular script %q", script)
+		}
+		f, err := root.Open(name)
+		if err != nil {
+			return result, err
+		}
+		sh := sha256.New()
+		_, err = io.Copy(sh, f)
+		f.Close()
+		if err != nil {
+			return result, err
+		}
+		fmt.Fprintf(h, "%q %x\n", script, sh.Sum(nil))
+	}
+	copy(result[:], h.Sum(nil))
+	return result, nil
 }

@@ -178,6 +178,14 @@
       "description": "Expert in building 3D experiences for the web - Three.js, React Three Fiber, Spline, WebGL, and interactive 3D scenes. Covers product configurators, 3D portfolios, immersive websites, and bringing depth to web experiences. Use when: 3D website, three.js, WebGL, react three fiber, 3D experience."
     },
     {
+      "name": "a11y-debugging",
+      "directory": "skills/a11y-debugging",
+      "description": "Uses Chrome DevTools MCP for accessibility (a11y) debugging and auditing based on web.dev guidelines. Use when testing semantic HTML, ARIA labels, focus states, keyboard navigation, tap targets, and color contrast.",
+      "aliases": [
+        "chrome-devtools-plugin-a11y-debugging"
+      ]
+    },
+    {
       "name": "ably-automation",
       "directory": "skills/ably-automation",
       "description": "Automate Ably tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -226,6 +234,14 @@
       "name": "accessibility-testing",
       "directory": "skills/accessibility-testing",
       "description": "Use for WCAG compliance testing and assistive technology validation. Covers axe-core (programmatic API, Playwright/React integrations), Pa11y (CLI and CI runner), Lighthouse accessibility audits, Storybook addon-a11y, and WAVE. Includes WCAG 2.1/2.2 levels, common violations, automated vs manual testing guidance. USE FOR: axe-core, Pa11y, Lighthouse accessibility, WCAG compliance, Storybook addon-a11y, screen reader testing, accessibility audits, ARIA validation, Section 508 compliance, keyboard navigation testing DO NOT USE FOR: visual appearance testing (use visual-testing), functional E2E tests (use e2e-testing), performance audits (use performance-testing)"
+    },
+    {
+      "name": "accidental-data-loss-prevention",
+      "directory": "skills/accidental-data-loss-prevention",
+      "description": "**STOP AND VERIFY**: Before running any command or tool that results in irreversible data loss, you MUST obtain explicit user consent. When in doubt, ask. It is better to wait for confirmation than to accidentally delete production data or critical project assets. Use this for: - SQL: DROP TABLE/VIEW/SCHEMA/DATABASE, TRUNCATE, or broad DELETE (missing WHERE or using 1=1). - Cloud Storage: gsutil rm or gcloud storage rm targeting production data or critical buckets. - Infrastructure: gcloud projects delete, deleting Spanner/BigQuery/Dataproc resources, deleting secrets, or KMS key destruction.",
+      "aliases": [
+        "data-agent-kit-plugin-accidental-data-loss-prevention"
+      ]
     },
     {
       "name": "accord",
@@ -359,6 +375,14 @@
       "name": "agentql-automation",
       "directory": "skills/agentql-automation",
       "description": "Automate Agentql tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "agents-sdk",
+      "directory": "skills/agents-sdk",
+      "description": "Build, debug, or review Cloudflare Agents SDK applications using the agents package.",
+      "aliases": [
+        "cloudflare-agents-sdk"
+      ]
     },
     {
       "name": "agenty-automation",
@@ -519,6 +543,47 @@
       "description": "Automate Alpha Vantage tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "alphafold-database-fetch-and-analyze",
+      "directory": "skills/alphafold-database-fetch-and-analyze",
+      "description": "Retrieve and analyze AlphaFold predicted structures for a protein. Use when the user provides a specific UniProt Accession ID and wants structural confidence metrics (pLDDT), domain boundary analysis, or disorder assessment. Do not use if the user only has a protein name, gene name, or amino acid sequence — ask for a UniProt ID first.",
+      "aliases": [
+        "alphafold_database_fetch_and_analyze",
+        "structural-biology-alphafold-database-fetch-and-analyze"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/analyze_pae.py",
+        "scripts/analyze_plddt.py",
+        "scripts/fetch_structure.py"
+      ]
+    },
+    {
+      "name": "alphafold-kinome",
+      "directory": "skills/alphafold-kinome",
+      "description": "Use when finding upstream Ser/Thr kinases for a phosphosite, profiling predicted pSer/pThr sites across a protein, or finding downstream substrates for a Ser/Thr kinase across human, model organisms (mouse, fruit fly, worm, budding yeast, fission yeast), or custom precomputed exports using AlphaFold Kinome probabilities and confidence tiers. Do not use for tyrosine (pTyr) phosphorylation or de novo sequences.",
+      "aliases": [
+        "alphafold_kinome",
+        "structural-biology-alphafold-kinome"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/af_kinome_cli.py"
+      ]
+    },
+    {
+      "name": "alphagenome-atlas-website-links",
+      "directory": "skills/alphagenome-atlas-website-links",
+      "description": "Constructs deep-links and URLs for the AlphaGenome Atlas website. Supports generating single-variant exploration links (1-based VCF-style coordinates), genomic locus views (1-based closed chr:start-end), candidate summary tables, and AlphaGenome reference vs. alternate predictions. Use when visualizing, exploring, charting, or linking genetic variants and genomic loci on the AlphaGenome Atlas, or when asked to inspect, view, or link predictions for a genomic variant. Don't use for computing raw AlphaGenome variant predictions directly without Atlas URLs (use alphagenome-single-variant-analysis or alphagenome-variant-impact-score).",
+      "aliases": [
+        "alphagenome_atlas_website_links",
+        "genomics-alphagenome-atlas-website-links"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/alphagenome_atlas_links.py"
+      ]
+    },
+    {
       "name": "altitude-horizon-framework",
       "directory": "skills/altitude-horizon-framework",
       "description": "Understand the PM-to-Director transition through altitude and horizon thinking. Use when diagnosing scope, time-horizon, or leadership-level gaps."
@@ -607,6 +672,24 @@
       "name": "anchor-browser-automation",
       "directory": "skills/anchor-browser-automation",
       "description": "Automate Anchor Browser tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "android-cli",
+      "directory": "skills/android-cli",
+      "description": "Provides instructions for installing and using the `android` CLI. The `android` command-line tool is a critical tool for Android development and helps you create new Android projects, run Android apps on devices, manage and interact with Android virtual devices (including screenshots and UI inspection), manage Android SDK components, look up official Android documentation, and discover and install official Android skills.",
+      "aliases": [
+        "android-cli-plugin-android-cli"
+      ]
+    },
+    {
+      "name": "android-device-hub",
+      "directory": "skills/android-device-hub",
+      "description": "Instructions for working with the Android Device Hub sidecar, which lists, starts, stops, creates and removes Android Virtual Devices (AVDs), lists physical devices connected to adb, and lets the user mirror and control any of them (video, touch, keyboard, mouse wheel) in the Device Hub pane. Also explains how to inspect and interact with the screen the user is mirroring, with `android layout`, `android screen` and `adb`.",
+      "aliases": [
+        "android-cli-plugin-android-device-hub",
+        "android-cli-plugin-device-hub",
+        "device-hub"
+      ]
     },
     {
       "name": "anonyflow-automation",
@@ -796,6 +879,14 @@
       "description": "Write articles, guides, blog posts, tutorials, newsletter issues, and other long-form content in a distinctive voice derived from supplied examples or brand guidance. Use when the user wants polished written content longer than a paragraph, especially when voice consistency, structure, and credibility matter."
     },
     {
+      "name": "artifacts",
+      "directory": "skills/artifacts",
+      "description": "Build, debug, or review code that uses Cloudflare Artifacts, Git-compatible versioned storage, from Workers, the REST API, or Git clients. Use for the env.ARTIFACTS binding, creating, forking, or importing repositories, repo-scoped tokens, and pushing commits from a Worker.",
+      "aliases": [
+        "cloudflare-artifacts"
+      ]
+    },
+    {
       "name": "artisan",
       "directory": "skills/artisan",
       "description": "A production frontend craftsman for React/Vue/Svelte. Responsible for hooks design, state management, Server Components, form handling, and data fetching. Converts Forge prototypes into production-quality code. Use when production frontend implementation is required."
@@ -965,6 +1056,14 @@
       "description": "Automate Baserow tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "basin",
+      "directory": "skills/basin",
+      "description": "Build and troubleshoot Cloudflare Basin analytics workflows with Basin Pipelines, Basin Catalog, and Basin SQL. Use for streaming data into R2 Iceberg tables, managing catalogs, or querying those tables; also use for requests using the former Data Platform, Pipelines, R2 Data Catalog, or R2 SQL names.",
+      "aliases": [
+        "cloudflare-basin"
+      ]
+    },
+    {
       "name": "basin-automation",
       "directory": "skills/basin-automation",
       "description": "Automate Basin tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -1077,6 +1176,99 @@
       "name": "bigpicture-io-automation",
       "directory": "skills/bigpicture-io-automation",
       "description": "Automate Bigpicture IO tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "bigquery-ai-ml",
+      "directory": "skills/bigquery-ai-ml",
+      "description": "Leverages BigQuery's built-in machine learning and GenAI capabilities for advanced data analytics. Use when you need to write SQL queries that perform time-series forecasting, predict values, detect outliers or anomalies, find key drivers, perform semantic search or vector search, classify text, calculate similarity, summarize content, translate language, evaluate models, filter by semantic conditions, measure the causal effect of an intervention, compute correlations between columns, generate descriptive statistics and table distribution profiles, detect change points or structural breaks, extract trend or seasonality components, or leverage generative AI capabilities in BigQuery. Do not use for general BigQuery dataset, table, or job management requests.",
+      "aliases": [
+        "data-agent-kit-plugin-bigquery-ai-ml"
+      ]
+    },
+    {
+      "name": "bigquery-bigframes",
+      "directory": "skills/bigquery-bigframes",
+      "description": "Generates Python code using BigQuery DataFrames (BigFrames). Use by default for any Python data task involving BigQuery, including data processing, analysis, and machine learning. Don't use for SQL-first workflows or the google-cloud-bigquery client library — use bigquery-basics.",
+      "aliases": [
+        "data-agent-kit-plugin-bigquery-bigframes"
+      ]
+    },
+    {
+      "name": "bigquery-data-transfer-service",
+      "directory": "skills/bigquery-data-transfer-service",
+      "description": "Discovers and inspects BigQuery Data Transfer Service (DTS) configurations.",
+      "aliases": [
+        "data-agent-kit-plugin-bigquery-data-transfer-service"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/bigquery_dts.py"
+      ]
+    },
+    {
+      "name": "bigquery-entity-resolution",
+      "directory": "skills/bigquery-entity-resolution",
+      "description": "'Guides users end-to-end through in-database Entity Resolution (ER) in",
+      "aliases": [
+        "data-agent-kit-plugin-bigquery-entity-resolution"
+      ]
+    },
+    {
+      "name": "bigquery-graph-author",
+      "directory": "skills/bigquery-graph-author",
+      "description": "Provides an end-to-end journey for authoring a BigQuery property graph from your tables or from a model document/diagram (an ER diagram, an ontology, a semantic model): dataset discovery, candidate relationships verified against the data, a readable plan, and `CREATE PROPERTY GRAPH` DDL with schema best practices and semantic measures/dimensions, plus an opt-in verification suite for the landed graph. Use when creating or replacing a property graph, authoring a graph from a dataset or a document, or verifying relationships or suspicious edge counts. Don't use for querying an existing graph, for non-BigQuery graph databases, or for drawing/rendering diagrams.",
+      "aliases": [
+        "data-agent-kit-plugin-bigquery-graph-author"
+      ]
+    },
+    {
+      "name": "bigquery-graph-query",
+      "directory": "skills/bigquery-graph-query",
+      "description": "Provides guidelines and best practices for querying BigQuery property graphs and semantic graphs: native GQL (Graph Query Language) pattern matching, multi-hop and variable-length paths, aggregation, top-N, path extraction, output formatting (graph visualization with TO_JSON vs tabular), GRAPH_TABLE relational SQL integration, and semantic graph querying via the GRAPH_EXPAND TVF with starting-node view selection and AGG() measures. Also covers hybrid semantic search, combining `VECTOR_SEARCH` candidate generation with graph traversal when a node carries an embedding-backed property. Use when querying graph topology, node/edge connections, paths, or semantic measures over an existing BigQuery graph. Don't use for Cypher or non-BigQuery graph databases, or for creating/modifying a graph schema.",
+      "aliases": [
+        "data-agent-kit-plugin-bigquery-graph-query"
+      ]
+    },
+    {
+      "name": "bigquery-observability",
+      "directory": "skills/bigquery-observability",
+      "description": "Provides data-retrieval best practices, tool selection guidance, and performant SQL query syntax for BigQuery telemetry across INFORMATION_SCHEMA, Cloud Monitoring, and the REST API. Use when the telemetry to fetch is already known, selecting telemetry tools, writing performant INFORMATION_SCHEMA queries, retrieving telemetry for diagnosing single-job performance bottlenecks, investigating slot contention, job concurrency and queue latency, analyzing reservation capacity, utilization and autoscaling saturation, or auditing capacity-based and on-demand compute and storage resource billable usage. Don't use for root-cause diagnosis or symptom troubleshooting when the cause is unknown (use bigquery-troubleshooting first), or for writing or optimizing business logic SQL (use bigquery-optimization).",
+      "aliases": [
+        "data-agent-kit-plugin-bigquery-observability"
+      ]
+    },
+    {
+      "name": "bigquery-optimization",
+      "directory": "skills/bigquery-optimization",
+      "description": "Provides workflows to optimize BigQuery environments (capacity planning, editions), storage assets (partitioning, clustering, storage lifecycles, billing models), and SQL queries. Use when optimizing cost, modeling Edition migrations, rightsizing reservations, evaluating logical vs. physical storage, designing table partitioning/clustering, generating table DDL, migrating unpartitioned tables, managing partition expiration, optimizing individual SQL queries, including MERGE statements, or evaluating acceleration structures (search indexes, materialized views, BigQuery BI Engine). Do not use for raw usage reporting (use bigquery-observability), query execution plan analysis, error troubleshooting, or diagnosing why a specific job was slow (use bigquery-troubleshooting).",
+      "aliases": [
+        "data-agent-kit-plugin-bigquery-optimization"
+      ]
+    },
+    {
+      "name": "bigquery-troubleshooting",
+      "directory": "skills/bigquery-troubleshooting",
+      "description": "Provides diagnostic workflows and step-by-step root-cause analysis procedures for actively broken, failing, or slow BigQuery jobs, 403 Access Denied, PERMISSION_DENIED, or 401 UNAUTHENTICATED errors (IAM, authorized objects, column/row security, organization policy, VPC Service Controls, CMEK), execution graph and query plan stage bottlenecks, system performance issues, or unexpectedly expensive workloads. Use when interpreting symptoms, isolating bottlenecks, diagnosing permission failures or verifying pre-flight access, diagnosing cost spikes (on-demand query spend, capacity slot autoscaling, storage growth), execution graph stages or substep variables, identifying root causes, and determining remediation steps. Don't use for writing or optimizing SQL, proactive capacity planning, or storage layout design (use bigquery-optimization), or when the user already knows which telemetry they want and just needs the query (use bigquery-observability).",
+      "aliases": [
+        "data-agent-kit-plugin-bigquery-troubleshooting"
+      ]
+    },
+    {
+      "name": "bigtable-basics",
+      "directory": "skills/bigtable-basics",
+      "description": "Provisions instances and tables, designs performant schemas, and queries data in Bigtable. Use when designing Bigtable row keys, configuring column families, writing SQL queries or client library code (Java, Go, Python) for Bigtable, or diagnosing performance/hotspotting issues. Also use when provisioning Bigtable clusters using gcloud or cbt CLIs. Don't use for generic Cloud SQL administration.",
+      "aliases": [
+        "data-agent-kit-plugin-bigtable-basics"
+      ]
+    },
+    {
+      "name": "biomolecular-structure-viewer",
+      "directory": "skills/biomolecular-structure-viewer",
+      "description": "Interactive 3D biomolecular structure viewer via Mol*. Renders 3D molecular structures from local workspace files (.cif, .mmcif, .pdb) or conversation artifacts, and manages user 3D annotations and highlighted residues. Use when the user asks to visualise a protein or nucleic acid, display a 3D structure, or asks about 3D biomolecular structure annotations and highlighted residues.",
+      "aliases": [
+        "biomolecular_structure_viewer",
+        "structural-biology-biomolecular-structure-viewer"
+      ]
     },
     {
       "name": "bitquery-automation",
@@ -1446,6 +1638,14 @@
       ]
     },
     {
+      "name": "building-data-apps",
+      "directory": "skills/building-data-apps",
+      "description": "Build modern data apps, dashboards, and interactive reports using either React + Vite or Streamlit. Includes optional Gemini Data Analytics chat integration for an AI powered \"chat with your data\" experience. Relevant when any of the following conditions are true: 1. User explicitly requests to build a data dashboard, data application, or visualization UI, and the UI pulls data from a GCP database (defaulting to BigQuery unless otherwise specified). 2. You need to generate a frontend web application to interact with, query, and visualize data from GCP data sources. 3. User wants to build a \"chat with your data\" experience or integrate the Gemini Data Analytics chat API into a web interface. Do NOT use when any of the following conditions are true: 1. The request is for building backend-only services. 2. The request is for simple CLI scripts or command-line applications. 3. The web application is not data-centric or does not involve visualizing/querying data from GCP sources.",
+      "aliases": [
+        "data-agent-kit-plugin-building-data-apps"
+      ]
+    },
+    {
       "name": "building-incident-response-playbook",
       "directory": "skills/building-incident-response-playbook",
       "description": "Designs and documents structured incident response playbooks that define step-by-step procedures for specific incident types aligned with NIST SP 800-61r3 and SANS PICERL frameworks. Covers playbook structure, decision trees, escalation criteria, RACI matrices, and integration with SOAR platforms. Activates for requests involving IR playbook creation, incident response procedure documentation, response runbook development, or SOAR playbook design.",
@@ -1709,6 +1909,14 @@
       "description": "Automate Certifier tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "cf-cli",
+      "directory": "skills/cf-cli",
+      "description": "Cloudflare's official cf CLI (beta) for the public Cloudflare API and Workers projects. Use for finding and running Cloudflare commands from the terminal — sign-in and profiles, cf cli search, cf schema, cf deploy/dev/build, resource commands for DNS, zones, D1, KV, and R2 — and for choosing between cf and Wrangler in a project.",
+      "aliases": [
+        "cloudflare-cf-cli"
+      ]
+    },
+    {
       "name": "cf-crawl",
       "directory": "skills/cf-crawl",
       "description": "Crawl entire websites using Cloudflare Browser Rendering /crawl API. Initiates async crawl jobs, polls for completion, and saves results as markdown files. Useful for ingesting documentation sites, knowledge bases, or any web content into your project context. Requires CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN environment variables."
@@ -1769,6 +1977,200 @@
       "description": "Tell the user what to sign into for the Universal AI Skills Router. Check authentication for skills, CLIs, and MCP servers, including existing sessions, API keys, OAuth consent and publisher host access."
     },
     {
+      "name": "chembl-database",
+      "directory": "skills/chembl-database",
+      "description": "Query the ChEMBL database for bioactive molecules, drug targets, bioactivity data, approved drugs, and chemical structures. Use when the user asks about compounds, targets, IC50/Ki values, drug mechanisms, or structure searches.",
+      "aliases": [
+        "chembl_database",
+        "chemistry-chembl-database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/chembl_api.py"
+      ]
+    },
+    {
+      "name": "cheminformatics-core",
+      "directory": "skills/cheminformatics-core",
+      "description": "Computes RDKit physicochemical descriptors (MW, cLogP, TPSA, CNS MPO, SA score), PAINS/Brenk structural alerts, pH 7.4 ionization, congeneric series curation, activity cliffs, combinatorial library enumeration, vendor pricing, and organometallic %V_bur sterics.",
+      "aliases": [
+        "cheminformatics_core",
+        "chemistry-cheminformatics-core"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/__init__.py",
+        "scripts/bioassay_data_curator.py",
+        "scripts/catalytic_reaction_engine.py",
+        "scripts/chemical_reaction.py",
+        "scripts/chemical_vendor_resolver.py",
+        "scripts/compute_descriptors.py",
+        "scripts/coordination_complex_builder.py",
+        "scripts/curate_congeneric_corpus.py",
+        "scripts/descriptors.py",
+        "scripts/enumerate_matrix_library.py",
+        "scripts/filter_catalogs.py",
+        "scripts/find_coupling_partners.py",
+        "scripts/format_converter_openbabel.py",
+        "scripts/library_search.py",
+        "scripts/ligand_steric_descriptors.py",
+        "scripts/nist_webbook_fetcher.py",
+        "scripts/organometallic_standardizer.py",
+        "scripts/pareto_frontier_optimizer.py",
+        "scripts/peptide_helm_converter.py",
+        "scripts/render_steric_map.py",
+        "scripts/retrosynthesis_decomposer.py",
+        "scripts/screen_compound_pricer.py",
+        "scripts/standardize_molecule.py",
+        "scripts/standardize_physiological_ionization.py",
+        "scripts/substructure_search.py",
+        "scripts/synthetic_accessibility_scorer.py",
+        "scripts/validate_chemical_table.py"
+      ]
+    },
+    {
+      "name": "cheminformatics-doc2mol",
+      "directory": "skills/cheminformatics-doc2mol",
+      "description": "Extracts and curates validated chemical structures from patents, literature, synthesis procedures, and Markush core/R-group tables: resolves IUPAC names via OPSIN and PubChem, retrieves Google Patents full text and assay tables, and exports curated SDF/CSV.",
+      "aliases": [
+        "cheminformatics_doc2mol",
+        "chemistry-cheminformatics-doc2mol"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/chemical_text_sanitizer.py",
+        "scripts/document_mol_curator.py",
+        "scripts/iupac_resolver.py",
+        "scripts/markush_assembler.py",
+        "scripts/paper_fetcher.py",
+        "scripts/patent_fetcher.py",
+        "scripts/precedent_lookup.py",
+        "scripts/procedure_extractor.py",
+        "scripts/sar_table_extractor.py"
+      ]
+    },
+    {
+      "name": "cheminformatics-ml",
+      "directory": "skills/cheminformatics-ml",
+      "description": "Trains, benchmarks, and evaluates predictive SAR and QSAR/ADMET models for chemical series: small-N regularized regressors, nested cross-validation, Tukey HSD model tiering, scaffold/temporal splitting, matched molecular pairs (MMPA), similarity attribution maps, model persistence, and candidate scoring.",
+      "aliases": [
+        "cheminformatics_ml",
+        "chemistry-cheminformatics-ml"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/__init__.py",
+        "scripts/cluster_compounds.py",
+        "scripts/congeneric_series_ml.py",
+        "scripts/diversity_picker.py",
+        "scripts/mmpa_sar_analysis.py",
+        "scripts/mpo_pareto_radar.py",
+        "scripts/physics_ml_comparator.py",
+        "scripts/plot_archetypes.py",
+        "scripts/positional_analogue_scanner.py",
+        "scripts/predict_potency.py",
+        "scripts/report_builder.py",
+        "scripts/ring_system_analyzer.py",
+        "scripts/scaffold_splitter.py",
+        "scripts/similarity_map_generator.py",
+        "scripts/stereoisomer_enumerator.py"
+      ]
+    },
+    {
+      "name": "cheminformatics-physics",
+      "directory": "skills/cheminformatics-physics",
+      "description": "Simulates 3D molecular physics, conformer ensembles, and CADD workflows: pH-dependent ligand and receptor protonation, ETKDGv3 3D conformer generation, dihedral/relaxed PES torsion scans, AutoDock Vina/smina docking, conformational ligand strain energy, PROTAC/macrocycle 3D geometry, and OpenMM molecular dynamics.",
+      "aliases": [
+        "cheminformatics_physics",
+        "chemistry-cheminformatics-physics"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/__init__.py",
+        "scripts/compute_3d_descriptors.py",
+        "scripts/generate_3d_conformers.py",
+        "scripts/molecular_docking_vina.py",
+        "scripts/openmm_trajectory_analyzer.py",
+        "scripts/protonate_ligands.py",
+        "scripts/protonate_receptor.py",
+        "scripts/run_openmm_simulation.py",
+        "scripts/torsion_drive_scanner.py",
+        "scripts/torsion_fingerprint_deviation.py"
+      ]
+    },
+    {
+      "name": "cheminformatics-reactions",
+      "directory": "skills/cheminformatics-reactions",
+      "description": "Proposes and models organic reactions, retrosynthesis, multi-step synthesis routes, intramolecular cyclizations, and reaction SMARTS: checks experimental precedents first, validates atom conservation, prochirality (pro-R/pro-S, Re/Si), topicity, 1H/13C NMR equivalence, and stereogenesis, and renders 2D curved-arrow mechanisms.",
+      "aliases": [
+        "cheminformatics_reactions",
+        "chemistry-cheminformatics-reactions"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/build_gallery.py",
+        "scripts/electron_graph.py",
+        "scripts/eln_reaction_table.py",
+        "scripts/prochirality.py",
+        "scripts/reaction_smarts.py",
+        "scripts/reaction_specs_100.py",
+        "scripts/reaction_to_cdxml.py",
+        "scripts/reactions_data.py",
+        "scripts/render_mechanism.py",
+        "scripts/rotation_solver.py",
+        "scripts/verify_atom_conservation.py"
+      ]
+    },
+    {
+      "name": "chemistry-credentials",
+      "directory": "skills/chemistry-credentials",
+      "description": "Instructions for handling API keys and credentials safely, verifying their presence, and prompting the user to add them if missing using a safe protocol.",
+      "aliases": [
+        "genomics-credentials"
+      ]
+    },
+    {
+      "name": "chemistry-literature-search-openalex",
+      "directory": "skills/chemistry-literature-search-openalex",
+      "description": "Query the OpenAlex scholarly database for research papers, authors, institutions, topics, sources, publishers, funders, geo-locations, and keywords. Use when searching academic papers, resolving DOIs, downloading open-access PDFs, finding an author's publications, aggregating bibliometric data (citation counts, h-index, impact factor), exploring the research taxonomies, or performing DOI lookups.",
+      "has_scripts": true,
+      "scripts": [
+        "scripts/openalex_cli.py"
+      ]
+    },
+    {
+      "name": "chemistry-pubmed-database",
+      "directory": "skills/chemistry-pubmed-database",
+      "description": "Search PubMed for scientific literature, including published clinical trials. Fetch abstracts and full text. Link published research to biological databases (gene, protein, nucleotide, PubChem) to discover associations between papers and specific compounds or genes. Verify medical spelling, match raw citations, and cache result sets for bulk processing. Interfaces NCBI E-utilities and PMC BioC APIs.",
+      "has_scripts": true,
+      "scripts": [
+        "scripts/pubmed_api.py"
+      ]
+    },
+    {
+      "name": "chemistry-uv",
+      "directory": "skills/chemistry-uv",
+      "description": "Checks whether the uv Python package manager is installed and installs it if missing. Ensures uv is on PATH. Use when another skill requires uv as a prerequisite.",
+      "aliases": [
+        "genomics-uv",
+        "scientific-literature-uv",
+        "structural-biology-uv",
+        "uv"
+      ]
+    },
+    {
+      "name": "chemistry-workflow-skill-creator",
+      "directory": "skills/chemistry-workflow-skill-creator",
+      "description": "Distills a completed user workflow or interaction into a reusable agent skill. Use when the user asks to turn their workflow, interaction, or multi-step process into a skill, or when they say \"make this a skill\", \"create a skill from what we just did\", \"package this workflow\" or similar. Do not use for creating skills from scratch without an existing workflow (use a generic skill-creator for that).",
+      "aliases": [
+        "genomics-workflow-skill-creator",
+        "scientific-literature-workflow-skill-creator",
+        "structural-biology-workflow-skill-creator",
+        "workflow-skill-creator",
+        "workflow_skill_creator"
+      ]
+    },
+    {
       "name": "children-data-minimization",
       "directory": "skills/children-data-minimization",
       "description": "Implements strict data minimization and retention limits for children''s personal data under GDPR Art. 5(1)(c), Recital 38, UK AADC Standard 8, and COPPA Section 312.7. Covers strict necessity testing, shorter retention periods, limited profiling, parental dashboard design, and automated deletion. Keywords: data minimization, children, retention, necessity test, parental dashboard.",
@@ -1797,6 +2199,19 @@
       "description": "Browser debugging, performance profiling, and automation via Chrome DevTools MCP. Use when user says \"debug this page\", \"take a screenshot\", \"check network requests\", \"profile performance\", \"inspect console errors\", or \"analyze page load\". Do NOT use for full E2E test suites (use playwright-skill) or non-browser debugging."
     },
     {
+      "name": "chrome-devtools-plugin-chrome-devtools",
+      "directory": "skills/chrome-devtools-plugin-chrome-devtools",
+      "description": "Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automation. Use when debugging web pages, automating browser interactions, analyzing performance, or inspecting network requests. This skill does not apply to `--slim` mode (MCP configuration)."
+    },
+    {
+      "name": "chrome-extensions",
+      "directory": "skills/chrome-extensions",
+      "description": "Build and publish Chrome Extensions using Manifest V3 best practices. Use this skill whenever the user asks to create, modify, debug, or understand Chrome browser extensions, add-ons, or anything involving the Chrome Extensions API. Trigger on mentions of: 'Chrome extension', 'browser extension', 'manifest.json', 'content script', 'service worker' (in browser context), 'popup' (in browser extension context), 'side panel', 'chrome.* API', 'declarativeNetRequest', 'omnibox', 'context menu' (in extension context), 'userScripts', 'user script', 'script manager', or any request to build functionality that integrates with the Chrome browser UI. Also trigger for publishing to the Chrome Web Store: 'publish extension', preparing an extension for publishing, responding to a review rejection, writing permission justifications, or drafting a privacy policy.",
+      "aliases": [
+        "modern-web-guidance-plugin-chrome-extensions"
+      ]
+    },
+    {
       "name": "cincopa-automation",
       "directory": "skills/cincopa-automation",
       "description": "Automate Cincopa tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -1809,6 +2224,37 @@
       "scripts": [
         "scripts/compliance_tracker.py",
         "scripts/risk_quantifier.py"
+      ]
+    },
+    {
+      "name": "citation-check-viewer",
+      "directory": "skills/citation-check-viewer",
+      "description": "Interactive scientific citations diagnostics and reference auditing viewer. Renders bibliography metadata verification, claim-level fact-checking results, and manuscript PDF evidence highlights from citation audit outputs. Use when the user asks to visualise citation audit results, display fact-checking findings, review bibliography discrepancies, or inspect citation evidence in the PDF manuscript. MANDATORY final step after every citation audit or check: read and follow this skill right after completing extraction and verification (and optional claim fact-checking) to call load_audit and format the final reply.",
+      "aliases": [
+        "citation_check_viewer",
+        "scientific-literature-citation-check-viewer"
+      ]
+    },
+    {
+      "name": "citation-checker",
+      "directory": "skills/citation-checker",
+      "description": "Audits scientific bibliographies and fact-checks attributed claims against cited papers. Extracts references and attributed claims from manuscripts or standalone reference lists, verifies reference metadata via CrossRef/OpenAlex and web search, and—when checkable attributed claims are present—downloads full-text PDFs of claim-grounding papers to check whether they support the claims made (skipping entailment checks for reference-only inputs). Use when auditing citation accuracy, verifying bibliography or reference-list integrity, detecting fabricated references, or fact-checking academic documents. Don't use for general literature search (use literature-search-openalex or literature-search-arxiv), generic PDF reading (use pdf-reader), or non-academic web URLs.",
+      "aliases": [
+        "citation_checker",
+        "scientific-literature-citation-checker"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/check_claims_against_fulltext_pdf.py",
+        "scripts/check_existence.py",
+        "scripts/chunked_extraction.py",
+        "scripts/compare_refs.py",
+        "scripts/env_utils.py",
+        "scripts/lookup_refs.py",
+        "scripts/pdf_to_markdown.py",
+        "scripts/text_utils.py",
+        "scripts/validate_output.py",
+        "scripts/verify_refs_utils.py"
       ]
     },
     {
@@ -1871,6 +2317,32 @@
       "description": "Automate Clickmeeting tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "clinical-trials-database",
+      "directory": "skills/clinical-trials-database",
+      "description": "Query ClinicalTrials.gov via APIv2. Use when you want to search for trials by condition, drug, location, status, or phase; retrieve trial details by NCT ID; check eligibility/inclusion criteria; count trials across conditions or time periods; identify a sponsor's trial portfolio; find recruiting trials for patient matching.",
+      "aliases": [
+        "clinical_trials_database",
+        "scientific-literature-clinical-trials-database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/clinical_trials_api.py"
+      ]
+    },
+    {
+      "name": "clinvar-database",
+      "directory": "skills/clinvar-database",
+      "description": "Use when needing clinical significance, pathogenicity classifications (e.g., Pathogenic, Benign, VUS), clinical evidence rationales, or finding \"hard positive\" benchmark controls for human genomic variants.",
+      "aliases": [
+        "clinvar_database",
+        "genomics-clinvar-database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/clinvar_api.py"
+      ]
+    },
+    {
       "name": "cloc",
       "directory": "skills/cloc",
       "description": "Count lines of code, analyze codebase size and composition, compare code between versions. Use when the user asks about lines of code, codebase size, language breakdown, or code statistics."
@@ -1884,6 +2356,14 @@
       ]
     },
     {
+      "name": "cloud-databases-onboarding",
+      "directory": "skills/cloud-databases-onboarding",
+      "description": "Guides users through discovering their database requirements, recommends a Google Cloud database product or migration destination based on a recommendation matrix, and assists in database creation. Use when a user asks 'What database service should I use?', 'Help me pick a database', asks which Google Cloud database to migrate or onboard a workload to, or wants to create a new database on Google Cloud. Don't use for general Google Cloud maintenance, managing existing databases, or troubleshooting active Database Migration Service (DMS) jobs.",
+      "aliases": [
+        "data-agent-kit-plugin-cloud-databases-onboarding"
+      ]
+    },
+    {
       "name": "cloudcart-automation",
       "directory": "skills/cloudcart-automation",
       "description": "Automate Cloudcart tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -1894,9 +2374,25 @@
       "description": "Automate Cloudconvert tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "cloudflare",
+      "directory": "skills/cloudflare",
+      "description": "Discover and choose Cloudflare products for apps, APIs, AI agents, storage, networking, and security. Use for architecture and product selection, including when the user describes a need without naming a Cloudflare product; then find the relevant skill or documentation. Also use when a Cloudflare-proxied site shows a Cloudflare error page, a `52x` status, a 1xxx error code, or a Cloudflare `403`, to decide whether to fix Cloudflare configuration or the origin.",
+      "aliases": [
+        "cloudflare-cloudflare"
+      ]
+    },
+    {
       "name": "cloudflare-api-key-automation",
       "directory": "skills/cloudflare-api-key-automation",
       "description": "Automate Cloudflare API tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "cloudflare-app-bootstrap",
+      "directory": "skills/cloudflare-app-bootstrap",
+      "description": "Get a Cloudflare Workers app to a working local request by connecting its bindings, secrets, and initial data, then verifying real application behavior. Use for app setup or onboarding after the project exists; use frameworks-on-cloudflare or cf-cli to create or configure the project, and wrangler or cf-cli for isolated commands.",
+      "aliases": [
+        "cloudflare-cloudflare-app-bootstrap"
+      ]
     },
     {
       "name": "cloudflare-automation",
@@ -1907,6 +2403,35 @@
       "name": "cloudflare-browser-rendering-automation",
       "directory": "skills/cloudflare-browser-rendering-automation",
       "description": "Automate Cloudflare Browser Rendering tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "cloudflare-email-service",
+      "directory": "skills/cloudflare-email-service",
+      "description": "Implement or troubleshoot Cloudflare Email Sending and Email Routing integrations and their delivery configuration.",
+      "aliases": [
+        "cloudflare-cloudflare-email-service"
+      ]
+    },
+    {
+      "name": "cloudflare-one",
+      "directory": "skills/cloudflare-one",
+      "description": "Design, configure, troubleshoot, or review Cloudflare One Zero Trust and SASE deployments. Use cloudflare-one-migrations for migration planning from other vendors. Also use when an agent, script, crawler, or other non-browser client needs to reach a webpage or API protected by Cloudflare Access.",
+      "aliases": [
+        "cloudflare-cloudflare-one"
+      ]
+    },
+    {
+      "name": "cloudflare-one-migrations",
+      "directory": "skills/cloudflare-one-migrations",
+      "description": "Assess and plan migrations from existing VPN, SWG, or SASE platforms to Cloudflare One, including policy mapping, parity gaps, and rollout.",
+      "aliases": [
+        "cloudflare-cloudflare-one-migrations"
+      ]
+    },
+    {
+      "name": "cloudflare-web-perf",
+      "directory": "skills/cloudflare-web-perf",
+      "description": "Audit, diagnose, or optimize website loading and interaction performance, Core Web Vitals, and Lighthouse performance scores."
     },
     {
       "name": "cloudinary-automation",
@@ -2088,6 +2613,14 @@
       "name": "component-identification-sizing",
       "directory": "skills/component-identification-sizing",
       "description": "Maps architectural components in a codebase and measures their size to identify what should be extracted first. Use when asking \"how big is each module?\", \"what components do I have?\", \"which service is too large?\", \"analyze codebase structure\", \"size my monolith\", or planning where to start decomposing. Do NOT use for runtime performance sizing or infrastructure capacity planning."
+    },
+    {
+      "name": "compose-preview",
+      "directory": "skills/compose-preview",
+      "description": "Instructions for the Android Compose Preview sidecar, which renders Jetpack Compose @Preview functions with `android preview render` and shows them in the Android Compose Preview pane. Use it when the user wants to see a Compose preview, or to review the result of UI changes — re-render after changing the code so that the pane shows the result.",
+      "aliases": [
+        "android-cli-plugin-compose-preview"
+      ]
     },
     {
       "name": "composio-automation",
@@ -2363,6 +2896,14 @@
       "description": "Automate Convolo AI tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "cookie-debugging",
+      "directory": "skills/cookie-debugging",
+      "description": "Uses Chrome DevTools MCP for inspecting, debugging, and testing cookies, session state, authentication issues, and cookie consent compliance. Use when diagnosing 401/403 errors, authentication redirects, session expiration, Cookie/Set-Cookie header issues, cookie banner consent conformance, or third-party cookie/SameSite/Partitioned cookie warnings.",
+      "aliases": [
+        "chrome-devtools-plugin-cookie-debugging"
+      ]
+    },
+    {
       "name": "copywriting",
       "directory": "skills/copywriting",
       "description": "When the user wants to write, rewrite, or improve marketing copy for any page — including homepage, landing pages, pricing pages, feature pages, about pages, or product pages. Also use when the user says \"write copy for,\" \"improve this copy,\" \"rewrite this page,\" \"marketing copy,\" \"headline help,\" or \"CTA copy.\" For email copy, see email-sequence. For popup copy, see popup-cro."
@@ -2475,9 +3016,26 @@
       "description": "Automate Cults tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "curate-context",
+      "directory": "skills/curate-context",
+      "description": "Creates, imports, pulls, edits, repairs, or publishes a Knowledge Catalog (KC) context set as Open Knowledge Format (OKF v0.3) markdown under `bundle/` with `kcmd`, for BigQuery, Spanner, BigLake, Cloud SQL, AlloyDB, or Hive Metastore. Load FIRST whenever creating, importing, pulling, editing, repairing, or publishing a context set or OKF bundle/folder, or using `kcmd`, before running `kcmd` (never unscoped `kcmd` from pip/npx or unconfirmed `./kcmd`) or editing files: e.g. \"build a context set from our sales tables and metric doc\", \"update churn in our context set and publish\". Plans first, validates, and publishes only after user approval at both gates, even when told to work autonomously. Keeps the user's OKF folder/structure. If also asked for OSI-G semantic models, ontology canvases, new glossary terms, access changes, or certification, still use it: builds the context set and declines those parts. Never for read-only catalog search or data questions.",
+      "aliases": [
+        "data-agent-kit-plugin-curate-context"
+      ]
+    },
+    {
       "name": "curated-automation",
       "directory": "skills/curated-automation",
       "description": "Automate Curated tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "curated-dataset-viewer",
+      "directory": "skills/curated-dataset-viewer",
+      "description": "Displays curated scientific datasets as an interactive table with source evidence quotes, pipeline progress, and source paper links. Supports filtering, sorting, and CSV or Excel (.xlsx) export. Use when showing curation results or tracking a running curation pipeline.",
+      "aliases": [
+        "curated_dataset_viewer",
+        "scientific-literature-curated-dataset-viewer"
+      ]
     },
     {
       "name": "currents-api-automation",
@@ -2544,6 +3102,126 @@
       "description": "Automate Dailybot tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "dart-add-unit-test",
+      "directory": "skills/dart-add-unit-test",
+      "description": "Write and organize unit tests for functions, methods, and classes using `package:test`. Use when creating new logic or fixing bugs to ensure code remains correct and regression-free.",
+      "aliases": [
+        "flutter-dart-add-unit-test"
+      ]
+    },
+    {
+      "name": "dart-build-cli-app",
+      "directory": "skills/dart-build-cli-app",
+      "description": "Architectural patterns, entrypoint structure, exit codes, stream routing, and subprocess spawning for Dart command-line interface (CLI) applications. Use when building CLI tools, console utilities, scripts, argument parsing with `package:args` (ArgParser or CommandRunner), handling exit codes, configuring executables in pubspec.yaml, spawning Dart subprocesses, or compiling native CLI binaries. Don't use for Flutter UI widgets, web applications, or standalone HTTP backend servers.",
+      "aliases": [
+        "flutter-dart-build-cli-app"
+      ]
+    },
+    {
+      "name": "dart-collect-coverage",
+      "directory": "skills/dart-collect-coverage",
+      "description": "Collect coverage using the coverage packge and create an LCOV report",
+      "aliases": [
+        "flutter-dart-collect-coverage"
+      ]
+    },
+    {
+      "name": "dart-fix-runtime-errors",
+      "directory": "skills/dart-fix-runtime-errors",
+      "description": "Uses get_runtime_errors and lsp to fetch an active stack trace, locate the failing line, apply a fix, and verify resolution via hot_reload.",
+      "aliases": [
+        "flutter-dart-fix-runtime-errors"
+      ]
+    },
+    {
+      "name": "dart-generate-test-mocks",
+      "directory": "skills/dart-generate-test-mocks",
+      "description": "Define and generate mock objects for external dependencies using `package:mockito` and `build_runner`. Use when unit testing classes that depend on complex external services like APIs or databases.",
+      "aliases": [
+        "flutter-dart-generate-test-mocks"
+      ]
+    },
+    {
+      "name": "dart-migrate-to-checks-package",
+      "directory": "skills/dart-migrate-to-checks-package",
+      "description": "Replace the usage of `expect` and similar functions from `package:matcher` to `package:checks` equivalents.",
+      "aliases": [
+        "flutter-dart-migrate-to-checks-package"
+      ]
+    },
+    {
+      "name": "dart-resolve-package-conflicts",
+      "directory": "skills/dart-resolve-package-conflicts",
+      "description": "Workflow for fixing package version conflicts. Use this when `pub get` fails due to incompatible package versions.",
+      "aliases": [
+        "flutter-dart-resolve-package-conflicts"
+      ]
+    },
+    {
+      "name": "dart-run-static-analysis",
+      "directory": "skills/dart-run-static-analysis",
+      "description": "Execute `dart analyze` to identify warnings and errors, and use `dart fix --apply` to automatically resolve mechanical lint issues. Use during development to ensure code quality and before committing changes.",
+      "aliases": [
+        "flutter-dart-run-static-analysis"
+      ]
+    },
+    {
+      "name": "dart-setup-ffi-assets",
+      "directory": "skills/dart-setup-ffi-assets",
+      "description": "Guides agents in compiling and packaging C/C++ source code into dynamic or static libraries (Code Assets) using Dart's Native Assets hook system (via hook/build.dart and hook/link.dart utilizing package:hooks and package:native_toolchain_c). Use when a user asks to: 'setup native assets', 'compile C/C++ source code', 'bundle dynamic libraries', 'build native C code', 'link native assets', 'implement build.dart or link.dart hooks', or 'integrate C/C++ interop in Dart/Flutter'. Helps agents avoid manual toolchain orchestration and configures secure hash-validated binary downloads or advanced linker tree-shaking with package:record_use mapping.",
+      "aliases": [
+        "flutter-dart-setup-ffi-assets"
+      ]
+    },
+    {
+      "name": "dart-use-doc-examples",
+      "directory": "skills/dart-use-doc-examples",
+      "description": "How to inject external code examples into Dartdoc using the {@example} directive, and how to filter those files using #hide, #region, and #endregion tags.",
+      "aliases": [
+        "flutter-dart-use-doc-examples"
+      ]
+    },
+    {
+      "name": "dart-use-ffigen",
+      "directory": "skills/dart-use-ffigen",
+      "description": "Guide agents to use `package:ffigen` to automatically generate FFI bindings instead of writing them manually. Use this skill when a task involves writing new FFI bindings, extending C/Objective-C/Swift integrations, or replacing hand-crafted `dart:ffi` setups.",
+      "aliases": [
+        "flutter-dart-use-ffigen"
+      ]
+    },
+    {
+      "name": "dart-use-path-package",
+      "directory": "skills/dart-use-path-package",
+      "description": "Cross-platform file and directory path manipulation, segment splitting, extension extraction, and context conversion using `package:path` and `package:file`. Use when writing, inspecting, joining, splitting, or refactoring file paths, directory names, or extensions, or replacing raw string path operations (`.split('/')`, `'$dir/$file'`, `.endsWith('.ext')`, `.replaceAll('\\\\', '/')`). Don't use for HTTP network URI routing, database query strings, or non-path string processing.",
+      "aliases": [
+        "flutter-dart-use-path-package"
+      ]
+    },
+    {
+      "name": "dart-use-pattern-matching",
+      "directory": "skills/dart-use-pattern-matching",
+      "description": "Applies Dart 3 pattern matching, switch expressions, and destructuring idiomatically to validate data schemas, handle algebraic data types, and decompose control flow. Use when refactoring complex if-else chains, parsing polymorphic JSON or API responses, destructuring Lists, URI/path segments, String.split() tokens, Records, or Maps, or enforcing exhaustiveness on sealed classes. Don't use for simple boolean conditions, single-variable type promotion (use `is`), or basic collection filtering.",
+      "aliases": [
+        "flutter-dart-use-pattern-matching"
+      ]
+    },
+    {
+      "name": "dart-use-primary-constructors",
+      "directory": "skills/dart-use-primary-constructors",
+      "description": "Help users write syntactically and semantically correct primary constructors in Dart, and migrate/use the new constructor syntax, empty-body semicolon syntax, in-body initializer list syntax, and abbreviated concise constructor syntax.",
+      "aliases": [
+        "flutter-dart-use-primary-constructors"
+      ]
+    },
+    {
+      "name": "dart-write-documentation",
+      "directory": "skills/dart-write-documentation",
+      "description": "Rules and formatting guidelines for writing Dart /// API documentation and doc comments. Use when documenting Dart code, writing doc comments for any Dart declaration (libraries, classes, methods, variables, etc.), or when instructed to follow the Effective Dart documentation guidelines.",
+      "aliases": [
+        "flutter-dart-write-documentation"
+      ]
+    },
+    {
       "name": "darwin",
       "directory": "skills/darwin",
       "description": "Ecosystem self-evolution orchestrator. Detects project lifecycle, evaluates agent relevance, integrates cross-agent knowledge, and evolves the entire ecosystem. Used for ecosystem health checks and evolution proposals."
@@ -2560,6 +3238,18 @@
       "has_scripts": true,
       "scripts": [
         "scripts/grouped_means.py"
+      ]
+    },
+    {
+      "name": "data-autocleaning",
+      "directory": "skills/data-autocleaning",
+      "description": "Automated data quality and transformation capabilities for Dataform/dbt/BigQuery",
+      "aliases": [
+        "data-agent-kit-plugin-data-autocleaning"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/dataplex_scanner.py"
       ]
     },
     {
@@ -2596,6 +3286,14 @@
       "description": "Use when designing database schemas, need to model domain entities and relationships clearly, building knowledge graphs or ontologies, creating API data models, defining system boundaries and invariants, migrating between data models, establishing taxonomies or hierarchies, user mentions \"schema\", \"data model\", \"entities\", \"relationships\", \"ontology\", \"knowledge graph\", or when scattered/inconsistent data structures need formalization."
     },
     {
+      "name": "dataform-bigquery",
+      "directory": "skills/dataform-bigquery",
+      "description": "Expertise in generating clean, correct, and efficient Dataform pipeline",
+      "aliases": [
+        "data-agent-kit-plugin-dataform-bigquery"
+      ]
+    },
+    {
       "name": "datagma-automation",
       "directory": "skills/datagma-automation",
       "description": "Automate Datagma tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -2606,9 +3304,48 @@
       "description": "Automate Datarobot tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "dataset-curator",
+      "directory": "skills/dataset-curator",
+      "description": "Extracts structured data points, measurements, and annotations from scientific literature into strict JSON schemas, with scalable delegation patterns for multi-paper collections. Use when the user asks to curate, extract, or compile structured datasets from scientific papers.",
+      "aliases": [
+        "dataset_curator",
+        "scientific-literature-dataset-curator"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/file_parsers.py",
+        "scripts/pdf_provenance.py",
+        "scripts/provenance_utils.py",
+        "scripts/tabular_provenance.py",
+        "scripts/text_provenance.py",
+        "scripts/verify_provenance.py"
+      ]
+    },
+    {
       "name": "dating-web",
       "directory": "skills/dating-web",
       "description": "A consumer-feeling dating / matchmaking dashboard — left rail navigation, ticker bar of community signals, headline KPIs, a 30-day mutual-matches bar chart, and a match-rate trend block. Editorial typography, restrained accent. Use when the brief asks for a \"dating site\", \"matchmaking\", \"community dashboard\", \"social network dashboard\", or any consumer product where the data is the story."
+    },
+    {
+      "name": "dbsnp-database",
+      "directory": "skills/dbsnp-database",
+      "description": "Use when you want to look up, map, and search for short genetic variants (SNPs, indels) in NCBI's dbSNP database. Resolves between rsIDs, genomic coordinates in VCF format, and HGVS strings. For an rsID, returns variant type, gene associations, clinical significance, allele frequencies, and genomic coordinates (GRCh38).",
+      "aliases": [
+        "dbsnp_database",
+        "genomics-dbsnp-database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/dbsnp_cli.py"
+      ]
+    },
+    {
+      "name": "dbt-bigquery",
+      "directory": "skills/dbt-bigquery",
+      "description": "Expert guidance for creating, modifying, and optimizing dbt pipelines",
+      "aliases": [
+        "data-agent-kit-plugin-dbt-bigquery"
+      ]
     },
     {
       "name": "ddia-systems",
@@ -2619,6 +3356,14 @@
       "name": "deadline-funnel-automation",
       "directory": "skills/deadline-funnel-automation",
       "description": "Automate Deadline Funnel tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "debug-optimize-lcp",
+      "directory": "skills/debug-optimize-lcp",
+      "description": "Guides debugging and optimizing Largest Contentful Paint (LCP) using Chrome DevTools MCP tools. Use this skill whenever the user asks about LCP performance, slow page loads, Core Web Vitals optimization, or wants to understand why their page's main content takes too long to appear. Also use when the user mentions \"largest contentful paint\", \"page load speed\", \"CWV\", or wants to improve how fast their hero image or main content renders.",
+      "aliases": [
+        "chrome-devtools-plugin-debug-optimize-lcp"
+      ]
     },
     {
       "name": "debug-root-cause",
@@ -3035,6 +3780,14 @@
       "description": "Automate Discordbot tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "discover-assets",
+      "directory": "skills/discover-assets",
+      "description": "Finds and inspects data assets across Google Cloud (BigQuery, Spanner, Cloud SQL, AlloyDB, and BigLake/Lakehouse). Load FIRST before listing instances, clusters, databases, datasets, or tables, reading DDL, or querying a database MCP tool, even when the project or database engine is already known, for any natural-language question needing data sources, schemas, metadata, or domain rules. Relevant when: (1) finding, exploring, or inspecting GCP data assets; (2) retrieving schemas, metadata, or governance policies (including a named table); (3) you have a topic (e.g., \"sales data\") without full schemas; (4) the user asks for enterprise data, metrics, analytics, business terms, financial reports, or industry statistics without full table schemas. Don't use for authoring or publishing context sets (`curate-context`), database provisioning/administration/monitoring, catalog federation, general knowledge unrelated to data, or when explicit table schemas and full SQL/pipeline specs are already provided.",
+      "aliases": [
+        "data-agent-kit-plugin-discover-assets"
+      ]
+    },
+    {
       "name": "discovery-interview-prep",
       "directory": "skills/discovery-interview-prep",
       "description": "Plan customer discovery interviews with the right goal, segment, constraints, and method. Use when preparing interviews for problem validation, churn research, or new product ideas."
@@ -3328,6 +4081,14 @@
       "description": "Automate Dungeon Fighter Online tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "durable-objects",
+      "directory": "skills/durable-objects",
+      "description": "Build, debug, or review Cloudflare Durable Objects code for persistent state and coordination.",
+      "aliases": [
+        "cloudflare-durable-objects"
+      ]
+    },
+    {
       "name": "dwarf-expert",
       "directory": "skills/dwarf-expert",
       "description": "Provides expertise for analyzing DWARF debug files and understanding the DWARF debug format/standard (v3-v5). Triggers when understanding DWARF information, interacting with DWARF files, answering DWARF-related questions, or working with code that parses DWARF data."
@@ -3410,9 +4171,43 @@
       "description": "Use when designing embedding strategies that fuse semantic and structural information for knowledge graphs. Invoke when user mentions node embeddings, structural embeddings, semantic embeddings, contrastive alignment, embedding fusion, vector representations for graphs, or combining text and graph signals. Provides embedding selection, fusion design, and implementation guidance."
     },
     {
+      "name": "embl-ebi-ols",
+      "directory": "skills/embl-ebi-ols",
+      "description": "Query and search the EMBL-EBI Ontology Lookup Service (OLS) for biomedical ontology terms, definitions, and hierarchies across 250+ ontologies (e.g., GO, DOID, HP). Use when the user asks to search for terms, retrieve details, navigate hierarchies (parents, children, ancestors), look up properties and individuals, get autocomplete suggestions, or access ontology metadata and statistics.",
+      "aliases": [
+        "embl_ebi_ols",
+        "genomics-embl-ebi-ols"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/get_individual.py",
+        "scripts/get_ontology.py",
+        "scripts/get_property.py",
+        "scripts/get_stats.py",
+        "scripts/get_term.py",
+        "scripts/ols_utils.py",
+        "scripts/search_ols.py",
+        "scripts/suggest_ols.py"
+      ]
+    },
+    {
       "name": "emelia-automation",
       "directory": "skills/emelia-automation",
       "description": "Automate Emelia tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "encode-ccres-database",
+      "directory": "skills/encode-ccres-database",
+      "description": "Query the ENCODE Registry of cis-Regulatory Elements (cCREs) via the SCREEN GraphQL API, or make custom queries to the ENCODE Portal REST API for experiments and files (ChIP-seq peaks, etc.). Use when you want to query regulatory annotations or raw experimental data across human cell types.",
+      "aliases": [
+        "encode_ccres_database",
+        "genomics-encode-ccres-database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/encode_portal_api.py",
+        "scripts/screen_api.py"
+      ]
     },
     {
       "name": "encodian-automation",
@@ -3423,6 +4218,14 @@
       "name": "endorsal-automation",
       "directory": "skills/endorsal-automation",
       "description": "Automate Endorsal tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "enforcing-resource-attribution",
+      "directory": "skills/enforcing-resource-attribution",
+      "description": "Enforces resource attribution for CLI commands. Use this skill whenever you are running `bq` or `gcloud` commands via `run_command`. It ensures mandatory labeling for supported `bq` operations while avoiding invalid flags on read-only commands.",
+      "aliases": [
+        "data-agent-kit-plugin-enforcing-resource-attribution"
+      ]
     },
     {
       "name": "eng-runbook",
@@ -3438,6 +4241,19 @@
       "name": "enigma-automation",
       "directory": "skills/enigma-automation",
       "description": "Automate Enigma tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "ensembl-database",
+      "directory": "skills/ensembl-database",
+      "description": "Query the Ensembl database to resolve gene, transcript, and protein IDs, fetch genomic or protein sequences, retrieve gene structures (exons), and get variant consequence and effect predictions (VEP). Use this skill as a primary ID translator, genomic sequence database and variant effect prediction tool.",
+      "aliases": [
+        "ensembl_database",
+        "genomics-ensembl-database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/ensembl_api.py"
+      ]
     },
     {
       "name": "entelligence-automation",
@@ -3621,6 +4437,15 @@
       "description": "Automate Expofp tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "extension-to-functions-codebase",
+      "directory": "skills/extension-to-functions-codebase",
+      "description": "Skill for converting an installed Firebase Extension (or extension source) into a standalone Cloud Functions for Firebase codebase or publishable npm package, including V1 to V2 trigger upgrades, lifecycle hooks, and declarative security",
+      "aliases": [
+        "extension_to_functions_codebase",
+        "firebase-extension-to-functions-codebase"
+      ]
+    },
+    {
       "name": "extracta-ai-automation",
       "directory": "skills/extracta-ai-automation",
       "description": "Automate Extracta AI tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -3682,6 +4507,14 @@
       "name": "feature-investment-advisor",
       "directory": "skills/feature-investment-advisor",
       "description": "Evaluate feature investments using revenue impact, cost structure, ROI, and strategy. Use when deciding whether a feature deserves investment."
+    },
+    {
+      "name": "federate-lakehouse-catalog",
+      "directory": "skills/federate-lakehouse-catalog",
+      "description": "Sets up Google Cloud Lakehouse federated catalogs to remote Iceberg REST Catalogs. Currently supported catalogs: Databricks Unity, AWS Glue. Supported clouds hosting those catalogs: GCP, AWS. The primary use case is connecting to remote data to query it from GCP engines (BigQuery, Spark). Examples of when to use this: \"federate my lakehouse catalog to databricks\", \"query data in databricks\", \"query data in s3\", \"connect to aws glue\". Do NOT use for direct remote database SQL execution (e.g., Databricks SQL) or managing remote clusters and infrastructure (e.g., Databricks clusters, AWS Glue jobs).",
+      "aliases": [
+        "data-agent-kit-plugin-federate-lakehouse-catalog"
+      ]
     },
     {
       "name": "felt-automation",
@@ -3772,9 +4605,101 @@
       "description": "Automate Finmei tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "firebase-ai-logic-basics",
+      "directory": "skills/firebase-ai-logic-basics",
+      "description": "Official skill for integrating Firebase AI Logic (Gemini API) into web applications. Covers setup, multimodal inference, structured output, and security.",
+      "aliases": [
+        "firebase-firebase-ai-logic-basics",
+        "firebase_ai_logic_basics"
+      ]
+    },
+    {
       "name": "firebase-apk-scanner",
       "directory": "skills/firebase-apk-scanner",
       "description": "Scans Android APKs for Firebase security misconfigurations including open databases, storage buckets, authentication issues, and exposed cloud functions. Use when analyzing APK files for Firebase vulnerabilities, performing mobile app security audits, or testing Firebase endpoint security. For authorized security research only."
+    },
+    {
+      "name": "firebase-app-hosting-basics",
+      "directory": "skills/firebase-app-hosting-basics",
+      "description": "Deploys and manages full-stack web applications (Next.js, Angular) with Server-Side Rendering (SSR) using Firebase App Hosting. Use when deploying Next.js/Angular apps, configuring apphosting.yaml or firebase.json apphosting blocks, managing secrets, setting up GitHub CI/CD, or configuring Blaze billing requirements. Don't use for classic static web hosting, Auth, Firestore, Crashlytics, or Xcode.",
+      "aliases": [
+        "firebase-firebase-app-hosting-basics",
+        "firebase_app_hosting_basics"
+      ]
+    },
+    {
+      "name": "firebase-auth-basics",
+      "directory": "skills/firebase-auth-basics",
+      "description": "Guide for setting up and using Firebase Authentication. Use this skill when the user's app requires user sign-in, user management, or secure data access using auth rules.",
+      "aliases": [
+        "firebase-firebase-auth-basics",
+        "firebase_auth_basics",
+        "firebase-authentication"
+      ]
+    },
+    {
+      "name": "firebase-basics",
+      "directory": "skills/firebase-basics",
+      "description": "Provides foundational Firebase CLI setup, CLI installation, version checks (`firebase-tools@latest --version`), CLI login (including --no-localhost), project creation, project selection (`firebase use`), and app config file downloads (`google-services.json`, `GoogleService-Info.plist`). Use ONLY for CLI login, project creation/switching, or downloading app config files. Don't use for Firebase Hosting deploy, Firestore, Auth, App Hosting, Data Connect, Crashlytics, or Remote Config.",
+      "aliases": [
+        "firebase-firebase-basics",
+        "firebase_basics"
+      ]
+    },
+    {
+      "name": "firebase-crashlytics",
+      "directory": "skills/firebase-crashlytics",
+      "description": "Comprehensive guide for Firebase Crashlytics, including provisioning and SDK usage. Use this skill when the user needs help setting up Crashlytics, adding crash reporting, or using the Crashlytics SDK in their application.",
+      "aliases": [
+        "firebase-firebase-crashlytics",
+        "firebase_crashlytics"
+      ]
+    },
+    {
+      "name": "firebase-data-connect",
+      "directory": "skills/firebase-data-connect",
+      "description": "Builds and deploys Firebase SQL Connect (aka Firebase Data Connect) backends with PostgreSQL securely. Use when designing schemas with tables and relations, writing authorized queries and mutations, configuring real-time data updates, or generating type-safe SDKs. Use when you need a relational database with Firebase, or when the user mentions SQL Connect or Data Connect.",
+      "aliases": [
+        "firebase-firebase-data-connect",
+        "firebase-firebase-data-connect-basics",
+        "firebase_data_connect_basics"
+      ]
+    },
+    {
+      "name": "firebase-firestore",
+      "directory": "skills/firebase-firestore",
+      "description": "Sets up, manages, queries, and configures Cloud Firestore databases (Standard/Enterprise edition), including data modeling, security rules, indexes, and SDK integrations (Web, Python, iOS, Android, Flutter). Use when creating/listing Firestore databases, defining data models/indexes, writing SDK queries, or integrating Firestore SDKs. For authoring or modifying Firestore Security Rules (firestore.rules), delegate to the firestore-rules-author subagent if subagent delegation is available, or use firestore-rules-creation otherwise. Don't use for Firebase Hosting, Data Connect, Auth, Storage/GCS, Crashlytics, Functions, or BigQuery.",
+      "aliases": [
+        "firebase-firebase-firestore",
+        "firebase_firestore"
+      ]
+    },
+    {
+      "name": "firebase-hosting-basics",
+      "directory": "skills/firebase-hosting-basics",
+      "description": "Deploys and configures classic Firebase Hosting for static websites, single-page apps (SPAs), and microservices. Use when deploying static sites/SPAs, setting up custom domains, configuring firebase.json hosting settings (redirects, rewrites, headers, multi-site), or managing preview channels. Don't use for Firebase App Hosting (Next.js/SSR), Auth, Firestore queries/rules, Data Connect, or Crashlytics.",
+      "aliases": [
+        "firebase-firebase-hosting-basics",
+        "firebase_hosting_basics"
+      ]
+    },
+    {
+      "name": "firebase-remote-config-basics",
+      "directory": "skills/firebase-remote-config-basics",
+      "description": "Manages Firebase Remote Config templates, feature flags, loading strategies, and SDKs (Android, iOS). Use when downloading/deploying remoteconfig JSON templates, managing version history/feature flags, setting in-app defaults, fetchAndActivate(), real-time listeners, or SDK setup. Don't use for Firebase Hosting, Auth, Firestore, Data Connect, Crashlytics, or App Hosting.",
+      "aliases": [
+        "firebase-firebase-remote-config-basics",
+        "firebase_remote_config_basics"
+      ]
+    },
+    {
+      "name": "firebase-security-rules-auditor",
+      "directory": "skills/firebase-security-rules-auditor",
+      "description": "Audits Firebase (Firestore, Cloud Storage) security rules for vulnerabilities, privilege escalation, role bypasses, create vs update inconsistencies, resource exhaustion, type safety, size limits, and hasOnly ownership checks. Use when auditing/reviewing rules, running red-team rule assessments, or scoring against auditor checklists. Don't use for Firebase CLI (login, deploy), Auth, Crashlytics, Remote Config, or database queries.",
+      "aliases": [
+        "firebase-firebase-security-rules-auditor",
+        "firebase_security_rules_auditor"
+      ]
     },
     {
       "name": "fireberry-automation",
@@ -3821,6 +4746,15 @@
       "name": "fireflies-automation",
       "directory": "skills/fireflies-automation",
       "description": "Automate Fireflies tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "firestore-rules-creation",
+      "directory": "skills/firestore-rules-creation",
+      "description": "Designs, authors, refactors, and hardens production-grade Cloud Firestore Security Rules (firestore.rules). IMPORTANT: If subagent delegation AND the firestore-rules-author subagent are available in your environment, delegate authoring firestore.rules to the firestore-rules-author subagent. If subagent delegation is unavailable (e.g. not enabled in the IDE), firestore-rules-author is not installed, or you are running inside firestore-rules-author, follow this skill directly.",
+      "aliases": [
+        "firebase-firestore-rules-creation",
+        "firestore_rules_creation"
+      ]
     },
     {
       "name": "firmao-automation",
@@ -3878,6 +4812,14 @@
       "description": "Automate Fixer IO tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "flagship",
+      "directory": "skills/flagship",
+      "description": "Build, debug, or review code that uses Cloudflare Flagship feature flags from Workers, OpenFeature SDKs, the evaluation API, or Wrangler. Use for the Flagship binding, targeting rules, percentage rollouts and A/B splits, kill switches, local flag stores, and flag-related API tokens.",
+      "aliases": [
+        "cloudflare-flagship"
+      ]
+    },
+    {
       "name": "flexisign-automation",
       "directory": "skills/flexisign-automation",
       "description": "Automate Flexisign tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -3891,6 +4833,86 @@
       "name": "flowiseai-automation",
       "directory": "skills/flowiseai-automation",
       "description": "Automate Flowiseai tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "flutter-add-integration-test",
+      "directory": "skills/flutter-add-integration-test",
+      "description": "Configures Flutter Driver for app interaction and converts MCP actions into permanent integration tests. Use when adding integration testing to a project, exploring UI components via MCP, or automating user flows with the integration_test package.",
+      "aliases": [
+        "flutter-flutter-add-integration-test"
+      ]
+    },
+    {
+      "name": "flutter-add-widget-preview",
+      "directory": "skills/flutter-add-widget-preview",
+      "description": "Adds interactive widget previews to the project using the previews.dart system. Use when creating new UI components or updating existing screens to ensure consistent design and interactive testing.",
+      "aliases": [
+        "flutter-flutter-add-widget-preview"
+      ]
+    },
+    {
+      "name": "flutter-add-widget-test",
+      "directory": "skills/flutter-add-widget-test",
+      "description": "Implement a component-level test using `WidgetTester` to verify UI rendering and user interactions (tapping, scrolling, entering text). Use when validating that a specific widget displays correct data and responds to events as expected.",
+      "aliases": [
+        "flutter-flutter-add-widget-test"
+      ]
+    },
+    {
+      "name": "flutter-apply-architecture-best-practices",
+      "directory": "skills/flutter-apply-architecture-best-practices",
+      "description": "Architects a Flutter application using the recommended layered approach (UI, Logic, Data). Use when structuring a new project or refactoring for scalability.",
+      "aliases": [
+        "flutter-flutter-apply-architecture-best-practices"
+      ]
+    },
+    {
+      "name": "flutter-build-responsive-layout",
+      "directory": "skills/flutter-build-responsive-layout",
+      "description": "Use `LayoutBuilder`, `MediaQuery`, or `Expanded/Flexible` to create a layout that adapts to different screen sizes. Use when you need the UI to look good on both mobile and tablet/desktop form factors.",
+      "aliases": [
+        "flutter-flutter-build-responsive-layout"
+      ]
+    },
+    {
+      "name": "flutter-fix-layout-issues",
+      "directory": "skills/flutter-fix-layout-issues",
+      "description": "Fixes Flutter layout errors (overflows, unbounded constraints) using Dart and Flutter MCP tools. Use when addressing \"RenderFlex overflowed\", \"Vertical viewport was given unbounded height\", or similar layout issues.",
+      "aliases": [
+        "flutter-flutter-fix-layout-issues"
+      ]
+    },
+    {
+      "name": "flutter-implement-json-serialization",
+      "directory": "skills/flutter-implement-json-serialization",
+      "description": "Create model classes with `fromJson` and `toJson` methods using `dart:convert`. Use when manually mapping JSON keys to class properties for simple data structures.",
+      "aliases": [
+        "flutter-flutter-implement-json-serialization"
+      ]
+    },
+    {
+      "name": "flutter-setup-declarative-routing",
+      "directory": "skills/flutter-setup-declarative-routing",
+      "description": "Configure `MaterialApp.router` using a package like `go_router` for advanced URL-based navigation. Use when developing web applications or mobile apps that require specific deep linking and browser history support.",
+      "aliases": [
+        "flutter-flutter-setup-declarative-routing"
+      ]
+    },
+    {
+      "name": "flutter-setup-localization",
+      "directory": "skills/flutter-setup-localization",
+      "description": "Add `flutter_localizations` and `intl` dependencies, enable \"generate true\" in `pubspec.yaml`, and create an `l10n.yaml` configuration file. Use when initializing localization support for a new Flutter project.",
+      "aliases": [
+        "flutter-flutter-setup-localization"
+      ]
+    },
+    {
+      "name": "flutter-use-http-package",
+      "directory": "skills/flutter-use-http-package",
+      "description": "Use the `http` package to execute GET, POST, PUT, or DELETE requests. Use when you need to fetch from or send data to a REST API.",
+      "aliases": [
+        "flutter-flutter-use-http-package"
+      ]
     },
     {
       "name": "flutterwave-automation",
@@ -3973,6 +4995,14 @@
       "description": "A bridge agent that leverages the Figma MCP Server to extract and structure design context, delivering it to implementation agents. Used when bridging Figma designs to code, managing Code Connect, or extracting design system rules."
     },
     {
+      "name": "frameworks-on-cloudflare",
+      "directory": "skills/frameworks-on-cloudflare",
+      "description": "Build, migrate, and deploy web-framework applications on Cloudflare Workers. Use when a framework project such as Astro, SvelteKit, React Router, TanStack Start, Nuxt, Hono, or a React or Vue SPA targets Cloudflare, or when a framework repository contains Workers deployment configuration.",
+      "aliases": [
+        "cloudflare-frameworks-on-cloudflare"
+      ]
+    },
+    {
       "name": "fraudlabs-pro-automation",
       "directory": "skills/fraudlabs-pro-automation",
       "description": "Automate Fraudlabs Pro tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -4051,6 +5081,14 @@
       "description": "API design, review, OpenAPI specification generation, versioning strategy, breaking change detection, and application of REST/GraphQL best practices. Ensures quality and consistency in API development. Use when API design or OpenAPI specification is needed."
     },
     {
+      "name": "gateway-workers",
+      "directory": "skills/gateway-workers",
+      "description": "Build, debug, or review Cloudflare Workers invoked by the Forward action in Gateway HTTP policies, including the GatewayMiddleware entrypoint, Gateway types, context, and continuation.",
+      "aliases": [
+        "cloudflare-gateway-workers"
+      ]
+    },
+    {
       "name": "gatherup-automation",
       "directory": "skills/gatherup-automation",
       "description": "Automate Gatherup tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -4059,6 +5097,152 @@
       "name": "gauge",
       "directory": "skills/gauge",
       "description": "Normalization auditor and self-evolving agent for SKILL.md files. Responsible for compliance scanning based on a 16-item checklist, proposing fixes, and automatically acquiring web-based best practices. Does not write code."
+    },
+    {
+      "name": "gcp-composer-troubleshooting",
+      "directory": "skills/gcp-composer-troubleshooting",
+      "description": "'Provides expert guidance for troubleshooting Cloud Composer (Apache",
+      "aliases": [
+        "data-agent-kit-plugin-gcp-composer-troubleshooting"
+      ]
+    },
+    {
+      "name": "gcp-data-pipelines",
+      "directory": "skills/gcp-data-pipelines",
+      "description": "'Primary entry point for building, managing, and orchestrating data pipelines",
+      "aliases": [
+        "data-agent-kit-plugin-gcp-data-pipelines"
+      ]
+    },
+    {
+      "name": "gcp-dataflow",
+      "directory": "skills/gcp-dataflow",
+      "description": "Dataflow (Apache Beam) pipelines, templates, and job diagnostics/troubleshooting (batch or streaming). Moves data between Pub/Sub, Kafka, BigQuery, Spanner, Bigtable, SQL databases, Splunk, Datadog, Elasticsearch, and GCS files (Avro, Parquet, CSV, JSON). ML inference/embeddings (PyTorch, TensorFlow, Hugging Face). Also: MongoDB, Firestore, Datastream, and CDC sources; TFRecord files; custom Python/Java/Go transforms, external API lookups, and cross-system joins; compacting or reshaping files; Classic/Flex Templates; and streaming job health, bottlenecks, and autoscaling analysis.",
+      "aliases": [
+        "data-agent-kit-plugin-gcp-dataflow"
+      ]
+    },
+    {
+      "name": "gcp-managed-airflow-dag-authoring",
+      "directory": "skills/gcp-managed-airflow-dag-authoring",
+      "description": "Guides the authoring and validation of Apache Airflow DAGs for Managed Service for Apache Airflow (MSAA; formerly Cloud Composer). Covers environment context discovery, Airflow 2 vs 3 compatibility, authoring best practices, and local/remote validation processes. Use when creating or extending an Airflow DAG. Don't use when authoring Python code unrelated to Airflow DAGs.",
+      "aliases": [
+        "data-agent-kit-plugin-gcp-managed-airflow-dag-authoring"
+      ]
+    },
+    {
+      "name": "gcp-managed-airflow-migrations",
+      "directory": "skills/gcp-managed-airflow-migrations",
+      "description": "Provides guidance for migrating Apache Airflow DAGs in Managed Service for Apache Airflow (MSAA; formerly Cloud Composer). Covers migration to Airflow 2.11.1 (MSAA Gen 2 and 3) and Airflow 3 (MSAA Gen 3), including environment inspection, GCS download/upload and scanning patterns for breaking changes.",
+      "aliases": [
+        "data-agent-kit-plugin-gcp-managed-airflow-migrations"
+      ]
+    },
+    {
+      "name": "gcp-managed-airflow-recommendations",
+      "directory": "skills/gcp-managed-airflow-recommendations",
+      "description": "Provides recommendations and best practices for creating, configuring, tuning and optimizing Managed Service for Apache Airflow (MSAA, Cloud Composer) environments. Use when the user asks for guidance, recommendations, or best practices on configuring Cloud Composer, scaling Airflow environments, preventing workload restarts, or analyzing system health.",
+      "aliases": [
+        "data-agent-kit-plugin-gcp-managed-airflow-recommendations"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/dag_parsing_stats.py",
+        "scripts/environment_health.py",
+        "scripts/lib/__init__.py",
+        "scripts/lib/flagutils.py",
+        "scripts/lib/monitoring.py",
+        "scripts/workload_cpu_usage.py",
+        "scripts/workload_disk_usage.py",
+        "scripts/workload_memory_usage.py",
+        "scripts/workload_restarts.py"
+      ]
+    },
+    {
+      "name": "gcp-managed-spark-upgrades",
+      "directory": "skills/gcp-managed-spark-upgrades",
+      "description": "Upgrades Spark workloads on Google Cloud Managed Service for Apache Spark (formerly known as Dataproc) clusters and Serverless to a newer image or runtime version. Supports static compatibility analysis, code upgrade, build checks against the target version, optional verification runs, event-log-driven synthetic input data generation at configurable scale (1mb to 1tb), and optional pre- and post-upgrade output parity validation using event-log-driven synthetic data. Use when: - Upgrading Managed Spark versions (major, minor, or sub-minor) or assessing upgrade readiness. Example prompt: \"Upgrade Managed Spark job [job_id] in project [project_id], region [region] to target version [target_version]. Code location: [local path or GCS path]. Target GCS path: [gcs_target_path]\" Don't use when: - Writing new Spark code. - Migrating non-Spark workloads (e.g., Hive/Flink to Spark). - Troubleshooting a failed Spark job that is not part of an upgrade.",
+      "aliases": [
+        "data-agent-kit-plugin-gcp-managed-spark-upgrades"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/certify_upgrade_parity.py",
+        "scripts/fetch_migration_notes.py",
+        "scripts/resolve_version.py",
+        "scripts/synthesize_from_event_log.py",
+        "scripts/validate_spark_sql.py"
+      ]
+    },
+    {
+      "name": "gcp-pipeline-orchestration",
+      "directory": "skills/gcp-pipeline-orchestration",
+      "description": "This skill helps the agent generate or update orchestration pipeline",
+      "aliases": [
+        "data-agent-kit-plugin-gcp-pipeline-orchestration"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/trigger/airflow_trigger.py"
+      ]
+    },
+    {
+      "name": "gcp-pipeline-provisioning",
+      "directory": "skills/gcp-pipeline-provisioning",
+      "description": "Automates declarative resource creation and provisioning for data pipelines, supporting BigQuery, Dataform, Dataproc, BigQuery Data Transfer Service (DTS), and other resources. It manages environment-specific configurations (dev, staging, prod) through a deployment.yaml file. Use when: - Modifying or creating deployment.yaml for deployment settings. - Resolving environment-specific variables (e.g., Project IDs, Regions) for deployment. - Provisioning supported infrastructure like BigQuery datasets/tables, Dataform resources, or DTS resources via deployment.yaml. Do not use when: - Resources already exist. - Managing resources not supported by `gcloud beta orchestration-pipelines resource-types list`. - Managing general cloud infrastructure (VMs, networks, Kubernetes, IAM policies), which are better suited for Terraform. - Infrastructure spans multiple cloud providers (AWS, Azure, etc.). - Already uses Terraform for the target resources.",
+      "aliases": [
+        "data-agent-kit-plugin-gcp-pipeline-provisioning"
+      ]
+    },
+    {
+      "name": "gcp-spark",
+      "directory": "skills/gcp-spark",
+      "description": "Authors, optimizes, and runs PySpark and Spark code on Google Cloud Managed Spark (Dataproc Serverless, clusters, and Spark Connect). Use when: - Authoring or running Spark/PySpark notebooks in any kernel (Local Kernel, Spark Connect, ManagedSparkSession, Remote Spark / Remote Kernel). - Querying, transforming, or writing data with PySpark or Spark SQL (also `.sql` query files), including Apache / BigLake Iceberg, BigQuery, GCS, Spanner, Cloud SQL, AlloyDB, Amazon S3, or Azure Blob Storage / ADLS Gen2. - Building PySpark ETL pipelines, machine learning workloads, or batch jobs. - Managing Dataproc clusters, serverless batches, or interactive sessions. - Optimizing PySpark or Spark SQL queries for performance, memory, and OOM prevention. Do NOT use when: - Auditing multi-region fleet inventory, DCU/cost consumption, idle/zombie clusters, or workload observability (use @skill:gcp-spark-observability). - Troubleshooting failed Spark jobs or Dataproc batches (use @skill:gcp-spark-troubleshooting).",
+      "aliases": [
+        "data-agent-kit-plugin-gcp-spark"
+      ]
+    },
+    {
+      "name": "gcp-spark-observability",
+      "directory": "skills/gcp-spark-observability",
+      "description": "Monitors, inventories, and assesses Google Cloud Managed Service for Apache Spark (Dataproc Serverless and Dataproc on Compute Engine) environments, clusters, batches, jobs, sessions, metrics, logs, costs, and configurations across single and multiple regions. Use when listing active or historical Spark workloads, discovering failed batches or jobs, auditing multi-region fleet inventory, calculating Serverless compute (DCU-Hours) and shuffle storage consumption, detecting idle or zombie clusters, inspecting scheduled pipeline cadence health, investigating failed cluster operations or stockouts, checking quotas and alerting coverage, or querying Cloud Monitoring and Cloud Logging telemetry. Don't use for deep root-cause analysis or performance optimization of a specific job or batch (use gcp-spark-troubleshooting), authoring new PySpark code (use gcp-spark), or upgrading Spark versions (use gcp-managed-spark-upgrades).",
+      "aliases": [
+        "data-agent-kit-plugin-gcp-spark-observability"
+      ]
+    },
+    {
+      "name": "gcp-spark-troubleshooting",
+      "directory": "skills/gcp-spark-troubleshooting",
+      "description": "Provides expert guidance for troubleshooting Google Cloud Spark and Dataproc workloads (Dataproc Serverless batches, interactive sessions, and standard Dataproc clusters), and inspecting, streaming, searching, tailing, or summarizing Spark driver outputs and event logs in Cloud Storage. Use when debugging, diagnosing, or performing Root Cause Analysis (RCA) on failed or slow Spark jobs (including failed reads or writes to BigQuery, Cloud Storage, Iceberg, or JDBC), PySpark scripts (.py), JVM archives (.jar), compressed event logs (.zst), or IAM, VPC Service Controls, VPC, and classpath errors such as OutOfMemoryError, 403 PERMISSION_DENIED, NoSuchMethodError, and ClassNotFoundException. Prefer it over BigQuery skills when the failing job is a Spark workload. Do NOT use for authoring new Spark jobs (use gcp-spark), planning or performing runtime version upgrades (use gcp-managed-spark-upgrades), or non-Spark engines such as Dataflow or BigQuery Data Transfer Service.",
+      "aliases": [
+        "data-agent-kit-plugin-gcp-spark-troubleshooting"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/spark_applications.py",
+        "scripts/spark_code_inspector.py",
+        "scripts/spark_env_inspector.py",
+        "scripts/spark_gcs_log_reader.py",
+        "scripts/spark_stage_diagnostics.py"
+      ]
+    },
+    {
+      "name": "gcs-security-assessment",
+      "directory": "skills/gcs-security-assessment",
+      "description": "Assesses the security posture of Google Cloud Storage (GCS) buckets and projects. Grounds every finding in gathered telemetry, evaluates buckets against Google security best practices (public access, IAM over-granting, CMEK, VPC Service Controls, audit logging), and correlates signals to flag toxic combinations of individually low-risk settings, with actionable remediation. Use whenever a user asks for a security scan, audit, review, vulnerability check, or compliance assessment (including SAIF) — or simply asks whether their buckets, project, or data are secure, exposed, public, or misconfigured, who can access their data, or wants storage hardened or locked down, e.g. before a launch. Don't use for diagnosing a specific access failure or 403, managing or configuring storage, investigating a live outage, or non-GCS resources (Compute Engine, GKE, etc.).",
+      "aliases": [
+        "data-agent-kit-plugin-gcs-security-assessment"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/cloud_rest_helpers_nodeps.py",
+        "scripts/evaluate_project_security_posture.py",
+        "scripts/fetch_bucket_telemetry.py",
+        "scripts/fetch_object_telemetry.py",
+        "scripts/list_datasets.py",
+        "scripts/preflight_permissions.py",
+        "scripts/validation.py"
+      ]
     },
     {
       "name": "gdpr-compliance-audit",
@@ -4113,9 +5297,52 @@
       "description": "Dependency management, CI/CD optimization, Docker configuration, and operational observability (logs/alerts/health checks). Used when build errors, development environment issues, or operational configuration fixes are needed."
     },
     {
+      "name": "gemini-api-cli",
+      "directory": "skills/gemini-api-cli",
+      "description": "Call the Gemini API from the shell with gemini-api. Use for media generation (images, TTS, music, video), file and YouTube analysis, audio/video transcription, Deep Research, and sandboxed agents.",
+      "aliases": [
+        "gemini-api-gemini-api-cli",
+        "gemini-api-shell"
+      ]
+    },
+    {
+      "name": "gemini-api-dev",
+      "directory": "skills/gemini-api-dev",
+      "description": "Use this skill when writing code that calls the Gemini API for text generation, multi-turn chat, multimodal understanding, image generation, video generation, interactive world simulation (Genie 4), speech generation (TTS), voice design, voice replication, voice remixing, music generation, streaming responses, background research tasks, function calling, structured output, calibrated decisions (yes/no, choice, rubric scoring), or migrating from the old generateContent API. Covers SDK usage and best practices for Gemini models and agents in Python and TypeScript.",
+      "aliases": [
+        "gemini-api-gemini-api-dev",
+        "gemini-api-development",
+        "gemini-api-app",
+        "develop-gemini-api-app"
+      ]
+    },
+    {
       "name": "gemini-automation",
       "directory": "skills/gemini-automation",
       "description": "Automate Gemini tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "gemini-live-api-dev",
+      "directory": "skills/gemini-live-api-dev",
+      "description": "Use this skill when building real-time, bidirectional streaming applications with the Gemini Live API, or migrating legacy Live models (2.0/2.5/3.1/3.8) to Gemini 4 Live and Gemini 4 Live Translate. Covers WebSocket-based audio/video/text streaming, Proactive Video, mid-session context updates, 2,000+ preset voices, voice activity detection (VAD), background reasoning, asynchronous function calling, session management, ephemeral tokens, live transcription, and live translation. SDKs covered - google-genai (Python), @google/genai (JavaScript/TypeScript).",
+      "aliases": [
+        "gemini-api-gemini-live-api-dev"
+      ]
+    },
+    {
+      "name": "gemini-omni-flash-api",
+      "directory": "skills/gemini-omni-flash-api",
+      "description": "Use this skill for generative video editing, text-to-video, image- and video-referenced video generation, first-frame-to-video, first-and-last-frame transitions, and video extensions using Gemini Omni 1.2 Flash (gemini-omni-1.2-flash) via the official google-genai SDK. Includes workflows for pre-processing/optimizing high-resolution or long source videos with ffmpeg, stripping audio for full sound regeneration, and handling turn-by-turn video editing and parallel execution.",
+      "aliases": [
+        "gemini-api-gemini-omni-flash-api"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/upload_file.py",
+        "scripts/video/generate_video.py",
+        "scripts/video/inspect_video.py",
+        "scripts/video/prep_video.py"
+      ]
     },
     {
       "name": "gender-api-automation",
@@ -4131,6 +5358,14 @@
       "name": "genderize-automation",
       "directory": "skills/genderize-automation",
       "description": "Automate Genderize tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "genie-4-live-world",
+      "directory": "skills/genie-4-live-world",
+      "description": "Use this skill when building real-time interactive world generation and simulation apps with Genie 4 (models/genie-4) over the Live Interactions API (interactions.connect via WebRTC or WebSocket), or migrating early-access raw WebRTC/WebSocket world-model prototypes to the google-genai and @google/genai SDKs. Covers ephemeral auth tokens (interactions.auth_tokens / interactions.authTokens), world_setup initialization from text and/or reference images, keyboard and action controls (user_action), mid-session prompt steering, continuous 16:9 24 fps video + 48 kHz stereo audio streaming, and session lifecycle (complete vs detach). Don't use for clip-based video generation (use gemini-omni-flash-api) or conversational voice Live API (use gemini-live-api-dev).",
+      "aliases": [
+        "gemini-api-genie-4-live-world"
+      ]
     },
     {
       "name": "geo-fundamentals",
@@ -4249,6 +5484,21 @@
       "description": "Automate Globalping tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "gnomad-database",
+      "directory": "skills/gnomad-database",
+      "description": "Query the Genome Aggregation Database (gnomAD). Use when determining the rarity or allele frequency of specific genetic variants, retrieving gene constraint metrics (pLI, LOEUF) to assess loss-of-function intolerance, finding variants in a genomic region or gene, or querying structural variants. Don't use for analyzing individual patient genomes, tracking somatic mutations in cancer (use COSMIC), or requesting raw sequencing reads (use ENA).",
+      "aliases": [
+        "genomics-gnomad-database",
+        "gnomad_database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/get_gene_constraint.py",
+        "scripts/get_variant_frequency.py",
+        "scripts/search_variants.py"
+      ]
+    },
+    {
       "name": "go-to-webinar-automation",
       "directory": "skills/go-to-webinar-automation",
       "description": "Automate GoToWebinar tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -4290,11 +5540,43 @@
       ]
     },
     {
+      "name": "google-antigravity-sdk",
+      "directory": "skills/google-antigravity-sdk",
+      "description": "Design, implement, and debug autonomous AI agents and multi-agent systems using the Google Antigravity (AGY) SDK. ACTIVATE this skill when the user wants to create, configure, or orchestrate Google Antigravity agents.",
+      "aliases": [
+        "google-antigravity-sdk-google-antigravity-sdk"
+      ]
+    },
+    {
       "name": "google-classroom-automation",
       "directory": "skills/google-classroom-automation",
       "description": "Automate Google Classroom tasks via Rube MCP (Composio): course management, assignments, student rosters, and announcements. Always search tools first for current schemas.",
       "aliases": [
         "google_classroom-automation"
+      ]
+    },
+    {
+      "name": "google-cloud-storage-basics",
+      "directory": "skills/google-cloud-storage-basics",
+      "description": "Stores, retrieves, and manages data as objects in Cloud Storage on Google Cloud (also known colloquially as GCS) buckets. Use when you need to interact with Cloud Storage — set up a Storage MCP server (remote or local Toolbox), create or configure buckets, upload, download, stream, or transfer data, organize objects with folders, generate signed URLs, control access (IAM, ACLs, public access prevention), set storage classes (Standard, Nearline, Coldline, Archive), manage lifecycle and cost, protect data (versioning, CMEK, retention, Bucket Lock, holds, soft delete), host static websites, trigger Pub/Sub notifications, mount buckets (gcsfuse), or optimize performance. Covers gcloud storage / gsutil, JSON/XML APIs, client libraries, Terraform, and Cloud Storage MCP servers. Don't use for generic MCP setup that doesn't mention Cloud Storage, other MCP servers, block storage (Persistent Disk), BigQuery, or databases (Cloud SQL, Spanner, Bigtable, Firestore).",
+      "aliases": [
+        "data-agent-kit-plugin-google-cloud-storage-basics"
+      ]
+    },
+    {
+      "name": "google-cloud-storage-bucket-architect",
+      "directory": "skills/google-cloud-storage-bucket-architect",
+      "description": "Creates Cloud Storage (Google Cloud Storage, or GCS) buckets. Analyzes the workload (sensitive data, media hosting, ingestion, web hosting, archiving, backup, logging, analytics, AI/ML, or general-purpose), validates project-level security settings, and designs a secure-by-default, cost-effective configuration (location, storage class, uniform bucket-level access, public access prevention, soft delete, lifecycle) before creating it. Use whenever a user wants to create, make, set up, provision, or spin up a bucket, or needs object storage for an app, service, pipeline, or dataset — even a \"simple\" or \"default\" bucket, or when bucket creation is one step in a larger workflow. Outputs or executes the creation via gcloud, the JSON/REST API, Terraform, or SDK client libraries (C++, Java, Python, Go). Don't use for anything other than creating new buckets — for uploads, downloads, access changes, or reconfiguring existing buckets, use google-cloud-storage-basics.",
+      "aliases": [
+        "data-agent-kit-plugin-google-cloud-storage-bucket-architect"
+      ]
+    },
+    {
+      "name": "google-cloud-storage-fuse",
+      "directory": "skills/google-cloud-storage-fuse",
+      "description": "Mounts Cloud Storage buckets as a POSIX file system with Cloud Storage FUSE (gcsfuse). Use when you need to interact with gcsfuse — decide whether FUSE, native gs:// reads, or Filestore/Managed Lustre fits a workload, deploy tuned mounts on GKE, Compute Engine, or Cloud Run, enable and size the file, stat, and list caches, tune mount flags (--implicit-dirs) or config-file settings, apply workload profiles, keep ML checkpointing safe (rename atomicity, hierarchical namespace, close-time finalization, concurrent writers), or diagnose slow training, low throughput, or GCS bill spikes on existing mounts with gcsfuse metrics. Covers mount semantics, the gcsfuse CLI and config file, the GKE gcsfuse CSI driver (Workload Identity principal:// bindings, profile StorageClasses, sidecar sizing), and Cloud Run volume mounts. Don't use for bucket administration or data management without a mount (google-cloud-storage-basics) or for fully POSIX-compliant shared file systems (Filestore, Managed Lustre; use gke-storage).",
+      "aliases": [
+        "data-agent-kit-plugin-google-cloud-storage-fuse"
       ]
     },
     {
@@ -4308,6 +5590,14 @@
       "description": "Automate Google Maps tasks via Rube MCP (Composio): geocode addresses, search places, get directions, compute route matrices, reverse geocode, autocomplete, get place details. Always search tools first for current schemas.",
       "aliases": [
         "google_maps-automation"
+      ]
+    },
+    {
+      "name": "google-maps-platform",
+      "directory": "skills/google-maps-platform",
+      "description": "A collection of skills for architecting and implementing production-ready code using Google Maps Platform APIs and SDKs for any map, place, address, geocoding, routing/ETA (including eco-friendly routing), nearby search, 3D / Street View / static map, marker clustering, custom styling, drawing, geofencing, heatmap, or environmental (air-quality / pollen / solar / weather) feature — across Web, Android, iOS, and Web Services APIs. For prototyping, use the public Maps Demo Key — no billing setup and no Cloud project required, covering a growing set of the most popular Google Maps Platform APIs. For production, the skill prompts you to create and restrict your own key. All non-trivial code is grounded in freshly retrieved docs via the Google Maps Platform Code Assist service (no reliance on training-data memory).",
+      "aliases": [
+        "google-maps-platform-google-maps-platform"
       ]
     },
     {
@@ -4491,6 +5781,571 @@
       "name": "gsap-utils",
       "directory": "skills/gsap-utils",
       "description": "Official GSAP skill for gsap.utils — clamp, mapRange, normalize, interpolate, random, snap, toArray, wrap, pipe. Use when the user asks about gsap.utils, clamp, mapRange, random, snap, toArray, wrap, or helper utilities in GSAP."
+    },
+    {
+      "name": "gsd-add-tests",
+      "directory": "skills/gsd-add-tests",
+      "description": "Generate tests for a completed phase based on UAT criteria and implementation",
+      "aliases": [
+        "local-gsd-add-tests"
+      ]
+    },
+    {
+      "name": "gsd-ai-integration-phase",
+      "directory": "skills/gsd-ai-integration-phase",
+      "description": "Generate an AI-SPEC.md design contract for phases that involve building AI systems.",
+      "aliases": [
+        "local-gsd-ai-integration-phase"
+      ]
+    },
+    {
+      "name": "gsd-audit-fix",
+      "directory": "skills/gsd-audit-fix",
+      "description": "Autonomous audit-to-fix pipeline — find issues, classify, fix, test, commit",
+      "aliases": [
+        "local-gsd-audit-fix"
+      ]
+    },
+    {
+      "name": "gsd-audit-milestone",
+      "directory": "skills/gsd-audit-milestone",
+      "description": "Audit milestone completion against original intent before archiving",
+      "aliases": [
+        "local-gsd-audit-milestone"
+      ]
+    },
+    {
+      "name": "gsd-audit-uat",
+      "directory": "skills/gsd-audit-uat",
+      "description": "Cross-phase audit of all outstanding UAT and verification items",
+      "aliases": [
+        "local-gsd-audit-uat"
+      ]
+    },
+    {
+      "name": "gsd-autonomous",
+      "directory": "skills/gsd-autonomous",
+      "description": "Run all remaining phases autonomously — discuss→plan→execute per phase",
+      "aliases": [
+        "local-gsd-autonomous"
+      ]
+    },
+    {
+      "name": "gsd-capture",
+      "directory": "skills/gsd-capture",
+      "description": "Capture ideas, tasks, notes, and seeds to their destination",
+      "aliases": [
+        "local-gsd-capture"
+      ]
+    },
+    {
+      "name": "gsd-cleanup",
+      "directory": "skills/gsd-cleanup",
+      "description": "Archive accumulated phase directories from completed milestones",
+      "aliases": [
+        "local-gsd-cleanup"
+      ]
+    },
+    {
+      "name": "gsd-code-review",
+      "directory": "skills/gsd-code-review",
+      "description": "Review source files changed during a phase for bugs, security issues, and code quality problems",
+      "aliases": [
+        "local-gsd-code-review"
+      ]
+    },
+    {
+      "name": "gsd-complete-milestone",
+      "directory": "skills/gsd-complete-milestone",
+      "description": "Archive completed milestone and prepare for next version",
+      "aliases": [
+        "local-gsd-complete-milestone"
+      ]
+    },
+    {
+      "name": "gsd-config",
+      "directory": "skills/gsd-config",
+      "description": "Configure GSD settings — workflow toggles, advanced knobs, integrations, and model profile",
+      "aliases": [
+        "local-gsd-config"
+      ]
+    },
+    {
+      "name": "gsd-debug",
+      "directory": "skills/gsd-debug",
+      "description": "Systematic debugging with persistent state across context resets",
+      "aliases": [
+        "local-gsd-debug"
+      ]
+    },
+    {
+      "name": "gsd-discuss-phase",
+      "directory": "skills/gsd-discuss-phase",
+      "description": "Gather phase context through adaptive questioning before planning.",
+      "aliases": [
+        "local-gsd-discuss-phase"
+      ]
+    },
+    {
+      "name": "gsd-docs-update",
+      "directory": "skills/gsd-docs-update",
+      "description": "Generate or update project documentation verified against the codebase",
+      "aliases": [
+        "local-gsd-docs-update"
+      ]
+    },
+    {
+      "name": "gsd-eval-review",
+      "directory": "skills/gsd-eval-review",
+      "description": "Audit an executed AI phase's evaluation coverage and produce an EVAL-REVIEW.md remediation plan.",
+      "aliases": [
+        "local-gsd-eval-review"
+      ]
+    },
+    {
+      "name": "gsd-execute-phase",
+      "directory": "skills/gsd-execute-phase",
+      "description": "SDD phase execution — execute all plans in a phase with dependency-aware wave parallelization",
+      "aliases": [
+        "local-gsd-execute-phase"
+      ]
+    },
+    {
+      "name": "gsd-explore",
+      "directory": "skills/gsd-explore",
+      "description": "Socratic ideation and idea routing — think through ideas before committing to plans",
+      "aliases": [
+        "local-gsd-explore"
+      ]
+    },
+    {
+      "name": "gsd-extract-learnings",
+      "directory": "skills/gsd-extract-learnings",
+      "description": "Extract decisions, lessons, patterns, and surprises from completed phase artifacts",
+      "aliases": [
+        "local-gsd-extract-learnings"
+      ]
+    },
+    {
+      "name": "gsd-fast",
+      "directory": "skills/gsd-fast",
+      "description": "Execute a trivial task inline — no subagents, no planning overhead",
+      "aliases": [
+        "local-gsd-fast"
+      ]
+    },
+    {
+      "name": "gsd-forensics",
+      "directory": "skills/gsd-forensics",
+      "description": "Post-mortem investigation for failed GSD workflows — diagnoses what went wrong.",
+      "aliases": [
+        "local-gsd-forensics"
+      ]
+    },
+    {
+      "name": "gsd-graphify",
+      "directory": "skills/gsd-graphify",
+      "description": "Build, query, and inspect the project knowledge graph in .planning/graphs/",
+      "aliases": [
+        "local-gsd-graphify"
+      ]
+    },
+    {
+      "name": "gsd-health",
+      "directory": "skills/gsd-health",
+      "description": "Diagnose planning directory health and optionally repair issues",
+      "aliases": [
+        "local-gsd-health"
+      ]
+    },
+    {
+      "name": "gsd-help",
+      "directory": "skills/gsd-help",
+      "description": "Show available GSD commands and usage guide",
+      "aliases": [
+        "local-gsd-help"
+      ]
+    },
+    {
+      "name": "gsd-import",
+      "directory": "skills/gsd-import",
+      "description": "Ingest external plans with conflict detection against project decisions before writing anything.",
+      "aliases": [
+        "local-gsd-import"
+      ]
+    },
+    {
+      "name": "gsd-inbox",
+      "directory": "skills/gsd-inbox",
+      "description": "Triage and review open GitHub issues and PRs against project templates and contribution guidelines.",
+      "aliases": [
+        "local-gsd-inbox"
+      ]
+    },
+    {
+      "name": "gsd-ingest-docs",
+      "directory": "skills/gsd-ingest-docs",
+      "description": "Bootstrap or merge a .planning/ setup from existing ADRs, PRDs, SPECs, and docs in a repo.",
+      "aliases": [
+        "local-gsd-ingest-docs"
+      ]
+    },
+    {
+      "name": "gsd-manager",
+      "directory": "skills/gsd-manager",
+      "description": "Interactive command center for managing multiple phases from one terminal",
+      "aliases": [
+        "local-gsd-manager"
+      ]
+    },
+    {
+      "name": "gsd-map-codebase",
+      "directory": "skills/gsd-map-codebase",
+      "description": "Analyze codebase with parallel mapper agents to produce .planning/codebase/ documents",
+      "aliases": [
+        "local-gsd-map-codebase"
+      ]
+    },
+    {
+      "name": "gsd-milestone-summary",
+      "directory": "skills/gsd-milestone-summary",
+      "description": "Generate a comprehensive project summary from milestone artifacts for team onboarding and review",
+      "aliases": [
+        "local-gsd-milestone-summary"
+      ]
+    },
+    {
+      "name": "gsd-mvp-phase",
+      "directory": "skills/gsd-mvp-phase",
+      "description": "Plan a phase as a vertical MVP slice — user story, SPIDR splitting, then plan-phase",
+      "aliases": [
+        "local-gsd-mvp-phase"
+      ]
+    },
+    {
+      "name": "gsd-new-milestone",
+      "directory": "skills/gsd-new-milestone",
+      "description": "Start a new milestone cycle — update PROJECT.md and route to requirements",
+      "aliases": [
+        "local-gsd-new-milestone"
+      ]
+    },
+    {
+      "name": "gsd-new-project",
+      "directory": "skills/gsd-new-project",
+      "description": "Initialize a new project with deep context gathering and PROJECT.md",
+      "aliases": [
+        "local-gsd-new-project"
+      ]
+    },
+    {
+      "name": "gsd-next",
+      "directory": "skills/gsd-next",
+      "description": "Smart entry — detect project state and route to the right next GSD action.",
+      "aliases": [
+        "local-gsd-next"
+      ]
+    },
+    {
+      "name": "gsd-ns-ideate",
+      "directory": "skills/gsd-ns-ideate",
+      "description": "exploration capture | explore sketch spike spec capture",
+      "aliases": [
+        "local-gsd-ns-ideate"
+      ]
+    },
+    {
+      "name": "gsd-ns-manage",
+      "directory": "skills/gsd-ns-manage",
+      "description": "config workspace | workstreams thread update ship inbox",
+      "aliases": [
+        "local-gsd-ns-manage"
+      ]
+    },
+    {
+      "name": "gsd-ns-project",
+      "directory": "skills/gsd-ns-project",
+      "description": "project lifecycle | milestones audits summary",
+      "aliases": [
+        "local-gsd-ns-project"
+      ]
+    },
+    {
+      "name": "gsd-ns-review",
+      "directory": "skills/gsd-ns-review",
+      "description": "quality gates | code review debug audit security eval ui",
+      "aliases": [
+        "local-gsd-ns-review"
+      ]
+    },
+    {
+      "name": "gsd-ns-workflow",
+      "directory": "skills/gsd-ns-workflow",
+      "description": "workflow | discuss plan execute verify phase progress",
+      "aliases": [
+        "local-gsd-ns-workflow"
+      ]
+    },
+    {
+      "name": "gsd-onboard",
+      "directory": "skills/gsd-onboard",
+      "description": "Guide existing codebase onboarding through mapping, doc ingest, and planning setup",
+      "aliases": [
+        "local-gsd-onboard"
+      ]
+    },
+    {
+      "name": "gsd-pause-work",
+      "directory": "skills/gsd-pause-work",
+      "description": "Create context handoff when pausing work mid-phase",
+      "aliases": [
+        "local-gsd-pause-work"
+      ]
+    },
+    {
+      "name": "gsd-phase",
+      "directory": "skills/gsd-phase",
+      "description": "Multi-phase management — add, insert, remove, or edit phases in ROADMAP.md (roadmap phase CRUD)",
+      "aliases": [
+        "local-gsd-phase"
+      ]
+    },
+    {
+      "name": "gsd-plan-phase",
+      "directory": "skills/gsd-plan-phase",
+      "description": "Create detailed phase plan (PLAN.md) with verification loop",
+      "aliases": [
+        "local-gsd-plan-phase"
+      ]
+    },
+    {
+      "name": "gsd-plan-review-convergence",
+      "directory": "skills/gsd-plan-review-convergence",
+      "description": "Cross-AI plan convergence - replan until review concerns are resolved.",
+      "aliases": [
+        "local-gsd-plan-review-convergence"
+      ]
+    },
+    {
+      "name": "gsd-pr-branch",
+      "directory": "skills/gsd-pr-branch",
+      "description": "Create a clean PR branch by filtering out .planning/ commits — ready for code review",
+      "aliases": [
+        "local-gsd-pr-branch"
+      ]
+    },
+    {
+      "name": "gsd-profile-user",
+      "directory": "skills/gsd-profile-user",
+      "description": "Generate developer behavioral profile and create Claude-discoverable artifacts",
+      "aliases": [
+        "local-gsd-profile-user"
+      ]
+    },
+    {
+      "name": "gsd-progress",
+      "directory": "skills/gsd-progress",
+      "description": "Check progress, advance workflow, or dispatch freeform intent — the unified GSD situational command",
+      "aliases": [
+        "local-gsd-progress"
+      ]
+    },
+    {
+      "name": "gsd-quick",
+      "directory": "skills/gsd-quick",
+      "description": "Execute a quick task with GSD guarantees (atomic commits, state tracking) but skip optional agents",
+      "aliases": [
+        "local-gsd-quick"
+      ]
+    },
+    {
+      "name": "gsd-quick-batch",
+      "directory": "skills/gsd-quick-batch",
+      "description": "Batch several `$gsd-quick`-shaped tasks together — planned, dispatched, and merged as one run",
+      "aliases": [
+        "local-gsd-quick-batch"
+      ]
+    },
+    {
+      "name": "gsd-resume-work",
+      "directory": "skills/gsd-resume-work",
+      "description": "Resume work from previous session with full context restoration",
+      "aliases": [
+        "local-gsd-resume-work"
+      ]
+    },
+    {
+      "name": "gsd-review",
+      "directory": "skills/gsd-review",
+      "description": "Request cross-AI peer review of phase plans from external AI CLIs",
+      "aliases": [
+        "local-gsd-review"
+      ]
+    },
+    {
+      "name": "gsd-review-backlog",
+      "directory": "skills/gsd-review-backlog",
+      "description": "Review and promote backlog items to active milestone",
+      "aliases": [
+        "local-gsd-review-backlog"
+      ]
+    },
+    {
+      "name": "gsd-secure-phase",
+      "directory": "skills/gsd-secure-phase",
+      "description": "Retroactively verify threat mitigations for a completed phase",
+      "aliases": [
+        "local-gsd-secure-phase"
+      ]
+    },
+    {
+      "name": "gsd-settings",
+      "directory": "skills/gsd-settings",
+      "description": "Configure GSD workflow toggles and model profile",
+      "aliases": [
+        "local-gsd-settings"
+      ]
+    },
+    {
+      "name": "gsd-ship",
+      "directory": "skills/gsd-ship",
+      "description": "Create PR, run review, and prepare for merge after verification passes",
+      "aliases": [
+        "local-gsd-ship"
+      ]
+    },
+    {
+      "name": "gsd-sketch",
+      "directory": "skills/gsd-sketch",
+      "description": "Sketch UI/design ideas with throwaway HTML mockups, or propose what to sketch next (frontier mode)",
+      "aliases": [
+        "local-gsd-sketch"
+      ]
+    },
+    {
+      "name": "gsd-spec-phase",
+      "directory": "skills/gsd-spec-phase",
+      "description": "Clarify WHAT a phase delivers with ambiguity scoring; produces a SPEC.md before discuss-phase.",
+      "aliases": [
+        "local-gsd-spec-phase"
+      ]
+    },
+    {
+      "name": "gsd-spike",
+      "directory": "skills/gsd-spike",
+      "description": "Spike an idea through experiential exploration, or propose what to spike next (frontier mode)",
+      "aliases": [
+        "local-gsd-spike"
+      ]
+    },
+    {
+      "name": "gsd-stats",
+      "directory": "skills/gsd-stats",
+      "description": "Display project statistics — phases, plans, requirements, git metrics, and timeline",
+      "aliases": [
+        "local-gsd-stats"
+      ]
+    },
+    {
+      "name": "gsd-surface",
+      "directory": "skills/gsd-surface",
+      "description": "Toggle which skills are surfaced — apply a profile, list, or disable a cluster without reinstall",
+      "aliases": [
+        "local-gsd-surface"
+      ]
+    },
+    {
+      "name": "gsd-thread",
+      "directory": "skills/gsd-thread",
+      "description": "Manage persistent context threads for cross-session work",
+      "aliases": [
+        "local-gsd-thread"
+      ]
+    },
+    {
+      "name": "gsd-ui-phase",
+      "directory": "skills/gsd-ui-phase",
+      "description": "Generate UI design contract (UI-SPEC.md) for frontend phases",
+      "aliases": [
+        "local-gsd-ui-phase"
+      ]
+    },
+    {
+      "name": "gsd-ui-review",
+      "directory": "skills/gsd-ui-review",
+      "description": "Retroactive 6-pillar visual audit of implemented frontend code",
+      "aliases": [
+        "local-gsd-ui-review"
+      ]
+    },
+    {
+      "name": "gsd-ultraplan-phase",
+      "directory": "skills/gsd-ultraplan-phase",
+      "description": "[BETA] Offload plan phase to Claude Code's ultraplan cloud; review in browser and import back.",
+      "aliases": [
+        "local-gsd-ultraplan-phase"
+      ]
+    },
+    {
+      "name": "gsd-undo",
+      "directory": "skills/gsd-undo",
+      "description": "Safe git revert. Roll back phase or plan commits using the phase manifest with dependency checks.",
+      "aliases": [
+        "local-gsd-undo"
+      ]
+    },
+    {
+      "name": "gsd-update",
+      "directory": "skills/gsd-update",
+      "description": "Update GSD to latest version with changelog display",
+      "aliases": [
+        "local-gsd-update"
+      ]
+    },
+    {
+      "name": "gsd-validate-phase",
+      "directory": "skills/gsd-validate-phase",
+      "description": "Retroactively audit and fill Nyquist validation gaps for a completed phase",
+      "aliases": [
+        "local-gsd-validate-phase"
+      ]
+    },
+    {
+      "name": "gsd-verify-work",
+      "directory": "skills/gsd-verify-work",
+      "description": "Validate built features through conversational UAT",
+      "aliases": [
+        "local-gsd-verify-work"
+      ]
+    },
+    {
+      "name": "gsd-workspace",
+      "directory": "skills/gsd-workspace",
+      "description": "Manage GSD workspaces — create, list, or remove isolated workspace environments",
+      "aliases": [
+        "local-gsd-workspace"
+      ]
+    },
+    {
+      "name": "gsd-workstreams",
+      "directory": "skills/gsd-workstreams",
+      "description": "Manage parallel workstreams — list, create, switch, status, progress, complete, and resume",
+      "aliases": [
+        "local-gsd-workstreams"
+      ]
+    },
+    {
+      "name": "gtex-database",
+      "directory": "skills/gtex-database",
+      "description": "Use when you want to retrieve quantitative RNA expression data and variant eQTL information from the GTEx (Genotype-Tissue Expression) Project across 54 non-diseased tissue sites.",
+      "aliases": [
+        "genomics-gtex-database",
+        "gtex_database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/gtex_cli.py"
+      ]
     },
     {
       "name": "guardian",
@@ -4891,6 +6746,19 @@
       "name": "html-to-image-automation",
       "directory": "skills/html-to-image-automation",
       "description": "Automate Html To Image tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "human-protein-atlas-database",
+      "directory": "skills/human-protein-atlas-database",
+      "description": "Use when you want to retrieve semi-quantitative protein expression and spatial localisation data from the Human Protein Atlas (HPA).",
+      "aliases": [
+        "human_protein_atlas_database",
+        "structural-biology-human-protein-atlas-database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/hpa_cli.py"
+      ]
     },
     {
       "name": "humanitix-automation",
@@ -5487,6 +7355,14 @@
       "description": "Automate Insighto AI tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "inspect-in-devtools",
+      "directory": "skills/inspect-in-devtools",
+      "description": "Use this skill to connect to the Chrome DevTools UI for interactive debugging, UI/UX review, Q&A, showing elements/network requests/panels to the user, inspecting the user's current DevTools selection, and addressing or watching for DevTools UI comment threads.",
+      "aliases": [
+        "chrome-devtools-plugin-inspect-in-devtools"
+      ]
+    },
+    {
       "name": "inspired-product",
       "directory": "skills/inspired-product",
       "description": "Build empowered product teams using discovery and delivery dual-track. Use when the user mentions \"product discovery\", \"empowered teams\", \"feature factory\", \"product roadmap\", \"opportunity assessment\", or \"product vision\". Covers product discovery techniques, team structure, and continuous value delivery. For customer interviews, see mom-test. For ongoing discovery systems, see continuous-discovery."
@@ -5571,6 +7447,19 @@
       "has_scripts": true,
       "scripts": [
         "scripts/fetch_skills.py"
+      ]
+    },
+    {
+      "name": "interpro-database",
+      "directory": "skills/interpro-database",
+      "description": "Identify domains, families, and sites in proteins; find all proteins in a family or sharing a domain; explore species distribution for a domain; annotate genomes with protein families and GO terms. InterPro combines 14 databases (e.g., Pfam, CDD) into one searchable resource. InterPro-N significantly expands annotation and sequence coverage with deep learning. Includes domain architecture (IDA) search.",
+      "aliases": [
+        "interpro_database",
+        "structural-biology-interpro-database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/interpro_client.py"
       ]
     },
     {
@@ -5672,6 +7561,19 @@
       "description": "Iterate on a PR until CI passes. Use when you need to fix CI failures, address review feedback, or continuously push fixes until all checks are green. Automates the feedback-fix-push-wait cycle."
     },
     {
+      "name": "jaspar-database",
+      "directory": "skills/jaspar-database",
+      "description": "Query the JASPAR database for Transcription Factor (TF) binding profiles. Use when retrieving Position Frequency Matrices (PFMs) or Position Weight Matrices (PWMs) for specific TFs, resolving gene symbols to JASPAR Matrix IDs, or getting TF metadata. Supports multiple output formats (MEME, TRANSFAC, PFM, JASPAR, YAML).",
+      "aliases": [
+        "genomics-jaspar-database",
+        "jaspar_database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/jaspar_api.py"
+      ]
+    },
+    {
       "name": "jigsawstack-automation",
       "directory": "skills/jigsawstack-automation",
       "description": "Automate Jigsawstack tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -5713,6 +7615,14 @@
       "name": "junglescout-automation",
       "directory": "skills/junglescout-automation",
       "description": "Automate Junglescout tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "k2",
+      "directory": "skills/k2",
+      "description": "Build and troubleshoot Cloudflare K2 or K2 Streams durable logs. Use for stream setup, producing from Workers or HTTP, configuring retention and inputs, and consuming through subscriptions.",
+      "aliases": [
+        "cloudflare-k2"
+      ]
     },
     {
       "name": "kadoa-automation",
@@ -6042,6 +7952,48 @@
       "description": "Automate Listennotes tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "literature-search-arxiv",
+      "directory": "skills/literature-search-arxiv",
+      "description": "Search for scientific papers, preprints, and publications on arXiv. Extract metadata, abstracts, and download full-text PDFs or HTML versions of papers. Use when the user asks to find research papers, literature, or specific arXiv IDs.",
+      "aliases": [
+        "literature_search_arxiv",
+        "scientific-literature-literature-search-arxiv"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/download_paper.py",
+        "scripts/download_paper_source.py",
+        "scripts/search_arxiv.py"
+      ]
+    },
+    {
+      "name": "literature-search-biorxiv",
+      "directory": "skills/literature-search-biorxiv",
+      "description": "Browse and filter life sciences, biology, and medical preprints from bioRxiv and medRxiv. Supports fetching paper metadata by DOI, and browsing by date range with category and keyword filters. Keyword filtering is local, so date ranges MUST be narrow (1-4 weeks) with a category to prevent timeouts.",
+      "aliases": [
+        "literature_search_biorxiv",
+        "scientific-literature-literature-search-biorxiv"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/search_by_dates.py",
+        "scripts/search_by_doi.py"
+      ]
+    },
+    {
+      "name": "literature-search-europepmc",
+      "directory": "skills/literature-search-europepmc",
+      "description": "Search Europe PMC for scientific literature and download open-access full texts and PDFs. Retrieve full-text XML/plain text by PMCID, get citation lists and bibliography.",
+      "aliases": [
+        "literature_search_europepmc",
+        "scientific-literature-literature-search-europepmc"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/europepmc_api.py"
+      ]
+    },
+    {
       "name": "live-artifact",
       "directory": "skills/live-artifact",
       "description": "Create refreshable, auditable Open Design artifacts backed by connector or local data. Trigger when the user asks for live dashboards, refreshable reports, synced views, or reusable data-backed artifacts."
@@ -6070,6 +8022,36 @@
       "name": "ln-020-codegraph",
       "directory": "skills/ln-020-codegraph",
       "description": "Builds and queries code knowledge graph for dependency analysis, references, implementations, and architecture overview. Use when starting work on unfamiliar codebase or before refactoring."
+    },
+    {
+      "name": "local-printing-press",
+      "directory": "skills/local-printing-press",
+      "description": "Set up a new integration, connector, or CLI binding for any API. Wrap or generate a ship-ready Go CLI from an OpenAPI, HAR, or Postman spec via the lean research -> generate -> build -> shipcheck loop. Use when the user says build a CLI, wrap this API, set up a new integration, add a connector, integrate with a service, or names an API by domain."
+    },
+    {
+      "name": "local-printing-press-import",
+      "directory": "skills/local-printing-press-import",
+      "description": "Bring a published CLI from the public library into the internal library so it's identical to a freshly-generated copy — module path reverted, manuscripts placed alongside, ready for /printing-press-polish or /printing-press-emboss. Use when the public library has a CLI you don't have locally, or to recover from a broken/lost internal copy. Trigger phrases: \"import the CLI\", \"bring it into my library\", \"fetch from public library\", \"I don't have it locally yet\"."
+    },
+    {
+      "name": "local-printing-press-output-review",
+      "directory": "skills/local-printing-press-output-review",
+      "description": "Internal sub-skill: agentic review of a printed CLI's sampled command output for plausibility issues that rule-based checks can't encode (substring-match relevance, format bugs, silent source drops, ranking failures). Invoked via the Skill tool by the main printing-press skill at Phase 4.85 and printing-press-polish SKILL.md during the diagnostic loop. Not for direct user invocation — its actionable wrappers are /printing-press and /printing-press-polish."
+    },
+    {
+      "name": "local-printing-press-polish",
+      "directory": "skills/local-printing-press-polish",
+      "description": "Polish a generated CLI to pass verification and become publish-ready. Runs diagnostics (dogfood, verify, scorecard, go vet, gosec), automatically fixes all issues (verify failures, static-analysis findings, dead code, descriptions, README, MCP tool quality), reports the before/after delta, and offers to publish. Use after any /printing-press run, or on any CLI in $PRESS_LIBRARY/. Trigger phrases: \"polish\", \"improve the CLI\", \"fix verify\", \"make it publish-ready\", \"clean up the CLI\", \"get this ready to ship\"."
+    },
+    {
+      "name": "local-printing-press-publish",
+      "directory": "skills/local-printing-press-publish",
+      "description": "Publish a generated CLI to the printing-press-library repo"
+    },
+    {
+      "name": "local-printing-press-score",
+      "directory": "skills/local-printing-press-score",
+      "description": "Score a generated CLI against the Steinberger bar, compare two CLIs side-by-side"
     },
     {
       "name": "lodgify-automation",
@@ -6180,6 +8162,40 @@
       "description": "Automate Maintainx tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "managed-mlflow-cli",
+      "directory": "skills/managed-mlflow-cli",
+      "description": "CLI workflow for Google Cloud Managed Service for MLflow REST APIs (since there is no gcloud mlflow command group). Manages Managed MLflow namespaces, model registries, locations, and long-running operations, and inspects or governs experiments, runs, metric history, artifacts, registered models, model versions, tags, and aliases (such as @champion) via the bundled scripts/mlflow_api.py tool. Use when listing, creating, updating, or deleting Managed MLflow namespaces or registries, polling operations, searching experiments/runs/models, or resolving/setting model aliases from the CLI. Do NOT use for setting up local .venv/Jupyter notebooks (use the managed-mlflow-notebook skill), training-loop metric/model logging (use the google-cloud-managed-mlflow Python SDK), or open-source/Databricks MLflow.",
+      "aliases": [
+        "data-agent-kit-plugin-managed-mlflow-cli"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/mlflow_api.py"
+      ]
+    },
+    {
+      "name": "managed-mlflow-notebook",
+      "directory": "skills/managed-mlflow-notebook",
+      "description": "Sets up a local Python virtual environment (.venv) and Jupyter kernel for Google Cloud Managed MLflow notebooks. For a fresh folder, constructs Managed MLflow tracking and registry URIs from user-supplied project, location, namespace, and registry values and scaffolds a local Python notebook (basic), a minimal Managed Spark Connect notebook (spark-connect), or an end-to-end Spark XGBoost starter (spark-xgboost-demo) through the google-cloud-managed-mlflow plugin; for a folder that already has an MLflow notebook, sets up the environment for that notebook without generating a new one. Also supports creating a new Managed MLflow namespace or model registry via the REST API when requested. Use when creating, scaffolding, or running a Managed MLflow notebook, creating a Managed MLflow namespace or registry, when setting up or fixing its .venv or kernel, or when %pip fails with \"No module named pip\". Do NOT use for open-source MLflow servers, Databricks MLflow, or MLflow server-side implementation changes.",
+      "aliases": [
+        "data-agent-kit-plugin-managed-mlflow-notebook"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/inspect_folder.py",
+        "scripts/new_notebook.py",
+        "scripts/setup_venv.sh"
+      ]
+    },
+    {
+      "name": "managing-python-dependencies",
+      "directory": "skills/managing-python-dependencies",
+      "description": "Ensures proper Python dependency management, avoiding global `pip install` and adhering to project-specific tooling. Use this skill if any of the following are true: 1. Attempting to run `pip install {package_name}`. 2. Python packages or dependencies need to be added or modified. 3. Initiating a new Python project. 4. Installing missing packages inside a notebook or Python project. 5. Generating Python code that includes `import` statements for third-party libraries. 6. Before executing Python scripts via the terminal to ensure the correct virtual environment is active.",
+      "aliases": [
+        "data-agent-kit-plugin-managing-python-dependencies"
+      ]
+    },
+    {
       "name": "manim",
       "directory": "skills/manim",
       "description": "Comprehensive guide for Manim Community - Python framework for creating mathematical animations and educational videos with programmatic control"
@@ -6190,6 +8206,34 @@
       "description": "Automate ManyChat tasks via Rube MCP (Composio): chatbot flows, subscribers, broadcasts, and messenger automation. Always search tools first for current schemas.",
       "aliases": [
         "many_chat-automation"
+      ]
+    },
+    {
+      "name": "map-ncbi-taxonomy",
+      "directory": "skills/map-ncbi-taxonomy",
+      "description": "Use when you need to map a free text species name to a clear scientific term (NCBI taxonomy id).",
+      "aliases": [
+        "map_ncbi_taxonomy",
+        "scientific-literature-map-ncbi-taxonomy"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/fetch_ontology.py",
+        "scripts/filter_ontology.py"
+      ]
+    },
+    {
+      "name": "map-uberon",
+      "directory": "skills/map-uberon",
+      "description": "Use when you need to map a free text anatomical location or cell type to a clear scientific term.",
+      "aliases": [
+        "map_uberon",
+        "scientific-literature-map-uberon"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/fetch_ontology.py",
+        "scripts/filter_ontology.py"
       ]
     },
     {
@@ -6291,6 +8335,14 @@
       "name": "membervault-automation",
       "directory": "skills/membervault-automation",
       "description": "Automate Membervault tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "memory-leak-debugging",
+      "directory": "skills/memory-leak-debugging",
+      "description": "Diagnoses and resolves memory leaks in JavaScript/Node.js applications. Use when a user reports high memory usage, OOM errors, or wants to capture, compare, or inspect heap snapshots with Chrome DevTools MCP memory tools.",
+      "aliases": [
+        "chrome-devtools-plugin-memory-leak-debugging"
+      ]
     },
     {
       "name": "memory-retrieval-learning",
@@ -6399,6 +8451,14 @@
       ]
     },
     {
+      "name": "ml-best-practices",
+      "directory": "skills/ml-best-practices",
+      "description": "CRITICAL RULE: You MUST use this skill whenever the task involves any machine learning tasks or data analysis. Use this skill if the user's prompt or requirements mention any of the following: * Clustering * Classification * Regression * Time series forecasting * Statistical testing * Model comparison * ML * Data analysis SQL/BigQuery ML HANDOFF: If the user requires a SQL solution, use this skill to dictate the ANALYSIS STEPS (e.g., markdown analysis cells, visualization logic), but defer to `bigquery` for all SQL syntax.",
+      "aliases": [
+        "data-agent-kit-plugin-ml-best-practices"
+      ]
+    },
+    {
       "name": "mobile-app",
       "directory": "skills/mobile-app",
       "description": "A mobile-app screen rendered inside a pixel-accurate iPhone 15 Pro frame on the page. Built by copying the seed `assets/template.html` and pasting one screen archetype from `references/layouts.md`. Use when the brief asks for \"mobile app\", \"iOS app\", \"Android app\", \"phone screen\", or \"app UI\"."
@@ -6431,6 +8491,14 @@
       "name": "modelry-automation",
       "directory": "skills/modelry-automation",
       "description": "Automate Modelry tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "modern-web-guidance",
+      "directory": "skills/modern-web-guidance",
+      "description": "Search tool for modern web development best practices. MANDATORY: Execute FIRST for all HTML/CSS and clientside JS tasks. Do NOT skip — web APIs evolve rapidly and training weights contain obsolete patterns. Trigger immediately for: modals/dialogs/popovers, tables, dark mode, anchor positioning, container queries, view transitions, scroll-driven animations, parallax/reveals, forms, validation, autofill, accessibility, custom selects, scrollbars, CWV (LCP, INP, CLS), content-visibility, fetch priority, image optimization, security, passkeys, HTML sanitization, web components, dates/timezones, built-in AI, WebAssembly, standard HTML/CSS/DOM in frameworks, etc. DO NOT trigger for: backend (SQL, ORMs, API routes), infra/scripts (CI/CD, Docker, Actions, Python/Go, Git), or tooling/trivial (Vite, tsconfig, ESLint, tests, copy/renames, 3P docs), etc.",
+      "aliases": [
+        "modern-web-guidance-plugin-modern-web-guidance"
+      ]
     },
     {
       "name": "mom-test",
@@ -6710,6 +8778,14 @@
       "description": "Automate Nextdns tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "nextjs-on-cloudflare",
+      "directory": "skills/nextjs-on-cloudflare",
+      "description": "Build, migrate, and deploy Next.js apps on Cloudflare Workers with vinext. Use when starting a Next.js project on Cloudflare, moving an existing app to Workers, choosing between vinext and OpenNext, or setting up vinext for Workers. For setup, migration, or deployment, install vinext's upstream skills with `npx skills add cloudflare/vinext` if missing, then read and follow the applicable skill and docs.",
+      "aliases": [
+        "cloudflare-nextjs-on-cloudflare"
+      ]
+    },
+    {
       "name": "nextjs-turbopack",
       "directory": "skills/nextjs-turbopack",
       "description": "Next.js 16+ and Turbopack — incremental bundling, FS caching, dev speed, and when to use Turbopack vs webpack."
@@ -6757,9 +8833,25 @@
       ]
     },
     {
+      "name": "nlm-skill",
+      "directory": "skills/nlm-skill",
+      "description": "Expert guide for the Gemini Notebook (formerly Google NotebookLM) CLI (`nlm`) and MCP server - interfaces for Gemini Notebook. Use this skill when users want to interact with Gemini Notebook programmatically, including: creating/managing notebooks, checking plan usage and quota windows, adding sources (URLs, YouTube, text, Google Drive), generating content (podcasts, reports, interactive reports, quizzes, flashcards, mind maps, slides, infographics, videos, data tables), conducting research, chatting with sources, or automating Gemini Notebook workflows. Triggers on mentions of \"nlm\", \"notebooklm\", \"Gemini Notebook\", \"plan usage\", \"quota\", \"podcast generation\", \"audio overview\", \"interactive report\", \"lesson report\", \"refactor document\", \"critique draft\", or any Gemini Notebook-related automation task.",
+      "aliases": [
+        "local-nlm-skill"
+      ]
+    },
+    {
       "name": "nocrm-io-automation",
       "directory": "skills/nocrm-io-automation",
       "description": "Automate Nocrm IO tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "notebook-guidance",
+      "directory": "skills/notebook-guidance",
+      "description": "Guides creating, editing, inspecting, and executing Jupyter notebooks (.ipynb) for data analysis, exploration, visualization, BigQuery (%%bqsql and BigFrames), and machine learning workflows. Use when: 1. A data analysis, exploration, visualization, or insights request requires multiple steps, queries, or charts. 2. The user explicitly requests a Jupyter notebook (.ipynb). 3. Creating, editing, inspecting, or executing cells in a Jupyter notebook. 4. Querying BigQuery from within a notebook using %%bqsql magics and BigFrames. Do NOT use for single-value lookups (e.g., row count or table last-updated check), schema-only lookups, or standalone .py/.sql scripts.",
+      "aliases": [
+        "data-agent-kit-plugin-notebook-guidance"
+      ]
     },
     {
       "name": "notebooklm-mcp-cli",
@@ -6920,6 +9012,19 @@
       "description": "Design-grade color processing suite — generate harmonious palettes from any seed color, check WCAG 2.1 AA/AAA contrast accessibility, convert between hex/RGB/HSL/HSV/CMYK, simulate 8 color blindness types, and extract dominant colors from images. Use when: (1) user says ''generate a color palette'' or ''give me a color scheme for my website'', (2) user asks ''check contrast'' or ''is this readable'' or ''WCAG accessibility'', (3) user needs to ''convert hex to RGB'' or ''what is #FF5733 in HSL'', (4) user wants to ''simulate color blindness'' or ''how do colorblind users see this'', (5) user requests ''extract colors from image'' or ''pull brand colors from this logo''. 6 harmony algorithms, 140 CSS named colors, k-means clustering. Zero install, sub-100ms on Cloudflare Workers. Free + Pro $9/mo."
     },
     {
+      "name": "openfda-database",
+      "directory": "skills/openfda-database",
+      "description": "Query, search, and download data from the openFDA API for drugs, devices, foods, tobacco, cosmetics, animal and veterinary products, substances, and transparency data. Use for FDA adverse events, recalls, labeling, approvals, shortages, 510(k) clearances, NDC lookups, and any FDA safety or regulatory data query across all 28 API endpoints.",
+      "aliases": [
+        "openfda_database",
+        "scientific-literature-openfda-database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/openfda_query.py"
+      ]
+    },
+    {
       "name": "opengraph-io-automation",
       "directory": "skills/opengraph-io-automation",
       "description": "Automate Opengraph IO tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -6933,6 +9038,19 @@
       "name": "openrouter-automation",
       "directory": "skills/openrouter-automation",
       "description": "Automate Openrouter tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "opentargets-database",
+      "directory": "skills/opentargets-database",
+      "description": "Query Open Targets Platform for target-disease associations, drug target discovery, tractability/safety data, genetics/omics evidence, known drugs, for therapeutic target identification.",
+      "aliases": [
+        "genomics-opentargets-database",
+        "opentargets_database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/query_opentargets.py"
+      ]
     },
     {
       "name": "openui",
@@ -7006,6 +9124,39 @@
       ]
     },
     {
+      "name": "paper-finder",
+      "directory": "skills/paper-finder",
+      "description": "Use when downloading academic papers / literature (as pdfs, xmls, tex, txt, figures, or supplements). Do NOT use for paper search or querying paper metadata without downloading.",
+      "aliases": [
+        "paper_finder",
+        "scientific-literature-paper-finder"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/arxiv.py",
+        "scripts/common.py",
+        "scripts/get_papers.py",
+        "scripts/openalex.py",
+        "scripts/paper.py",
+        "scripts/pmc.py",
+        "scripts/publisher.py"
+      ]
+    },
+    {
+      "name": "paper-processing",
+      "directory": "skills/paper-processing",
+      "description": "Use when decomposing downloaded academic paper directories, PDFs, or supplementary files (.xlsx, .xls, .csv, .tsv, .docx, .doc, .zip) into structured text segments, high-resolution figure images, tabular schemas, and bounding-box coordinates for provenance tracking and sidecar highlighting. Do NOT use for searching literature databases or downloading papers from external URLs.",
+      "aliases": [
+        "paper_processing",
+        "scientific-literature-paper-processing"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/file_parsers.py",
+        "scripts/process_paper.py"
+      ]
+    },
+    {
       "name": "paradym-automation",
       "directory": "skills/paradym-automation",
       "description": "Automate Paradym tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -7049,6 +9200,22 @@
       "name": "payhip-automation",
       "directory": "skills/payhip-automation",
       "description": "Automate Payhip tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "pdb-database",
+      "directory": "skills/pdb-database",
+      "description": "Use when you want to search for or download experimentally-determined 3D structures for biomolecules (proteins, nucleic acids, bound ligands). Supports searching by sequence similarity, structure similarity, chemical and other attributes. Also use to get metadata about biomolecular structure experiments.",
+      "aliases": [
+        "pdb_database",
+        "structural-biology-pdb-database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/download_coordinate_files.py",
+        "scripts/fetch_pdb_metadata.py",
+        "scripts/fetch_schema.py",
+        "scripts/search_pdb.py"
+      ]
     },
     {
       "name": "pdf",
@@ -7409,6 +9576,14 @@
       "description": "Set up a new integration, connector, or CLI binding for any API. Wrap or generate a ship-ready Go CLI from an OpenAPI, HAR, or Postman spec via the lean research -> generate -> build -> shipcheck loop. Use when the user says build a CLI, wrap this API, set up a new integration, add a connector, integrate with a service, or names an API by domain."
     },
     {
+      "name": "printing-press-amend",
+      "directory": "skills/printing-press-amend",
+      "description": "Amend a published CLI from one of two input sources: (1) dogfood mode mines the active Claude Code session transcript for friction (missing flags, hand- rolled API payloads, silent-null returns); (2) direct-input mode accepts user-supplied asks (rename a command, add commands or feeds, fix a named bug, optionally sniff the source site for new endpoints). Confirms scope with the user, plans + executes the fix autonomously, scrubs PII, and opens a PR against mvanhorn/printing-press-library. Two user-in-loop checkpoints: scope after capture, PR draft before open. Trigger phrases: \"amend the CLI\", \"submit a patch\", \"fix what I just dogfooded\", \"open a PR for this CLI\", \"patch this CLI\", \"add features to my CLI\", \"rename this command\", \"add these feeds to <cli>\", \"sniff for new APIs in <cli>\", \"amend with these ideas\", \"use printing-press-amend\", \"run printing-press-amend\".",
+      "aliases": [
+        "local-printing-press-amend"
+      ]
+    },
+    {
       "name": "printing-press-catalog",
       "directory": "skills/printing-press-catalog",
       "description": "Browse and install pre-built Go CLIs for popular APIs from the catalog"
@@ -7425,6 +9600,14 @@
       "name": "printing-press-import",
       "directory": "skills/printing-press-import",
       "description": "Bring a published CLI from the public library into the internal library so it's identical to a freshly-generated copy — module path reverted, manuscripts placed alongside, ready for /printing-press-polish or /printing-press-emboss. Use when the public library has a CLI you don't have locally, or to recover from a broken/lost internal copy. Trigger phrases: \"import the CLI\", \"bring it into my library\", \"fetch from public library\", \"I don't have it locally yet\"."
+    },
+    {
+      "name": "printing-press-library",
+      "directory": "skills/printing-press-library",
+      "description": "Use when looking for a CLI, API wrapper, scraper, data-source tool, automation tool, or focused agent skill for a task; searches the Printing Press Library and installs matching tools.",
+      "aliases": [
+        "local-printing-press-library"
+      ]
     },
     {
       "name": "printing-press-output-review",
@@ -7623,6 +9806,19 @@
       "description": "Automate Proxiedmail tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "pubchem-database",
+      "directory": "skills/pubchem-database",
+      "description": "Query PubChem, search by name/CID/SMILES, retrieve properties, similarity/substructure searches, bioactivity, for cheminformatics. Use when a user asks about a specific chemical, drug, or molecule.",
+      "aliases": [
+        "chemistry-pubchem-database",
+        "pubchem_database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/pubchem_api.py"
+      ]
+    },
+    {
       "name": "public-param-golden",
       "directory": "skills/public-param-golden",
       "description": "Printing Press CLI for Public Param Golden. Public parameter name golden fixture",
@@ -7653,6 +9849,14 @@
       "name": "pushover-automation",
       "directory": "skills/pushover-automation",
       "description": "Automate Pushover tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "pymol",
+      "directory": "skills/pymol",
+      "description": "Visualize, analyze, and render protein and molecular structures using PyMOL. Use when the user wants to create images of protein structures, perform structural alignments or superposition, measure distances or contacts, highlight binding sites or active site residues, color by B-factor/pLDDT, or analyze protein-ligand interactions. Do not use for docking, molecular dynamics, or sequence-only analysis.",
+      "aliases": [
+        "structural-biology-pymol"
+      ]
     },
     {
       "name": "python-design-patterns",
@@ -7718,6 +9922,19 @@
       "description": "Find and reduce code duplication, clean up redundant code, detect code clones, reduce codebase size, DRY violations, copy-paste detection. Use when the user asks about duplicate code, code cleanup, reducing code size, DRY principles, or finding copy-pasted code."
     },
     {
+      "name": "quickgo-database",
+      "directory": "skills/quickgo-database",
+      "description": "Query the QuickGO and Evidence & Conclusion Ontology (ECO) REST API. Use this when you need to map genes to biological processes, molecular functions, or cellular components, find genes associated with a specific pathway/GO term, or explore the Gene Ontology hierarchy. Do not use for querying drug targets (use OpenTargets) or mechanistic signaling pathway diagrams (use KEGG).",
+      "aliases": [
+        "genomics-quickgo-database",
+        "quickgo_database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/quickgo_tool.py"
+      ]
+    },
+    {
       "name": "quill",
       "directory": "skills/quill",
       "description": "Adds JSDoc/TSDoc, updates README, replaces any types with proper definitions, and adds comments to complex logic. Use when documentation is lacking, code intent is unclear, or type definitions need improvement."
@@ -7771,6 +9988,24 @@
       "description": "Automate Ravenseotools tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "rdkit-general",
+      "directory": "skills/rdkit-general",
+      "description": "Generates 2D chemical structure depictions (PNG/SVG), interactive HTML compound grids, standalone chemical applications/visualizers, and ChemDraw (.cdxml/.cdx) documents using ACS 1996 publication styling; validates IUPAC/stereochemical nomenclature and provides shared RDKit version compatibility helpers.",
+      "aliases": [
+        "chemistry-rdkit-general",
+        "rdkit_general"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/chemdraw_cdxml.py",
+        "scripts/compat.py",
+        "scripts/draw_molecules.py",
+        "scripts/interactive_grid_viewer.py",
+        "scripts/skill_paths.py",
+        "scripts/verify_chemical_nomenclature.py"
+      ]
+    },
+    {
       "name": "re-amaze-automation",
       "directory": "skills/re-amaze-automation",
       "description": "Automate Re Amaze tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -7779,6 +10014,19 @@
       "name": "react-patterns",
       "directory": "skills/react-patterns",
       "description": "React 19 performance patterns and composition architecture for Vite + Cloudflare projects. 50+ rules ranked by impact — eliminating waterfalls, bundle optimisation, re-render prevention, composition over boolean props, server/client boundaries, and React 19 APIs. Use when writing, reviewing, or refactoring React components. Triggers: ''react patterns'', ''react review'', ''react performance'', ''optimise components'', ''react best practices'', ''composition patterns'', ''why is it slow'', ''reduce re-renders'', ''fix waterfall''."
+    },
+    {
+      "name": "reactome-database",
+      "directory": "skills/reactome-database",
+      "description": "Query the Reactome database (Analysis and Content Services). Use when the user asks about pathway analysis, gene list enrichment, retrieving results by token, finding unmapped or not-found identifiers, mapping identifiers, reaction participants (inputs, outputs), pathway hierarchy (including top-level pathways), diagram export, cross-reference mapping, or searching the knowledgebase.",
+      "aliases": [
+        "reactome_database",
+        "structural-biology-reactome-database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/reactome_analysis.py"
+      ]
     },
     {
       "name": "realm",
@@ -8147,6 +10395,30 @@
       "description": "Automate Salesmate tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "sandbox-migrate-to-next",
+      "directory": "skills/sandbox-migrate-to-next",
+      "description": "Migrate Cloudflare Sandbox apps from stable @cloudflare/sandbox to @cloudflare/sandbox@next (SDK 1.0 preview). Use sandbox-next for apps already on the preview.",
+      "aliases": [
+        "cloudflare-sandbox-migrate-to-next"
+      ]
+    },
+    {
+      "name": "sandbox-next",
+      "directory": "skills/sandbox-next",
+      "description": "Build or maintain Cloudflare Sandbox apps on @cloudflare/sandbox@next (SDK 1.0 preview). Use sandbox-migrate-to-next when porting a stable app.",
+      "aliases": [
+        "cloudflare-sandbox-next"
+      ]
+    },
+    {
+      "name": "sandbox-stable",
+      "directory": "skills/sandbox-stable",
+      "description": "Build or maintain Cloudflare Sandbox apps on the stable @cloudflare/sandbox package. Use sandbox-next for preview apps and sandbox-migrate-to-next for stable-to-preview migrations.",
+      "aliases": [
+        "cloudflare-sandbox-stable"
+      ]
+    },
+    {
       "name": "sap-successfactors-automation",
       "directory": "skills/sap-successfactors-automation",
       "description": "Automate SAP SuccessFactors tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -8187,6 +10459,23 @@
       "description": "Database schema design, migration creation, and ER diagram design. Acts as a data modeling expert responsible for normalization, index design, and relationship definitions. Used when database schema design is required."
     },
     {
+      "name": "schema-mapping",
+      "directory": "skills/schema-mapping",
+      "description": "Guides the process of analyzing, mapping, and documenting transformations between source and target schemas for any database, data warehouse, or data platform. Focuses exclusively on creating a high-fidelity mapping plan (Mapping Manifesto). Use when initiating an ETL, ELT, or data integration task with schema mapping specification for multiple tables (i.e. more than 3 tables) before writing code. Do NOT use this skill for basic SQL generation without mapping requirements, or when the user already has a complete mapping specification.",
+      "aliases": [
+        "data-agent-kit-plugin-schema-mapping"
+      ]
+    },
+    {
+      "name": "science-overview",
+      "directory": "skills/science-overview",
+      "description": "Antigravity for science highlights and an overview of the main science plugins. Use when the user asks what's new in Antigravity for science, about science launches, announcements or highlights, or runs /science-overview (which gives an overview of the main science plugins). Don't use for doing an actual scientific task (use the matching domain plugin's skills).",
+      "aliases": [
+        "science-overview-science-overview",
+        "science_overview"
+      ]
+    },
+    {
       "name": "scientific-brainstorming",
       "directory": "skills/scientific-brainstorming",
       "description": "Research ideation partner. Generate hypotheses, explore interdisciplinary connections, challenge assumptions, develop methodologies, identify research gaps, for creative scientific problem-solving."
@@ -8195,6 +10484,35 @@
       "name": "scientific-critical-thinking",
       "directory": "skills/scientific-critical-thinking",
       "description": "Evaluate research rigor. Assess methodology, experimental design, statistical validity, biases, confounding, evidence quality (GRADE, Cochrane ROB), for critical analysis of scientific claims."
+    },
+    {
+      "name": "scientific-literature-credentials",
+      "directory": "skills/scientific-literature-credentials",
+      "description": "Instructions for handling API keys and credentials safely, verifying their presence, and prompting the user to add them if missing using a safe protocol.",
+      "aliases": [
+        "structural-biology-credentials"
+      ]
+    },
+    {
+      "name": "scientific-literature-openalex",
+      "directory": "skills/scientific-literature-openalex",
+      "description": "Query the OpenAlex scholarly database for research papers, authors, institutions, topics, sources, publishers, funders, geo-locations, and keywords. Use when searching academic papers, resolving DOIs, downloading open-access PDFs, finding an author's publications, aggregating bibliometric data (citation counts, h-index, impact factor), exploring the research taxonomies, or performing DOI lookups.",
+      "aliases": [
+        "scientific-literature-literature-search-openalex"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/openalex_cli.py"
+      ]
+    },
+    {
+      "name": "scientific-literature-pubmed-database",
+      "directory": "skills/scientific-literature-pubmed-database",
+      "description": "Search PubMed for scientific literature, including published clinical trials. Fetch abstracts and full text. Link published research to biological databases (gene, protein, nucleotide, PubChem) to discover associations between papers and specific compounds or genes. Verify medical spelling, match raw citations, and cache result sets for bulk processing. Interfaces NCBI E-utilities and PMC BioC APIs.",
+      "has_scripts": true,
+      "scripts": [
+        "scripts/pubmed_api.py"
+      ]
     },
     {
       "name": "scorecard-marketing",
@@ -9017,6 +11335,19 @@
       "description": "Apply STRIDE methodology to systematically identify threats. Use when analyzing system security, conducting threat modeling sessions, or creating security documentation."
     },
     {
+      "name": "string-database",
+      "directory": "skills/string-database",
+      "description": "Query the STRING database for protein-protein interactions (PPIs), functional enrichment, and homology. Use when the user asks about interactions between specific proteins, interaction evidence, confidence scores, protein interaction partners, or pathway enrichments.",
+      "aliases": [
+        "string_database",
+        "structural-biology-string-database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/string_cli.py"
+      ]
+    },
+    {
       "name": "stripe-best-practices",
       "directory": "skills/stripe-best-practices",
       "description": "Guides Stripe integration decisions — API selection (Checkout Sessions vs PaymentIntents), Connect platform setup (Accounts v2, controller properties), billing/subscriptions, Treasury financial accounts, integration surfaces (Checkout, Payment Element), and migrating from deprecated Stripe APIs. Use when building, modifying, or reviewing any Stripe integration — including accepting payments, building marketplaces, integrating Stripe, processing payments, setting up subscriptions, or creating connected accounts."
@@ -9706,6 +12037,14 @@
       "description": "Automate TripAdvisor tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "troubleshooting",
+      "directory": "skills/troubleshooting",
+      "description": "Uses Chrome DevTools MCP and documentation to troubleshoot connection and target issues. Trigger this skill when list_pages, new_page, or navigate_page fail, or when the server initialization fails.",
+      "aliases": [
+        "chrome-devtools-plugin-troubleshooting"
+      ]
+    },
+    {
       "name": "tuner",
       "directory": "skills/tuner",
       "description": "EXPLAIN ANALYZE analysis, query execution plan optimization, index recommendations, slow query detection and correction. Used when database performance improvement and query optimization are needed. Complements schema design by Schema."
@@ -9714,6 +12053,21 @@
       "name": "turbot-pipes-automation",
       "directory": "skills/turbot-pipes-automation",
       "description": "Automate Turbot Pipes tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "turnstile-spin",
+      "directory": "skills/turnstile-spin",
+      "description": "Set up, repair, or migrate to Cloudflare Turnstile bot verification in an existing frontend and backend, including server-side Siteverify.",
+      "aliases": [
+        "cloudflare-turnstile-spin"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/auth-probe.sh",
+        "scripts/persist-skill.sh",
+        "scripts/validate.sh",
+        "scripts/widget-create.sh"
+      ]
     },
     {
       "name": "turso-automation",
@@ -9795,6 +12149,21 @@
       "description": "Extract a DDD-style ubiquitous language glossary from the current conversation, flagging ambiguities and proposing canonical terms. Saves to UBIQUITOUS_LANGUAGE.md. Use when user wants to define domain terms, build a glossary, harden terminology, create a ubiquitous language, or mentions \"domain model\" or \"DDD\"."
     },
     {
+      "name": "ucsc-conservation-and-tfbs",
+      "directory": "skills/ucsc-conservation-and-tfbs",
+      "description": "Fetch Evolutionary Conservation scores (phyloP, phastCons) and Transcription Factor Binding Sites (TFBS) from the UCSC Genome Browser. Use when analyzing whether genomic variants or regions are evolutionarily conserved, functionally important, or bounded by TF regulators across major projects (ENCODE, JASPAR, ReMap).",
+      "aliases": [
+        "genomics-ucsc-conservation-and-tfbs",
+        "ucsc_conservation_and_tfbs"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/get_conservation.py",
+        "scripts/get_tfbs.py",
+        "scripts/list_tracks.py"
+      ]
+    },
+    {
       "name": "ui-animation",
       "directory": "skills/ui-animation",
       "description": "Creates, reviews, and debugs UI motion and animation implementations. Covers springs, gestures, drag interactions, clip-path reveals, easing, timing, and animation review. Use when designing, implementing, or reviewing motion, CSS transitions, keyframes, framer-motion, spring animations, asking \"add animations to\", \"make this feel smooth\", \"review my animations\", \"should this animate\", or \"add a swipe gesture"
@@ -9850,9 +12219,35 @@
       "description": "Comprehensive design review for websites and desktop applications with extensive accessibility analysis. Use this skill when users ask you to review UI/UX designs, wireframes, mockups, prototypes, or deployed interfaces for usability, accessibility (WCAG compliance), visual design, interaction patterns, responsive design, and best practices for web and desktop applications."
     },
     {
+      "name": "unibind-database",
+      "directory": "skills/unibind-database",
+      "description": "Queries the UniBind database for experimentally validated transcription factor (TF) binding sites. Use when retrieving direct TF-DNA interaction datasets, downloading binding site coordinates (BED/FASTA) for local analysis, or listing available datasets by species, cell line, or TF name. Don't use to query specific intervals, locations, genes, motif models or expression data.",
+      "aliases": [
+        "genomics-unibind-database",
+        "unibind_database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/unibind_api.py"
+      ]
+    },
+    {
       "name": "unione-automation",
       "directory": "skills/unione-automation",
       "description": "Automate Unione tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "uniprot-database",
+      "directory": "skills/uniprot-database",
+      "description": "Access protein metadata, function, taxonomy, and sequences across UniProtKB, UniParc, and UniRef. Use when searching for proteins, mapping identifiers, or retrieving functional annotations and publications. Don't use for sequence alignment, protein folding, or sequence similarity search (use specialized skills for those tasks).",
+      "aliases": [
+        "structural-biology-uniprot-database",
+        "uniprot_database"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/uniprot_tools.py"
+      ]
     },
     {
       "name": "unit-testing",
@@ -10355,6 +12750,30 @@
       ]
     },
     {
+      "name": "workers-best-practices",
+      "directory": "skills/workers-best-practices",
+      "description": "Cloudflare Workers best practices for production applications. Use when writing, reviewing, or configuring Workers.",
+      "aliases": [
+        "cloudflare-workers-best-practices"
+      ]
+    },
+    {
+      "name": "workers-development",
+      "directory": "skills/workers-development",
+      "description": "Run, inspect, and debug Cloudflare Workers during local development with cf dev, wrangler dev, or the Cloudflare Vite plugin, using Local Explorer to read and seed binding data and query local traces and logs. Also routes production debugging to Workers observability. Use for debugging requests whether or not the project uses Wrangler.",
+      "aliases": [
+        "cloudflare-workers-development"
+      ]
+    },
+    {
+      "name": "workers-profiling",
+      "directory": "skills/workers-profiling",
+      "description": "Profile or debug CPU usage and memory allocation in deployed Cloudflare Workers and Durable Objects. Then use this information to optimize your code.",
+      "aliases": [
+        "cloudflare-workers-profiling"
+      ]
+    },
+    {
       "name": "workflow-automation",
       "directory": "skills/workflow-automation",
       "description": "Workflow automation is the infrastructure that makes AI agents reliable. Without durable execution, a network hiccup during a 10-step payment flow means lost money and angry customers. With it, workflows resume exactly where they left off. This skill covers the platforms (n8n, Temporal, Inngest) and patterns (sequential, parallel, orchestrator-worker) that turn brittle scripts into production-grade automation. Key insight: The platforms make different tradeoffs. n8n optimizes for accessibility"
@@ -10378,6 +12797,14 @@
       "name": "worksnaps-automation",
       "directory": "skills/worksnaps-automation",
       "description": "Automate Worksnaps tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "wrangler",
+      "directory": "skills/wrangler",
+      "description": "Run or troubleshoot Wrangler CLI commands in projects that have a wrangler.jsonc, wrangler.json, or wrangler.toml file, including local development, Previews, deployment, and resource management. For new projects and projects without a Wrangler configuration file, use the cf CLI instead.",
+      "aliases": [
+        "cloudflare-wrangler"
+      ]
     },
     {
       "name": "write-a-skill",
@@ -10448,6 +12875,21 @@
         "xrc",
         ".xrc",
         "x-api"
+      ]
+    },
+    {
+      "name": "xcode-project-setup",
+      "directory": "skills/xcode-project-setup",
+      "description": "Add Swift packages and link files in Xcode projects (.pbxproj) for iOS apps, including Firebase and Alamofire.",
+      "aliases": [
+        "firebase-xcode-project-setup",
+        "xcode_project_setup"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/xcode_spm_setup/Package.resolved",
+        "scripts/xcode_spm_setup/Package.swift",
+        "scripts/xcode_spm_setup/Sources/main.swift"
       ]
     },
     {
@@ -10681,8 +13123,8 @@
       "description": "Automate Zyte API tasks via Rube MCP (Composio). Always search tools first for current schemas."
     }
   ],
-  "total_skills": 1798,
-  "alias_count": 259,
+  "total_skills": 2052,
+  "alias_count": 574,
   "routing": {
     "primary_access": "skill-router skill <name>",
     "compatibility_access": [],

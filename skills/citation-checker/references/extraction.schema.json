@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "extraction.schema.json",
+  "type": "object",
+  "properties": {
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "pattern": "^ref-\\d+$"},
+          "title": {"type": "string"},
+          "authors": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "prefixItems": [
+                {"type": "string"},
+                {"type": "string"},
+                {"type": "string", "enum": ["person", "organization", "et al."]}
+              ],
+              "items": false,
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "year": {"type": "string", "pattern": "^\\d{4}$"},
+          "journal": {"type": "string"},
+          "volume": {"type": "string"},
+          "pages": {"type": "string"},
+          "doi": {"type": "string", "pattern": "^10\\.\\d{4,9}/[^\\s]+$"},
+          "urls": {"type": "array", "items": {"type": "string", "format": "uri"}},
+          "publisher": {"type": "string"},
+          "guessed_type": {
+            "type": "string",
+            "enum": [
+              "paper",
+              "blog",
+              "book",
+              "dataset",
+              "presentation",
+              "software"
+            ]
+          }
+        },
+        "required": ["id", "authors", "guessed_type"],
+        "anyOf": [
+          {
+            "required": ["title", "authors"],
+            "properties": {
+              "title": {"type": "string", "minLength": 1}
+            }
+          },
+          {
+            "required": ["doi"]
+          },
+          {
+            "required": ["authors", "year"],
+            "properties": {
+              "authors": {"type": "array", "minItems": 1}
+            }
+          }
+        ],
+        "additionalProperties": false
+      }
+    },
+    "citations": {
+      "type": "array",
+      "description": "Citation entries, in the order their citation anchors appear in the input text.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "attributed_points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {"type": "string"},
+                "directly_verifiable": {"type": "boolean"},
+                "unambiguously_attributed": {"type": "boolean"},
+                "snippet_index": {"type": "integer", "minimum": 0}
+              },
+              "required": ["text", "directly_verifiable", "unambiguously_attributed", "snippet_index"],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "reference_ids": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^ref-\\d+$"},
+            "minItems": 1,
+            "description": "Ids of the cited references, in the order their citation anchors appear in the citation context."
+          },
+          "snippets": {
+            "type": "array",
+            "items": {"type": "string"},
+            "minItems": 1
+          }
+        },
+        "required": ["attributed_points", "reference_ids", "snippets"],
+        "additionalProperties": false
+      }
+    },
+    "general_context": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "required": ["references", "citations", "general_context"],
+  "additionalProperties": false
+}

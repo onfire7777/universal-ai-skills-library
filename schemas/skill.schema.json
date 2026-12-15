@@ -8,7 +8,7 @@
   "additionalProperties": true,
   "properties": {
     "name": {
-      "description": "Canonical kebab-case skill id. MUST equal the skill's directory name (the router treats the directory name, not this field, as the authoritative id — they must agree). Invariant: kebab canonical ids.",
+      "description": "Kebab-case skill name. Must equal the canonical directory ID except for a namespaced publisher entry whose original name and SKILL.md digest are pinned in docs/publisher-bundles.json.",
       "type": "string",
       "$ref": "#/$defs/kebabId",
       "examples": ["python-testing-patterns", "firecrawl", "chat-summarizer"]

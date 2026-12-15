@@ -216,6 +216,11 @@ func Search(query string) (SearchResult, error) {
 		matches = append(matches, scored{ref: SkillRef{Name: c.name, Source: "skills.sh", Path: s.Path, Description: c.description, Score: c.score}, score: c.score})
 	}
 	sort.SliceStable(matches, func(i, j int) bool {
+		// A full canonical ID takes precedence over a fuzzy match or a directory listing.
+		exact := func(r SkillRef) bool { return r.Name == normalized && (r.Source == "library" || r.Source == "core") }
+		if a, b := exact(matches[i].ref), exact(matches[j].ref); a != b {
+			return a
+		}
 		if matches[i].score == matches[j].score {
 			return strings.ToLower(matches[i].ref.Name) < strings.ToLower(matches[j].ref.Name)
 		}
