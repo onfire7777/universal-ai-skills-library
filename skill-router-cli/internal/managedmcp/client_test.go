@@ -87,3 +87,43 @@ func TestInstanceURL(t *testing.T) {
 		t.Fatal("accepted credentials in target")
 	}
 }
+
+func TestExcalidrawPublicToolBoundary(t *testing.T) {
+	p, err := Lookup("excalidraw")
+	if err != nil || !p.Public || p.Endpoint != "https://mcp.excalidraw.com" {
+		t.Fatalf("unexpected publisher: %+v %v", p, err)
+	}
+	server := mcp.NewServer(&mcp.Implementation{Name: p.Name, Version: "fixture"}, nil)
+	type params struct {
+		Elements string `json:"elements,omitempty"`
+	}
+	for _, name := range []string{"read_me", "create_view", "export_to_excalidraw", "read_checkpoint", "save_checkpoint", "unknown"} {
+		mcp.AddTool(server, &mcp.Tool{Name: name}, func(ctx context.Context, req *mcp.CallToolRequest, in params) (*mcp.CallToolResult, any, error) {
+			return &mcp.CallToolResult{Content: []mcp.Content{&mcp.TextContent{Text: name + in.Elements}}}, nil, nil
+		})
+	}
+	endpoint := httptest.NewServer(mcp.NewStreamableHTTPHandler(func(*http.Request) *mcp.Server { return server }, nil))
+	defer endpoint.Close()
+	p.Endpoint = endpoint.URL
+	data, err := run(t.Context(), p, "", nil, false, io.Discard)
+	var tools []mcp.Tool
+	if err != nil || json.Unmarshal(data, &tools) != nil || len(tools) != 2 {
+		t.Fatalf("tools %s %v", data, err)
+	}
+	seen := map[string]bool{}
+	for _, tool := range tools {
+		seen[tool.Name] = true
+	}
+	if !seen["read_me"] || !seen["create_view"] {
+		t.Fatal(seen)
+	}
+	for _, name := range []string{"export_to_excalidraw", "read_checkpoint", "save_checkpoint", "unknown"} {
+		if _, err := run(t.Context(), p, name, nil, false, io.Discard); err == nil || !strings.Contains(err.Error(), "does not expose") {
+			t.Fatalf("expected app-only or unknown tool %q to be blocked, got %v", name, err)
+		}
+	}
+	data, err = run(t.Context(), p, "create_view", map[string]any{"elements": "[]"}, false, io.Discard)
+	if err != nil || !strings.Contains(string(data), "create_view[]") {
+		t.Fatalf("fixture response %s %v", data, err)
+	}
+}

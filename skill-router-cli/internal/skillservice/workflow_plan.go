@@ -417,6 +417,9 @@ func planWithIndex(plan WorkflowPlan, index *WorkflowIndex, requirements []Workf
 		promptClauses = naturalRequirements(plan.Prompt)
 	}
 	for _, r := range requirements {
+		if len(plan.Request.Requirements) == 0 && len(plan.Stages) > 0 {
+			r = bindDiagramExport(r, plan.Stages[len(plan.Stages)-1], lookup)
+		}
 		facets, inheritedGaps := inheritWorkflowFacets(r, states)
 		r.Facets = facets
 		stage := WorkflowStage{Requirement: r, Contributions: []WorkflowContribution{}, Gaps: inheritedGaps}
@@ -680,8 +683,16 @@ func requestedSkills(r WorkflowRequirement, lookup map[string]*WorkflowBundle) [
 			}
 			continue
 		}
-		names = append(names, n)
 		tail := r.Text[match[1]:]
+		// "Use <name> MCP" can identify a separate provider workflow.
+		// A literal $name or backtick selector keeps its original identity.
+		if !strings.ContainsAny(r.Text[match[0]:match[1]], "$`") {
+			if m := mcpSuffix.FindStringSubmatchIndex(tail); m != nil && lookup[n+"-mcp"] != nil && lookup[n+"-mcp"].Skill == n+"-mcp" {
+				n += "-mcp"
+				tail = tail[m[3]:]
+			}
+		}
+		names = append(names, n)
 		if repeatPass.MatchString(tail) {
 			names = append(names, n)
 		}
@@ -706,6 +717,7 @@ func requestedSkills(r WorkflowRequirement, lookup map[string]*WorkflowBundle) [
 	return names
 }
 
+var mcpSuffix = regexp.MustCompile(`(?i)^(\s+mcp)(?:$|[\s,.;:!?)])`)
 var invocationBoundary = regexp.MustCompile(`(?i)^\s*(?:$|[,.;:!?)]|(?:skill|workflow|to|for|and|twice|on|before|after)\b)`)
 var repeatPass = regexp.MustCompile(`(?i)^\s+(?:twice|two (?:times|passes)|in two (?:independent )?passes)\b`)
 var joinedSkill = regexp.MustCompile("(?i)^\\s*(?:,\\s*(?:and\\s+)?|and\\s+|\\+\\s*)`?([a-z0-9][a-z0-9-]*)`?")

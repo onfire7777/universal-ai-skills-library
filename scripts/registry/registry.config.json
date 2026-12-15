@@ -1345,6 +1345,10 @@
     "xcode-project-setup": [
       "firebase-xcode-project-setup",
       "xcode_project_setup"
+    ],
+    "excalidraw": [
+      "excalidraw-diagram",
+      "mermaid-to-excalidraw"
     ]
   },
   "descriptionOverrides": {

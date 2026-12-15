@@ -27,6 +27,7 @@ var providers = map[string]Provider{
 	"mapbox":           {Name: "mapbox", Endpoint: "https://mcp.mapbox.com/mcp"},
 	"stripe":           {Name: "stripe", Endpoint: "https://mcp.stripe.com"},
 	"openai-docs":      {Name: "openai-docs", Endpoint: "https://developers.openai.com/mcp", Public: true},
+	"excalidraw":       {Name: "excalidraw", Endpoint: "https://mcp.excalidraw.com", Public: true},
 	"cloudflare-docs":  {Name: "cloudflare-docs", Endpoint: "https://docs.mcp.cloudflare.com/mcp", Public: true},
 	"cloudflare":       {Name: "cloudflare", Endpoint: "https://bindings.mcp.cloudflare.com/mcp"},
 	"posthog":          {Name: "posthog", Endpoint: "https://mcp.posthog.com/mcp"},

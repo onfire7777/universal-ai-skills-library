@@ -1,0 +1,15 @@
+{
+  "title": "Design review",
+  "direction": "RIGHT",
+  "nodes": [
+    { "id": "draft", "label": "Draft", "kind": "client" },
+    { "id": "review", "label": "Ready?", "kind": "decision" },
+    { "id": "deliver", "label": "Deliver", "kind": "service" },
+    { "id": "revise", "label": "Revise", "kind": "warning" }
+  ],
+  "edges": [
+    { "from": "draft", "to": "review" },
+    { "from": "review", "to": "deliver", "label": "Yes", "kind": "success" },
+    { "from": "review", "to": "revise", "label": "No", "kind": "warning" }
+  ]
+}

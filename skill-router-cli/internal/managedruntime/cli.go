@@ -34,9 +34,10 @@ type releaseCLI struct {
 type npmCLI struct{ pkg, entry string }
 
 var npmCommands = map[string]npmCLI{
-	"wrangler":  {"wrangler", "bin/wrangler.js"},
-	"vercel":    {"vercel", "dist/vc.js"},
-	"firecrawl": {"firecrawl-cli", "dist/launcher.js"},
+	"excalidraw": {"excalidraw", "dist/main.js"},
+	"wrangler":   {"wrangler", "bin/wrangler.js"},
+	"vercel":     {"vercel", "dist/vc.js"},
+	"firecrawl":  {"firecrawl-cli", "dist/launcher.js"},
 }
 
 func releaseCLIs() (map[string]releaseCLI, error) {

@@ -4394,6 +4394,24 @@
       "description": "Semantic search, similar content discovery, and structured research using Exa API"
     },
     {
+      "name": "excalidraw",
+      "directory": "skills/excalidraw",
+      "description": "Create, edit and check an editable Excalidraw diagram, whiteboard or flowchart. Convert Mermaid to Excalidraw and export a PNG or SVG preview locally.",
+      "aliases": [
+        "excalidraw-diagram",
+        "mermaid-to-excalidraw"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/validate_scene.py"
+      ]
+    },
+    {
+      "name": "excalidraw-mcp",
+      "directory": "skills/excalidraw-mcp",
+      "description": "Use the official Excalidraw MCP server to look up the drawing format or request a hosted interactive Excalidraw diagram view through provider tools."
+    },
+    {
       "name": "excel-automation",
       "directory": "skills/excel-automation",
       "description": "Excel Automation: create workbooks, manage worksheets, read/write cell data, and format spreadsheets via Microsoft Excel and Google Sheets integration",
@@ -13123,8 +13141,8 @@
       "description": "Automate Zyte API tasks via Rube MCP (Composio). Always search tools first for current schemas."
     }
   ],
-  "total_skills": 2052,
-  "alias_count": 574,
+  "total_skills": 2054,
+  "alias_count": 576,
   "routing": {
     "primary_access": "skill-router skill <name>",
     "compatibility_access": [],

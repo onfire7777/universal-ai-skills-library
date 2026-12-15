@@ -301,7 +301,7 @@ func ManagedProviders(name string, o *OfficialSkill) []string {
 		return []string{"gemini-notebook"}
 	case "firecrawl":
 		return []string{"firecrawl-public", "firecrawl"}
-	case "context-mode", "posthog", "vercel", "supabase", "exa", "mapbox", "stripe":
+	case "excalidraw", "context-mode", "posthog", "vercel", "supabase", "exa", "mapbox", "stripe":
 		return []string{o.Access.Provider}
 	case "cloudflare":
 		return []string{"cloudflare-docs", "cloudflare"}

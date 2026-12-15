@@ -1,0 +1,8 @@
+{
+  "name": "router-managed-excalidraw",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "excalidraw": "npm:@excalidraw/cli@1.4.0"
+  }
+}

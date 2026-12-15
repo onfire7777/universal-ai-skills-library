@@ -7,6 +7,8 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+
+	"github.com/onfire7777/universal-ai-skills-library/skill-router-cli/internal/managedruntime"
 )
 
 // Runtime is a snapshot of exact operations advertised to the caller, with
@@ -118,12 +120,21 @@ func bindWorkflowTools(idx *WorkflowIndex, b *WorkflowBundle, c WorkflowContribu
 				if req.Available == nil {
 					_, err := exec.LookPath(name)
 					visible = err == nil
+					if !visible && name == "excalidraw" {
+						// Managed npm installs live outside PATH. This lookup never downloads.
+						visible = managedruntime.CLIProvisioned(name)
+					}
 				}
 				if visible {
 					op.Visibility = "visible"
 				} else {
 					op.Visibility = "missing"
 				}
+			}
+			// The bundled local diagram commands need no workspace account.
+			// Respect any explicit runtime inventory, including missing or denied access.
+			if req.Runtime == nil && b.Skill == "excalidraw" && name == "excalidraw" {
+				op.Account = "none"
 			}
 			if op.InputSchema == nil {
 				op.InputSchema = map[string]any{"type": "array", "items": map[string]any{"type": "string"}}

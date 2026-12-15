@@ -1,0 +1,17 @@
+{
+  "official": {
+    "name": "excalidraw-mcp",
+    "publisher": "onfire7777",
+    "package": "onfire7777/universal-ai-skills-library",
+    "entrypoint": "skills/excalidraw-mcp/SKILL.md",
+    "version": "managed.1",
+    "url": "https://github.com/onfire7777/universal-ai-skills-library/blob/main/skills/excalidraw-mcp/SKILL.md",
+    "access": {
+      "authentication": "none",
+      "provider": "excalidraw",
+      "instructions": "The public MCP accepts anonymous requests. A hosted view sends diagram data to the publisher."
+    },
+    "delivery": "bundled",
+    "sha256": "6367e114c7feb7e6d8fd146cc4e8039d15f690ac9e5c791f1055b6a41623ea14"
+  }
+}

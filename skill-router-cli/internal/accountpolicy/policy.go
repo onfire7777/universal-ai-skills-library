@@ -18,6 +18,7 @@ var CLIs = []CLI{
 	{"bun", "Bun", "none", "The local JavaScript runtime requires no account."},
 	{"claude", "Anthropic", "operation-dependent", "Use skill-router cli claude -- auth login if Anthropic requests sign-in."},
 	{"printing-press-library", "Printing Press", "operation-dependent", "Catalog searches require no login. The selected downstream CLI can require its own provider account."},
+	{"excalidraw", "Excalidraw", "operation-dependent", "Local diagrams and exports need no account. Workspace operations require Excalidraw+ authorization."},
 	{"gstack-diagram", "GStack", "none", "The local offline diagram renderer requires no account."},
 	{"graphify", "Graphify", "operation-dependent", "Local source graph operations require no login. Hosted analysis uses the selected publisher account."},
 	{"go", "Go", "operation-dependent", "Go toolchain operations run locally. Private modules may use the source host’s credentials."},

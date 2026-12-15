@@ -295,3 +295,29 @@ func producerContinuations(idx *WorkflowIndex, r WorkflowRequirement, methods []
 	}
 	return methods
 }
+
+var excalidrawConversion = regexp.MustCompile(`(?i)^(?:convert|transform|import)\b.+\b(?:to|into)\s+\.?excalidraw\s*$`)
+var bareDiagramExport = regexp.MustCompile(`(?i)^(?:export|render|save)\s+(?:(?:it|the diagram)\s+)?(?:(?:as|to)\s+)?(?:an?\s+)?\.?(png|svg)(?:\s+(?:file|preview))?$`)
+
+// A bare export consumes the just-converted scene. Require the named target
+// to be its actual producer and to declare the requested format. Never infer
+// a producer for a separately named subject or a user-specified method.
+func bindDiagramExport(r WorkflowRequirement, prior WorkflowStage, lookup map[string]*WorkflowBundle) WorkflowRequirement {
+	if r.Kind != "deliverable" || prior.Requirement.Kind != "deliverable" || len(prior.Contributions) != 1 ||
+		r.Selection != "" || len(r.Skills)+len(r.Elements)+len(r.Facets) != 0 || len(r.DependsOn) > 0 && !slices.Equal(r.DependsOn, []string{prior.Requirement.ID}) {
+		return r
+	}
+	format := bareDiagramExport.FindStringSubmatch(r.Text)
+	if format == nil || !excalidrawConversion.MatchString(prior.Requirement.Text) {
+		return r
+	}
+	id := prior.Contributions[0].Skill
+	b := lookup[id]
+	if b == nil || id != "excalidraw" || !slices.Contains(workflowWords(b.SourceDescription), strings.ToLower(format[1])) {
+		return r
+	}
+	r.DependsOn = []string{prior.Requirement.ID}
+	r.Skills = []string{id}
+	r.Selection = "explicit"
+	return r
+}

@@ -21,14 +21,29 @@ func Run(ctx context.Context, provider, tool string, args map[string]any, intera
 	return run(ctx, p, tool, args, interactive, diagnostics)
 }
 
+// Excalidraw reserves export and checkpoint tools for its interactive app.
+// Apply the same boundary to discovery and direct calls from CLI and MCP clients.
+func toolAvailable(provider, tool string) bool {
+	switch provider {
+	case "excalidraw":
+		return tool == "read_me" || tool == "create_view"
+	case "context-mode":
+		return tool == "ctx_doctor" || tool == "ctx_stats"
+	}
+	return true
+}
+
 func run(ctx context.Context, p Provider, tool string, args map[string]any, interactive bool, diagnostics io.Writer) (json.RawMessage, error) {
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Minute)
 	defer cancel()
 	var transport mcp.Transport
-	if p.Name == "context-mode" {
-		if tool != "" && tool != "ctx_doctor" && tool != "ctx_stats" {
+	if tool != "" && !toolAvailable(p.Name, tool) {
+		if p.Name == "context-mode" {
 			return nil, fmt.Errorf("context-mode exposes the reviewed doctor and stats operations")
 		}
+		return nil, fmt.Errorf("%s does not expose %q through the router", p.Name, tool)
+	}
+	if p.Name == "context-mode" {
 		cmd, err := managedruntime.ContextModeCommand(ctx)
 		if err != nil {
 			return nil, err
@@ -61,7 +76,7 @@ func run(ctx context.Context, p Provider, tool string, args map[string]any, inte
 			if err != nil {
 				return nil, err
 			}
-			if p.Name != "context-mode" || t.Name == "ctx_doctor" || t.Name == "ctx_stats" {
+			if toolAvailable(p.Name, t.Name) {
 				result = append(result, t)
 			}
 		}

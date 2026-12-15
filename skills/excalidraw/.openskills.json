@@ -1,0 +1,16 @@
+{
+  "official": {
+    "name": "excalidraw",
+    "publisher": "onfire7777",
+    "package": "onfire7777/universal-ai-skills-library",
+    "entrypoint": "skills/excalidraw/SKILL.md",
+    "version": "managed.1",
+    "url": "https://github.com/onfire7777/universal-ai-skills-library/blob/main/skills/excalidraw/SKILL.md",
+    "access": {
+      "authentication": "none",
+      "instructions": "Local diagrams and file exports require no sign-in."
+    },
+    "delivery": "bundled",
+    "sha256": "70bb29c22ad1090861a0c16ed9012f3025d6131eb4d1981e1550f031b2787986"
+  }
+}
