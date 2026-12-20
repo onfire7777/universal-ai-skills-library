@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"github.com/onfire7777/universal-ai-skills-library/skill-router-cli/internal/platform"
 	"io"
+	"io/fs"
 	"net/http"
 	"os"
 	"os/exec"
@@ -36,7 +37,7 @@ type npmCLI struct{ pkg, entry string }
 var npmCommands = map[string]npmCLI{
 	"excalidraw": {"excalidraw", "dist/main.js"},
 	"wrangler":   {"wrangler", "bin/wrangler.js"},
-	"vercel":     {"vercel", "dist/vc.js"},
+	"vercel":     {"vercel", "bin/vercel"},
 	"firecrawl":  {"firecrawl-cli", "dist/launcher.js"},
 }
 
@@ -234,6 +235,29 @@ func withRuntimePath(cmd *exec.Cmd, node string) {
 	cmd.Env = append(env, "PATH="+filepath.Dir(node))
 }
 
+func (p npmCLI) entryPath(root string) (string, error) {
+	if p.pkg != "vercel" {
+		entry := filepath.Join(root, "node_modules", p.pkg, p.entry)
+		_, err := os.Stat(entry)
+		return entry, err
+	}
+
+	// Pin Vercel's native packages directly. npm selects one by OS, CPU and
+	// libc, without pulling in the JS fallback for non-router platforms.
+	pattern := "node_modules/@vercel/vc-native-*/" + p.entry
+	if runtime.GOOS == "windows" {
+		pattern += ".exe"
+	}
+	matches, err := fs.Glob(os.DirFS(root), pattern)
+	if err != nil {
+		return "", err
+	}
+	if len(matches) != 1 {
+		return "", fmt.Errorf("expected one native Vercel CLI for %s/%s, found %d; a local vercel on PATH takes precedence", runtime.GOOS, runtime.GOARCH, len(matches))
+	}
+	return filepath.Join(root, matches[0]), nil
+}
+
 func npmCommand(ctx context.Context, p npmCLI, args []string) (*exec.Cmd, error) {
 	node, e := nodeAtLeast(ctx, 24, 15)
 	if e != nil {
@@ -262,19 +286,30 @@ func npmCommand(ctx context.Context, p npmCLI, args []string) (*exec.Cmd, error)
 			return e
 		}
 		install := exec.CommandContext(ctx, node, filepath.Join(npm, "package", "bin", "npm-cli.js"), "ci", "--ignore-scripts", "--no-audit", "--no-fund", "--registry=https://registry.npmjs.org")
+		if p.pkg == "vercel" {
+			// Always install for this host, even in a cross-compilation environment.
+			install.Args = append(install.Args, "--include=optional", "--os=", "--cpu=", "--libc=")
+		}
 		install.Dir = dst
 		withRuntimePath(install, node)
 		if e = install.Run(); e != nil {
 			return fmt.Errorf("preparing the pinned %s dependencies: %w", p.pkg, e)
 		}
-		_, e = os.Stat(filepath.Join(dst, "node_modules", p.pkg, p.entry))
+		_, e = p.entryPath(dst)
 		return e
 	})
 	if e != nil {
 		return nil, e
 	}
-	js := filepath.Join(root, "node_modules", p.pkg, p.entry)
-	cmd := exec.CommandContext(ctx, node, append([]string{js}, args...)...)
+	entry, e := p.entryPath(root)
+	if e != nil {
+		return nil, e
+	}
+	if p.pkg != "vercel" {
+		args = append([]string{entry}, args...)
+		entry = node
+	}
+	cmd := exec.CommandContext(ctx, entry, args...)
 	withRuntimePath(cmd, node)
 	return cmd, nil
 }

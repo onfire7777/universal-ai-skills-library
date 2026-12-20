@@ -2,7 +2,14 @@
   "name": "router-managed-vercel",
   "version": "1.0.0",
   "private": true,
-  "dependencies": {
-    "vercel": "68.2.0"
+  "optionalDependencies": {
+    "@vercel/vc-native-darwin-arm64": "68.2.0",
+    "@vercel/vc-native-darwin-x64": "68.2.0",
+    "@vercel/vc-native-linux-arm64": "68.2.0",
+    "@vercel/vc-native-linux-arm64-musl": "68.2.0",
+    "@vercel/vc-native-linux-x64": "68.2.0",
+    "@vercel/vc-native-linux-x64-musl": "68.2.0",
+    "@vercel/vc-native-win32-arm64": "68.2.0",
+    "@vercel/vc-native-win32-x64": "68.2.0"
   }
 }

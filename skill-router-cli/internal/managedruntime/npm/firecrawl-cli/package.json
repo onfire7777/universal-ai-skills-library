@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "firecrawl-cli": "1.30.0"
+    "firecrawl-cli": "1.32.0"
   }
 }
