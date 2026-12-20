@@ -5,10 +5,10 @@
   "router_source": "skill-router-cli",
   "primary_binary": "skill-router",
   "compatibility_binary_aliases": [],
-  "skill_count": 2054,
-  "directories_total": 2054,
+  "skill_count": 2141,
+  "directories_total": 2141,
   "missing_skill_md": [],
-  "alias_count": 576,
+  "alias_count": 651,
   "merged_legacy_directories": [
     {
       "legacy_directory": "anthropic_administrator-automation",

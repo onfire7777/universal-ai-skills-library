@@ -1349,6 +1349,231 @@
     "excalidraw": [
       "excalidraw-diagram",
       "mermaid-to-excalidraw"
+    ],
+    "100m-leads": [
+      "hermes-100m-leads"
+    ],
+    "100m-offers": [
+      "hermes-100m-offers"
+    ],
+    "12-principles-of-animation": [
+      "hermes-12-principles-of-animation"
+    ],
+    "21st-ai": [
+      "hermes-21st-ai"
+    ],
+    "21st-ui-build": [
+      "hermes-21st-ui-build"
+    ],
+    "adversarial-ux-test": [
+      "hermes-adversarial-ux-test"
+    ],
+    "agent-merge-conflict-arbiter": [
+      "hermes-agent-merge-conflict-arbiter"
+    ],
+    "airtable": [
+      "hermes-airtable"
+    ],
+    "antigravity-cli": [
+      "hermes-antigravity-cli"
+    ],
+    "apple-notes": [
+      "hermes-apple-notes"
+    ],
+    "apple-reminders": [
+      "hermes-apple-reminders"
+    ],
+    "architecture-diagram": [
+      "hermes-architecture-diagram"
+    ],
+    "arxiv": [
+      "hermes-arxiv"
+    ],
+    "ascii-video": [
+      "hermes-ascii-video"
+    ],
+    "baoyu-infographic": [
+      "hermes-baoyu-infographic"
+    ],
+    "blocked-page-recovery": [
+      "hermes-blocked-page-recovery"
+    ],
+    "box": [
+      "hermes-box"
+    ],
+    "claude-code": [
+      "hermes-claude-code"
+    ],
+    "claude-design": [
+      "hermes-claude-design"
+    ],
+    "codebase-inspection": [
+      "hermes-codebase-inspection"
+    ],
+    "codex": [
+      "hermes-codex"
+    ],
+    "comfyui": [
+      "hermes-comfyui"
+    ],
+    "competitor-news-monitor": [
+      "hermes-competitor-news-monitor"
+    ],
+    "concept-diagrams": [
+      "hermes-concept-diagrams"
+    ],
+    "creative-ideation": [
+      "hermes-creative-ideation"
+    ],
+    "design-md": [
+      "hermes-design-md"
+    ],
+    "docker-management": [
+      "hermes-docker-management"
+    ],
+    "document-to-action-items": [
+      "hermes-document-to-action-items"
+    ],
+    "dogfood": [
+      "hermes-dogfood"
+    ],
+    "draw-your-font": [
+      "hermes-draw-your-font"
+    ],
+    "dynamic-workflow": [
+      "hermes-dynamic-workflow"
+    ],
+    "email-inbox-triage": [
+      "hermes-email-inbox-triage"
+    ],
+    "fastmcp": [
+      "hermes-fastmcp"
+    ],
+    "findmy": [
+      "hermes-findmy"
+    ],
+    "gif-search": [
+      "hermes-gif-search"
+    ],
+    "github": [
+      "hermes-github"
+    ],
+    "google-workspace": [
+      "hermes-google-workspace"
+    ],
+    "grok": [
+      "hermes-grok"
+    ],
+    "grounded-citations": [
+      "hermes-grounded-citations"
+    ],
+    "himalaya": [
+      "hermes-himalaya"
+    ],
+    "humanizer": [
+      "hermes-humanizer"
+    ],
+    "imessage": [
+      "hermes-imessage"
+    ],
+    "inspecting-hermes-desktop-dom": [
+      "hermes-inspecting-hermes-desktop-dom"
+    ],
+    "investigate": [
+      "hermes-investigate"
+    ],
+    "live-dashboard": [
+      "hermes-live-dashboard"
+    ],
+    "llm-wiki": [
+      "hermes-llm-wiki"
+    ],
+    "manim-video": [
+      "hermes-manim-video"
+    ],
+    "maps": [
+      "hermes-maps"
+    ],
+    "mcp-oauth-remote-gateway": [
+      "hermes-mcp-oauth-remote-gateway"
+    ],
+    "meeting-action-items": [
+      "hermes-meeting-action-items"
+    ],
+    "microsoft-office": [
+      "hermes-microsoft-office"
+    ],
+    "node-inspect-debugger": [
+      "hermes-node-inspect-debugger"
+    ],
+    "notion": [
+      "hermes-notion"
+    ],
+    "obsidian": [
+      "hermes-obsidian"
+    ],
+    "opencode": [
+      "hermes-opencode"
+    ],
+    "p5js": [
+      "hermes-p5js"
+    ],
+    "popular-web-designs": [
+      "hermes-popular-web-designs"
+    ],
+    "powerpoint": [
+      "hermes-powerpoint"
+    ],
+    "pr-lens": [
+      "hermes-pr-lens"
+    ],
+    "pretext": [
+      "hermes-pretext"
+    ],
+    "product-price-monitor": [
+      "hermes-product-price-monitor"
+    ],
+    "publish-site": [
+      "hermes-publish-site"
+    ],
+    "python-debugpy": [
+      "hermes-python-debugpy"
+    ],
+    "scrapling": [
+      "hermes-scrapling"
+    ],
+    "scrollcraft": [
+      "hermes-scrollcraft"
+    ],
+    "sdlc-review": [
+      "hermes-sdlc-review"
+    ],
+    "simplify-code": [
+      "hermes-simplify-code"
+    ],
+    "songsee": [
+      "hermes-songsee"
+    ],
+    "songwriting-and-ai-music": [
+      "hermes-songwriting-and-ai-music"
+    ],
+    "spike": [
+      "hermes-spike"
+    ],
+    "teams-meeting-pipeline": [
+      "hermes-teams-meeting-pipeline"
+    ],
+    "weekly-review-planning": [
+      "hermes-weekly-review-planning"
+    ],
+    "whisper": [
+      "hermes-whisper"
+    ],
+    "xurl": [
+      "hermes-xurl"
+    ],
+    "youtube-content": [
+      "hermes-youtube-content"
     ]
   },
   "descriptionOverrides": {

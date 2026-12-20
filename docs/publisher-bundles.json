@@ -186,6 +186,45 @@
       "archiveVersion": "1.0.2",
       "archiveSha256": "5b734ce31d8427cdfd24790ced3965f3087b77119d8e192faf360ed0aa1f3d56",
       "archiveNote": "Digest of archive received during review. Compare version and per-bundle digest before reuse."
+    },
+    "hermes-getagentseal": {
+      "publisher": "getagentseal",
+      "source": "https://github.com/getagentseal/founder-playbook",
+      "version": "05e29d2ea1f8bf3c7dd97351f8c71e9b3da2a2fd",
+      "license": "MIT"
+    },
+    "hermes-raphaelsalaja": {
+      "publisher": "raphaelsalaja",
+      "source": "https://github.com/raphaelsalaja/skill",
+      "version": "dc9eef22f13635df77d9b9e67c82aa85d52a97b7",
+      "license": "MIT",
+      "licenseRevision": "abe2788578752c025930fb5ada69e69fe32b3768",
+      "licenseNote": "The installed animation skill declares MIT. This notice comes from the subsequent upstream LICENSE revision."
+    },
+    "hermes-21st-dev": {
+      "publisher": "21st-dev",
+      "source": "https://github.com/21st-dev/skill",
+      "version": "15c7436c41dc88c54094f1be93ce53bda456b114",
+      "license": "Apache-2.0"
+    },
+    "hermes-nousresearch": {
+      "publisher": "NousResearch",
+      "source": "https://github.com/NousResearch/hermes-agent",
+      "version": "Installed Hermes snapshot 2026-12-20",
+      "license": "MIT",
+      "note": "Local installed bundles including edits and retained versions. Paths reflect Hermes bundle or Hub identifiers. No upstream byte identity is asserted."
+    },
+    "hermes-garrytan": {
+      "publisher": "garrytan",
+      "source": "https://github.com/garrytan/gstack",
+      "version": "730a1017d1a15a8c0c214b820b3865b6e2a32547",
+      "license": "MIT"
+    },
+    "hermes-openai": {
+      "publisher": "openai",
+      "source": "https://github.com/openai/skills",
+      "version": "49f948faa9258a0c61caceaf225e179651397431",
+      "license": "Apache-2.0"
     }
   },
   "bundles": {
@@ -3092,6 +3131,876 @@
       "treeSha256": "f2db67baef56b712059a49435e88ed496fadfa9d23792c7585d638f91af7bca1",
       "skillSha256": "3a7f5e3b2886a6706eb8ac18a2e3119ae16c3c1009a2d370afcfc520b41f64c0",
       "bundleSha256": "0e53fba0076fabca1227eb69e712f716f435b26df0c73c27b7801460d9dd829c"
+    },
+    "100m-leads": {
+      "origins": {
+        "hermes-getagentseal": "100m-leads"
+      },
+      "name": "100m-leads",
+      "files": 7,
+      "treeSha256": "17f41a82868405aa53f980ace455844b23e92523ed1a7e0c9bb677e4f1c08d92",
+      "skillSha256": "68fd4e5c5243a6eeb314477f6b47693d95df9a772b892097cdbb743c64bcb798",
+      "bundleSha256": "5b282837460480ca0b6545f1be6438873594e96e3bc89871d3374e99a4a0f38d"
+    },
+    "100m-offers": {
+      "origins": {
+        "hermes-getagentseal": "100m-offers"
+      },
+      "name": "100m-offers",
+      "files": 5,
+      "treeSha256": "8d216261eb1990f22af67ac7b7971843391cb80c0efd2861e7a210cf05ef70cc",
+      "skillSha256": "599a95f494b8688186b6b236ce883c8c08b6d5a7c53fd6362183d9ccbef489f7",
+      "bundleSha256": "aca2212fc2513bd6dceef45ee8f46a4b7bb26032e2293571e52e7ab0fcce05ae"
+    },
+    "12-principles-of-animation": {
+      "origins": {
+        "hermes-raphaelsalaja": "skills/12-principles-of-animation"
+      },
+      "name": "12-principles-of-animation",
+      "files": 1,
+      "treeSha256": "28e5a73940430b4e231f4dbd28a23c1659b53d2ccd1d16aa3dc93c29c8e9a7c8",
+      "skillSha256": "2027056a645c5ffdf17047d0e74b78a60c414d91da45d983ffd452548ee1e1ac",
+      "bundleSha256": "fbb0cf82158cf5dc7a3a120c4194cbf878cd9e25c8dd38f3e6e3b9b57550ad7d"
+    },
+    "21st-ai": {
+      "origins": {
+        "hermes-21st-dev": "skills/21st-ai"
+      },
+      "name": "21st-ai",
+      "files": 1,
+      "treeSha256": "0d6f65d8083661ec3898c1c050b90d1ed601c5ef08beaa8a364fd3f6fa6b9922",
+      "skillSha256": "229119802d835ec000e860186ffab60dac272b7aeb2ef2fd90d5f9780c786012",
+      "bundleSha256": "3c030589c0902d3d050ac24b1151c6f53a58b847e26b084af1363823ec574481"
+    },
+    "21st-ui-build": {
+      "origins": {
+        "hermes-21st-dev": "skills/21st-ui-build"
+      },
+      "name": "21st-ui-build",
+      "files": 2,
+      "treeSha256": "71b18f8461b290d3251c808ddfa595ae6b4c458f91a38792f442bede8f57ecc6",
+      "skillSha256": "151dbc3e97289a4ba945438f6552c0f597a40d8b5b1dc5d917dd9a5b65389641",
+      "bundleSha256": "fa815dd97171d1c2f936e698bd3b6348b43171ba4a54b7f934771b07671892c1"
+    },
+    "adversarial-ux-test": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/dogfood/adversarial-ux-test"
+      },
+      "name": "adversarial-ux-test",
+      "files": 1,
+      "treeSha256": "4c729642b37951da2314b9c22a8c0c815700311429ba2203b0b671153321b606",
+      "skillSha256": "d687ee7727174fd58acbe638038b207f7fb86ea27603a34cb3b0f1b0889b0dd7",
+      "bundleSha256": "9ff0836911936058e14e58be00ff4c6de1b302a8629ffd0eb52fdea556befcb3"
+    },
+    "agent-merge-conflict-arbiter": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/autonomous-ai-agents/agent-merge-conflict-arbiter"
+      },
+      "name": "agent-merge-conflict-arbiter",
+      "files": 1,
+      "treeSha256": "4fd437213e045b93a7ec7d03a0768f28bec2de250cab99976b967ae5308e1547",
+      "skillSha256": "f8b1a0cf2392a1da0d3890e1ebc6429b1edb83a8f076e104b8f7c8cb7465d1be",
+      "bundleSha256": "dfe3a8fb810f65736a34265aa70cde9a1bbcedfb65281edf4f01123cf62a7549"
+    },
+    "airtable": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/productivity/airtable"
+      },
+      "name": "airtable",
+      "files": 1,
+      "treeSha256": "a929f09edcebd84aa0aabc305be5baaf7236f7e1aaf8c24ce90186b8cba6d407",
+      "skillSha256": "fd4dd94b2474126e2f57e72ee943b9bfed07e88cc04388522debdfc0f04c3c6b",
+      "bundleSha256": "b0838ec041832f999f2e4a5d21f954bc9c7a95773b85e12f54b0f2b594504cf2"
+    },
+    "antigravity-cli": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/autonomous-ai-agents/antigravity-cli"
+      },
+      "name": "antigravity-cli",
+      "files": 2,
+      "treeSha256": "4735344fcd1a4ba3465f4babd1ab956ed8515881dfbc245959b892374bedd383",
+      "skillSha256": "d697957e832c0c17c807464d106a471b8be15f573049b1f008c700ff89506e4a",
+      "bundleSha256": "d5a1281ebd617752b23ceca0d52597f06a7c12523841e7a345951b1821f75192"
+    },
+    "apple-notes": {
+      "origins": {
+        "hermes-nousresearch": "skills/apple/apple-notes"
+      },
+      "name": "apple-notes",
+      "files": 1,
+      "treeSha256": "c5b0af2e5739beb5d5a815d6ff45b4d5f6b18153eb6fa646d3fa62428ece19c1",
+      "skillSha256": "1ba042cb17e3aca06a68415526e926ada464bf873c8592c3326125cd72cb397f",
+      "bundleSha256": "ec241798cd9cce50e259d46245249ff32d2b23726c54d7e3ee427354c80c86e9"
+    },
+    "apple-reminders": {
+      "origins": {
+        "hermes-nousresearch": "skills/apple/apple-reminders"
+      },
+      "name": "apple-reminders",
+      "files": 1,
+      "treeSha256": "882380818c40f1755ed770679964cdf74e41f722fc75bdc88cc03422330e4b43",
+      "skillSha256": "ee5084f2d7ec196488bef2c74248fb3d8328d1b2e3277ddda3f0de9da6fc7131",
+      "bundleSha256": "df0e9b0ec61313a54bd6d0e7f16f0c718d201056f6ceac535a4cd3dbc03e47d4"
+    },
+    "architecture-diagram": {
+      "origins": {
+        "hermes-nousresearch": "skills/creative/architecture-diagram"
+      },
+      "name": "architecture-diagram",
+      "files": 2,
+      "treeSha256": "67fcdafa8a8691ad1aca328267ab48d16c74517487f4d7086fd6c58ec66b0fd1",
+      "skillSha256": "0e7e2736aafe052e409c2ad27863d51ef3007c116711e584033787ccb5d99d3f",
+      "bundleSha256": "d4f0ee2128776c351d6ca0a2320520f78f872e2bdaaf1c8cb1e0a138743ea61f"
+    },
+    "arxiv": {
+      "origins": {
+        "hermes-nousresearch": "skills/research/arxiv"
+      },
+      "name": "arxiv",
+      "files": 2,
+      "treeSha256": "61eb4f7844d01b99a1133c3491bad20ca398ea9b11aca91ec5d76de65552fcf3",
+      "skillSha256": "f748e9affbbfc511c77766c9d2d572ff7efc736e0e29cdc1249b717b0fd4ab52",
+      "bundleSha256": "ccbb538b2ebf5316b31fe41582dbaedacfab0d280200e73c1f41e0366b016593"
+    },
+    "ascii-video": {
+      "origins": {
+        "hermes-nousresearch": "skills/creative/ascii-video"
+      },
+      "name": "ascii-video",
+      "files": 10,
+      "treeSha256": "52dcd76e4edd2b84803cb3f5a2caf6518768301bc707f07f6c6f1f4772e01a5c",
+      "skillSha256": "3bd3f39985a52954e2693866608bd8105f4dc0efbca5b6baa3045c2b641bda26",
+      "bundleSha256": "7eb8977b23df1d88e66451af41bdab8e6b67924f4d9ba2c484e980d0c2b1e765"
+    },
+    "baoyu-infographic": {
+      "origins": {
+        "hermes-nousresearch": "skills/creative/baoyu-infographic"
+      },
+      "name": "baoyu-infographic",
+      "files": 47,
+      "treeSha256": "57abcda6d355d8f9270faee2212c5fb1fc87a65ede3f95427caf54601c94d545",
+      "skillSha256": "2922677ca6d3c75646cc7bc455ea4f5f6314fc148060ca84d679d624bfdc52ee",
+      "bundleSha256": "85a14685beff67593277adfaef27a37773eb2a50ab90041db0693f86da1a891f"
+    },
+    "blocked-page-recovery": {
+      "origins": {
+        "hermes-nousresearch": "skills/web/blocked-page-recovery"
+      },
+      "name": "blocked-page-recovery",
+      "files": 2,
+      "treeSha256": "a0933f07baf1a52213f0a45aa2502ff9fab8a330c4a3171bb27899b5805f3511",
+      "skillSha256": "5b9002467f533780599d47ae1231e0f9489d7c430ed973209f9293a61aab8387",
+      "bundleSha256": "568a141bddcc64a6c8fb8112778c525fea6b9433d8299ffd4e9ff96ab94ec706"
+    },
+    "box": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/productivity/box"
+      },
+      "name": "box",
+      "files": 11,
+      "treeSha256": "1938895da4f91b2e3deb422ee41e41ded1c94e74b929c1de8a6ee335e7110fe4",
+      "skillSha256": "e9672412333de4feff348e6dc387d9022d32005247360347a10a7131fb87eb13",
+      "bundleSha256": "e9cc474606152c5877c3fd7bd11f5fa2ae1cae50d2e7e38d893039e61b7d808f"
+    },
+    "claude-code": {
+      "origins": {
+        "hermes-nousresearch": "skills/autonomous-ai-agents/claude-code"
+      },
+      "name": "claude-code",
+      "files": 1,
+      "treeSha256": "e5cdd9edaa0c4074daa21ed16d38325e154c3b6e9c1e5ebe67d80b5fb82782f7",
+      "skillSha256": "5a5cc2dca7d600700c7c182c5b54a2e427c5d1ec37f70ca84a28d28c83cb44ac",
+      "bundleSha256": "e17b9e1847198e9c745757b06bdd1aece01f1e5c32cf3ade2cfea4bb59c60888"
+    },
+    "claude-design": {
+      "origins": {
+        "hermes-nousresearch": "skills/creative/claude-design"
+      },
+      "name": "claude-design",
+      "files": 1,
+      "treeSha256": "f18db7712e18abef46a90779bd9a6fa0c120343ecec36385f7a3d6897ff6a501",
+      "skillSha256": "7f298ce7f6b6c8bec086821fde283f41b02b10b15caa587c739ad0fe80e96ce7",
+      "bundleSha256": "4312fdb0269854ad8d943ffc09e571e76cd02f953d99199a841887a6ad73b503"
+    },
+    "codebase-inspection": {
+      "origins": {
+        "hermes-nousresearch": "skills/software-development/codebase-inspection"
+      },
+      "name": "codebase-inspection",
+      "files": 4,
+      "treeSha256": "34e32f515275510e26a653430764f204f6b74384fd472c663cf4c6a4f41aa803",
+      "skillSha256": "f481ae1b1aba24ba02563b24144501953d0ee7187c3d72a4981701b38eaecdcd",
+      "bundleSha256": "14db94a0ed4dd7217581e3ec02468a33dc0d31c442298aa860dea52a38a397c5"
+    },
+    "codex": {
+      "origins": {
+        "hermes-nousresearch": "skills/autonomous-ai-agents/codex"
+      },
+      "name": "codex",
+      "files": 1,
+      "treeSha256": "fd3e218aa4725aed8ed83f07214b54240834e10c662485833038e72ca32f1a8d",
+      "skillSha256": "1b15b57bcaba128b83ebe9f050b6873958198a1570bc801d4ca0406fb7e3271d",
+      "bundleSha256": "8ff77be28c78f6f2b1937473f9a5632294f8abaaf22203cbf9e666e5fc8689ba"
+    },
+    "comfyui": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/creative/comfyui"
+      },
+      "name": "comfyui",
+      "files": 33,
+      "treeSha256": "a1474936bcce873970f61527a323964e66fc947227157d7675b54536ee5cde3d",
+      "skillSha256": "1013a06bf6accc0cbcb43a7dbb6e31130ed7e692b4db454877ccb38fbe66815e",
+      "bundleSha256": "9b6c3b5ed927dad8b65280b9d7f7bac74929c9eee67add3027006ab8a578ed1c"
+    },
+    "competitor-news-monitor": {
+      "origins": {
+        "hermes-nousresearch": "skills/research/competitor-news-monitor"
+      },
+      "name": "competitor-news-monitor",
+      "files": 1,
+      "treeSha256": "fbf440e4650b515337149fa89f0f4599e6422818e70b66cf772c374264f0c4c4",
+      "skillSha256": "d8fd2a3a26ff45455709595132a092825a48f6c9dd3bcc98b06c1a43eaa7fcca",
+      "bundleSha256": "6dc55da6076e72a77662ebbf03732ebf911112a4a68d237597f70e63cc31c7d6"
+    },
+    "hermes-computer-use": {
+      "origins": {
+        "hermes-nousresearch": "skills/autonomous-ai-agents/computer-use"
+      },
+      "name": "computer-use",
+      "files": 1,
+      "treeSha256": "44f602349e81d1b21dbc585e931f685021cd9277fc1f5682ceffa431b08b7392",
+      "skillSha256": "1285c93412beed3b8851595d71f49346aca99b1192b10d913b539035fedd2056",
+      "bundleSha256": "29347d1c775afeb74898370739ae1f738990ad8abe741c597bcc018340944243"
+    },
+    "concept-diagrams": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/creative/concept-diagrams"
+      },
+      "name": "concept-diagrams",
+      "files": 20,
+      "treeSha256": "7b22936230913a50eb600ec6fbb882df43d0d08a019a0b8b72598e9eccc2a4c6",
+      "skillSha256": "ae9bea1de66fb6e10a03520356458f7b3abf10fee5bd74d056f9ffce408bd558",
+      "bundleSha256": "7429fc2db885acec47fc201510e1a29d64c0e526ae863dea898b2b5b3e8888cb"
+    },
+    "creative-ideation": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/creative/creative-ideation"
+      },
+      "name": "creative-ideation",
+      "files": 28,
+      "treeSha256": "a97e7ac6e54b41ab53ac36c960b90e3da84db1b318991aef0c2e99e7932fe463",
+      "skillSha256": "b0b2a36387ecdf363550a341ee6941fe4fae0443564d730c0121a6a66114f36c",
+      "bundleSha256": "79955428840f106c8a145b5a5fb71dee7ff9a6d92d6bd98416f79b59d2cbbd4e"
+    },
+    "design-md": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/creative/design-md"
+      },
+      "name": "design-md",
+      "files": 2,
+      "treeSha256": "4462c71acdec50ba26539c3df224f3cb054a425b1fe4da08550caf0a2430fe56",
+      "skillSha256": "7ed56bba40ffc9573fa51b33b2424f37fb5f774e9ecb7e76e737797afd0b62ae",
+      "bundleSha256": "04665b30f3d13ad01831ad6c3951d019ff18949a53e08d162d6c47702c9fab16"
+    },
+    "docker-management": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/devops/docker-management"
+      },
+      "name": "docker-management",
+      "files": 1,
+      "treeSha256": "b0d15945f8bf0ed98164d89d13021a30217bef0fff4e7ee256bd6c962ddf0eba",
+      "skillSha256": "6425a2cf3f682f4b6812522dcb7ceaea7dab9ba0fbf159fb900280edc5f69e50",
+      "bundleSha256": "c6fb29a18eaf0ba1a54601ee871be41aac7abbd099a26d1b46b83687f141cd03"
+    },
+    "document-to-action-items": {
+      "origins": {
+        "hermes-nousresearch": "skills/productivity/document-to-action-items"
+      },
+      "name": "document-to-action-items",
+      "files": 1,
+      "treeSha256": "a651e245d146da2da571164f6c82306d361fdaa0efaf1e0935a1ef2bb3c434e6",
+      "skillSha256": "033f65062760ad4a58e6e4fc12340d4fef1c9556dbb075ad93fb4edb333a80ad",
+      "bundleSha256": "5edb05aa7b45db68839186dcacddcec36b564e850a32a6ac314d601e45b4bc6a"
+    },
+    "hermes-docx": {
+      "origins": {
+        "hermes-nousresearch": "skills/productivity/docx"
+      },
+      "name": "docx",
+      "files": 12,
+      "treeSha256": "065271fcb0be43e7854ca958f3f87fd765796a6c67aeaf4dac5d58f132d88a72",
+      "skillSha256": "9678b14d5e7841d588b969f6a4696cd46bcc46c3e4ac1479edc7656a051aa5ff",
+      "bundleSha256": "981f259897f5eca4819f72c660c3001a43fcb112716b944655ddaf38f3f883a2"
+    },
+    "dogfood": {
+      "origins": {
+        "hermes-nousresearch": "skills/software-development/dogfood"
+      },
+      "name": "dogfood",
+      "files": 3,
+      "treeSha256": "9525eda75ed6575fe4a7f6594317bd1822b03e4b3048a7798a8adac3062927c5",
+      "skillSha256": "b0c93d87d160da63ad489743880bdcee634ccb7f5b68c15a668ef80048b37916",
+      "bundleSha256": "7cf73ca5b40e1d4be830a18a72430a0c670ccb129f99c0b43946933be5a03039"
+    },
+    "draw-your-font": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/creative/draw-your-font"
+      },
+      "name": "draw-your-font",
+      "files": 2,
+      "treeSha256": "13294582443aa46ab474748d066adf1c86de1aa782ca29b5ef4cb72de5e4c418",
+      "skillSha256": "4af4d74f055d789b4b8a1bf770f0e9633e709dfeef64a5b77e2097d9ffca6ea2",
+      "bundleSha256": "0733249198111b9c385d9035fd7389498cb732c9654cc4b7b6dac63bdd7af700"
+    },
+    "dynamic-workflow": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/autonomous-ai-agents/dynamic-workflow"
+      },
+      "name": "dynamic-workflow",
+      "files": 1,
+      "treeSha256": "9200e6164bf7e2a475c260eb4c4b20876ea755fe93c499697e1a8508963bf1f0",
+      "skillSha256": "a030cce5a966e68b5b283fd530416adbebd6c1dc10c7592edc8d96bcffb2edc6",
+      "bundleSha256": "13739ca48581e2ab06cfba10dff17c2e92cd263bf8b91eb62caa2782a30d98b9"
+    },
+    "email-inbox-triage": {
+      "origins": {
+        "hermes-nousresearch": "skills/email/email-inbox-triage"
+      },
+      "name": "email-inbox-triage",
+      "files": 1,
+      "treeSha256": "630de8267eb36917610d377ff3c43352c6d735da836e633daf2719d81cd5f9e7",
+      "skillSha256": "24d6729f777b92f4bacbb78f98b38483da826101e3d83a1b04ff6014d13b1ac6",
+      "bundleSha256": "b99b18cff3e5135dc834c804bbad774b6d9e042b185017da4be9c4fd6ebf0468"
+    },
+    "fastmcp": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/mcp/fastmcp"
+      },
+      "name": "fastmcp",
+      "files": 6,
+      "treeSha256": "bf55ee66bae6542138e61533be393f181a48ae7b6542278be36fab5d17263358",
+      "skillSha256": "f4072408b8b5e4bf170deae0db48534ea838f45200f86c8735f595331180cc08",
+      "bundleSha256": "13a63a0c48811bb04a00021f1810c1ba34290a2fa19a78051a8ee4479887fa86"
+    },
+    "findmy": {
+      "origins": {
+        "hermes-nousresearch": "skills/apple/findmy"
+      },
+      "name": "findmy",
+      "files": 1,
+      "treeSha256": "8bca64ae9fea429651bbe1aa2a093ec61419117f1621b593aecc03ca555b25e4",
+      "skillSha256": "e35d4d165daadfd066661df59a202a4159c5df41b77642884d3656830054d6bc",
+      "bundleSha256": "8b416a5e6897b69e06c443364d732f2cc8e39c58202b77490cf3a1ce9293afa4"
+    },
+    "gif-search": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/media/gif-search"
+      },
+      "name": "gif-search",
+      "files": 1,
+      "treeSha256": "8178ecf7eb4172844911668eb76a692087d4c249b48277064cae2d6d68442dba",
+      "skillSha256": "a8349043740a8805d4ebfeb3a21f67ec0e9a9733a84f96403ca142c88a312b5d",
+      "bundleSha256": "f13736ab71103b3c5a8a7a52d14d37a473d7f8d0bdb38c35de16feac03d866fa"
+    },
+    "github": {
+      "origins": {
+        "hermes-nousresearch": "skills/software-development/github"
+      },
+      "name": "github",
+      "files": 17,
+      "treeSha256": "6e0e36a4698241a42c0a6474c93aa8c52f901a9554a5451b6f83952ad91ed9d0",
+      "skillSha256": "9d70e7c842fe7db75b5a50526552a69862f5bcfc1e59aa93785241649a09d5a3",
+      "bundleSha256": "892d7d890f6282e6ff63bfed50f709f0a4b4aab342bd44ba41368ac423893bcb"
+    },
+    "google-workspace": {
+      "origins": {
+        "hermes-nousresearch": "skills/productivity/google-workspace"
+      },
+      "name": "google-workspace",
+      "files": 7,
+      "treeSha256": "75a5d68dd60ed4dfdfaef6930c675361f035dd833c270a4b71dc4ef602ad7f0d",
+      "skillSha256": "4ab062fe5131d123a6c4f1297e58c7f75b8d517fd282b68547da7ebfabb2a0b9",
+      "bundleSha256": "0d9a2323da3349b1ad8b57bcc1fe26940a971567fe8e3021fe386e815578ef21"
+    },
+    "hermes-grill-me": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/software-development/grill-me"
+      },
+      "name": "grill-me",
+      "files": 1,
+      "treeSha256": "453d3dbe46af225fa97ce964c25d1cd249580a35fcfb767e2bc5c4f8f902de40",
+      "skillSha256": "6e3b3b81c1ad3a0b3ba3d36ec725e376d225e7867bfbf23a5129cf245e94bb0c",
+      "bundleSha256": "52e2c06bbdddf5ceeaa677441db1b92aab3696f154252b6912b421719db050fc"
+    },
+    "grok": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/autonomous-ai-agents/grok"
+      },
+      "name": "grok",
+      "files": 1,
+      "treeSha256": "86576581cf352d5cb5c4c8a5bef87a41fe814816c7e734e515eacf4fe5fdbd94",
+      "skillSha256": "51623f5627eb62c739497f158267f6192c952a2ba73c6ed4591856561f3b207b",
+      "bundleSha256": "9b542f6801566e9ad1bfc62ad72b907307814366796b98fdf0d33ca211650633"
+    },
+    "grounded-citations": {
+      "origins": {
+        "hermes-nousresearch": "skills/research/grounded-citations"
+      },
+      "name": "grounded-citations",
+      "files": 6,
+      "treeSha256": "2b8a4acaef84d472db1363125562944b418a4d0e8b9130d2a69022c00c3b2551",
+      "skillSha256": "58a7adfc5dc2a70a899efd49095216be1d0aa8f2a2b5edaf3f772dbe15585390",
+      "bundleSha256": "4f0a173382b8b416d9e941bcfae2472bbdb4c5e7d6dec368d937d748eee2e765"
+    },
+    "hermes-agent": {
+      "origins": {
+        "hermes-nousresearch": "skills/autonomous-ai-agents/hermes-agent"
+      },
+      "name": "hermes-agent",
+      "files": 24,
+      "treeSha256": "4621a8faf54e2c21167d35e1bf4e6fdf0a0a8a1560b961ee1d7624e54608656c",
+      "skillSha256": "ad7a4da93d316f33c51996b3669d56e65ca440a296bf522c5801d9d0e2d6c112",
+      "bundleSha256": "484522d533ba6863cb4738839e9886da4abbb92451937a9aebce90c8362dd4a8"
+    },
+    "hermes-agent-skill-authoring": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/software-development/hermes-agent-skill-authoring"
+      },
+      "name": "hermes-agent-skill-authoring",
+      "files": 1,
+      "treeSha256": "74f5decf8653d46538b11a93232b24a6022da7f2340449f1defeefa19e0fba5b",
+      "skillSha256": "9cfb1341d276908fbced52e1e8ff81b4dc95aa92361684dec98e9a5cb5fc3db5",
+      "bundleSha256": "4261da51a9d33c6f00525e05a906926368a014200133f378a5b4959aa31cee52"
+    },
+    "himalaya": {
+      "origins": {
+        "hermes-nousresearch": "skills/email/himalaya"
+      },
+      "name": "himalaya",
+      "files": 3,
+      "treeSha256": "370391272c3e8d06d6761469a16f5f814b611349facc4f455bac383457ee62df",
+      "skillSha256": "0f6c9bb4c0a5c4f4627e139b6beb2b1ba0addd7145895196528b8125929e3837",
+      "bundleSha256": "b789561a2a313fb92749c6d731901930d2af648c6c335abf109b76d930a93175"
+    },
+    "humanizer": {
+      "origins": {
+        "hermes-nousresearch": "skills/creative/humanizer"
+      },
+      "name": "humanizer",
+      "files": 2,
+      "treeSha256": "7e4088f53e63e91e3d42508a49cb3f41b2c33e5b07a4b4335af21ff62786b3b9",
+      "skillSha256": "887d5e3467a682da9b166e5293007f8bbbc299f8a6718ae00f26161b7d062b04",
+      "bundleSha256": "c1fb92820680dd4129bc825401373c5bba128b2089b3577de3ae51690e2e3c7f"
+    },
+    "imessage": {
+      "origins": {
+        "hermes-nousresearch": "skills/apple/imessage"
+      },
+      "name": "imessage",
+      "files": 1,
+      "treeSha256": "d9236bcf61c1321392844d0b2d6dfd81dfff87a1d0650329a61340cd57eea0e3",
+      "skillSha256": "bc68b1648e301409bc25b1084ec26766213ca9f3c1b2fd3d3d6ebe3dbde9e967",
+      "bundleSha256": "1d06b7dfe22e21b9f7414554bfeb77a9c7ebef33edf906620969c659a690c35d"
+    },
+    "inspecting-hermes-desktop-dom": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/software-development/inspecting-hermes-desktop-dom"
+      },
+      "name": "inspecting-hermes-desktop-dom",
+      "files": 1,
+      "treeSha256": "a3dba35078b8ac7e1dd67e71f7b8c505a31eebab43e51f75570ec83917589b4a",
+      "skillSha256": "8dfdcf2fe3797beec4297ce629e62395d7a69ec2691fc00ef25bc6273139cbc4",
+      "bundleSha256": "46db39350f2715efdc2e478e6006df8c5443cb4d06611de27f8296cb642c20d2"
+    },
+    "investigate": {
+      "origins": {
+        "hermes-garrytan": "investigate"
+      },
+      "name": "investigate",
+      "files": 2,
+      "treeSha256": "3f02fa574cb51409828b3f32a81c5c8378773f79527cb1dbddbb0ad7de702544",
+      "skillSha256": "be291fc3cac60eecb14be2eb270713bf52b7ea7f84f4ccb94600b20ff45989d9",
+      "bundleSha256": "0f8f41baf53fe829574c9cff981b09af5730aecd5c4ab3810ed909ea8122d4db"
+    },
+    "live-dashboard": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/productivity/live-dashboard"
+      },
+      "name": "live-dashboard",
+      "files": 1,
+      "treeSha256": "7a4857af5cbf9030910b0d0ac34fe46bb95b672daf2fc629ba393cf893b0f783",
+      "skillSha256": "8232300ca251f11b485cc30b0306a3e9af8f75553545b7683e3951f470b67ac7",
+      "bundleSha256": "613f4f76f9e10a2ed9b26f66f76ad6cc9ccd0a10d8214f39ce422922e975317d"
+    },
+    "llm-wiki": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/research/llm-wiki"
+      },
+      "name": "llm-wiki",
+      "files": 1,
+      "treeSha256": "67151525743fd6b00a75713cd3a8768f690de47f3623d59097f2ce6ddef6b6a9",
+      "skillSha256": "0229e37c1783fcac5b77cfb3242703666cf4aa472d2ae85b6bd5279756b515b6",
+      "bundleSha256": "a9277cba59dbc4a019bb3573794d988f62062016862438ae08640687a562c8ce"
+    },
+    "manim-video": {
+      "origins": {
+        "hermes-nousresearch": "skills/creative/manim-video"
+      },
+      "name": "manim-video",
+      "files": 17,
+      "treeSha256": "26660193261419be436f75814d7f809155fdb77475c35c9969c58b74117e93a5",
+      "skillSha256": "1d01dac6609458644c857adc8f800354ea15ea976ca6ad9e395572470d7298bf",
+      "bundleSha256": "926ab9f82b03b74ae086f70d8372ffb3704cd979457293a5f46ad11ca9272c47"
+    },
+    "maps": {
+      "origins": {
+        "hermes-nousresearch": "skills/productivity/maps"
+      },
+      "name": "maps",
+      "files": 2,
+      "treeSha256": "4191f49f7c208ec193b57ab59f14f44ed5d47d3c6681ab307328c26bcf4cc0f2",
+      "skillSha256": "775ef9f79be9cd147bc81e0c4a4ef952230a04736a6082f44dbac78554ef89ab",
+      "bundleSha256": "4cf790cdd0936b8ab9fa2922b9d50f260a5821c7c7034839129d89783b3a0c50"
+    },
+    "mcp-oauth-remote-gateway": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/mcp/mcp-oauth-remote-gateway"
+      },
+      "name": "mcp-oauth-remote-gateway",
+      "files": 3,
+      "treeSha256": "851fc8617ae406de308c65e9f2d77486b78b80042bf317494bcdd36afddf01d1",
+      "skillSha256": "a96e1e3a8c909265fb854b1dc20c067ddc752305cce866ec155f3b343550e840",
+      "bundleSha256": "43cd85827fda061d3d21094fcd99cfc6625eb9f7bc7d614b9f9311afa378f574"
+    },
+    "meeting-action-items": {
+      "origins": {
+        "hermes-nousresearch": "skills/productivity/meeting-action-items"
+      },
+      "name": "meeting-action-items",
+      "files": 1,
+      "treeSha256": "caead1e8916306166f8c03ef70b61aebf6484d3f553120704a0d8cc1f0c23767",
+      "skillSha256": "6ded7a0670631fac9b968b3a0568e4b86b7432f5990f6b72cc1e64476c8c596a",
+      "bundleSha256": "01e9979b2044422d8dd5c5bc88b4129cae9d6c8badd196ab31d8cebd67676316"
+    },
+    "microsoft-office": {
+      "origins": {
+        "hermes-nousresearch": "skills/productivity/microsoft-office"
+      },
+      "name": "microsoft-office",
+      "files": 34,
+      "treeSha256": "e3c0f250ec3b6e863a762f4a89cf066d29980922dd2027d4fe0908f6de87525f",
+      "skillSha256": "185e08e0cda5e6c2258d9915608dfac9d5bf991d9b2d3999c85b180e7a135fc6",
+      "bundleSha256": "8efd07bec36cea9dba9f19cf630875e85b75ae7221183472417de91481a5ac4a"
+    },
+    "node-inspect-debugger": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/software-development/node-inspect-debugger"
+      },
+      "name": "node-inspect-debugger",
+      "files": 1,
+      "treeSha256": "985db18ef9b988b9475ba83542c6ba6f8749b5204d35c1a82f47177acfbc48d9",
+      "skillSha256": "422eed9a0997182c5b197a8879ab194647799d69e573000e53b65b8708cf3a77",
+      "bundleSha256": "bf681ed096b41492ac87f7a9de4d597362cf92190ddf1d4ebfbfc30e2d0b67db"
+    },
+    "notion": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/productivity/notion"
+      },
+      "name": "notion",
+      "files": 2,
+      "treeSha256": "5a497b5c2ce2078939bd7fe56ee1180b9012b9140ec139822e1cec1e53af40d6",
+      "skillSha256": "e5aaf194f2688223890cb2eb6cf5ce866e6390082f1dff845c9e37a25fe0bfee",
+      "bundleSha256": "be427c03cb5f5d1347337b5c8d1ac37d48738187263892a4631c105dac56771b"
+    },
+    "obsidian": {
+      "origins": {
+        "hermes-nousresearch": "skills/note-taking/obsidian"
+      },
+      "name": "obsidian",
+      "files": 1,
+      "treeSha256": "5e38b6269b0adce1e34c7191cdaf6bb32c4540b20172ba0b9c35e3d19ef4bc55",
+      "skillSha256": "7aea4e8f89f94ab2876d79898d10a5d4cdab31390c53f72ad6934b071179f826",
+      "bundleSha256": "99587949bb4bbeb762f5acb28e608adf1d5a6e08bba5952d755f59b2a6787fc5"
+    },
+    "opencode": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/autonomous-ai-agents/opencode"
+      },
+      "name": "opencode",
+      "files": 1,
+      "treeSha256": "8a535b1b86b12b9dd217f15c7289c678e02853386da8ba678289e8bcd144b508",
+      "skillSha256": "885582e6f2d5b88f431c5a0bc3b69b88f5aab701774f91572487a6f4e4679a0b",
+      "bundleSha256": "3c8bf088690d5ffce47080f6a3be6db5c9c7b42ec92342b4efa6a1dd5001a532"
+    },
+    "p5js": {
+      "origins": {
+        "hermes-nousresearch": "skills/creative/p5js"
+      },
+      "name": "p5js",
+      "files": 17,
+      "treeSha256": "38f5f4f5fef4c68df89309c3f2508bcf529539ba5858e9199a0cc23c7e27d078",
+      "skillSha256": "27b5a715bdcfbb5a323a4211905bf247f9c027445faff451a99fb26ac8df6ba4",
+      "bundleSha256": "095c83133bfaccd7242e9cc2bc7c3bd65d76313330617257bf0c9e7806273740"
+    },
+    "hermes-pdf": {
+      "origins": {
+        "hermes-nousresearch": "skills/productivity/pdf"
+      },
+      "name": "pdf",
+      "files": 21,
+      "treeSha256": "bd9af91e3ff69718a8f8dda3893a095e6740d7424dfcade5684e05341126d416",
+      "skillSha256": "11126ee5460ff6b0699514198a46ac7c2ff2dd4c6c03ac99b81ac3f5b9d37cf3",
+      "bundleSha256": "c0d44bea80022e607a03e8f4747ba3788d6e746e4afd4606ef7cece674d7c537"
+    },
+    "popular-web-designs": {
+      "origins": {
+        "hermes-nousresearch": "skills/creative/popular-web-designs"
+      },
+      "name": "popular-web-designs",
+      "files": 55,
+      "treeSha256": "1a068e4a6d3e33895d002bad87ce458ff0fb71fad1e15b2ebf40d5384d265a8e",
+      "skillSha256": "3551eba639022a414cce013b96458bd595bfd6fa1d4c71ad819d36ae8b03edfc",
+      "bundleSha256": "617a80bbdc8cb5971d246905a2a18ebdc0b44d71e8ddb862affc6849d1480c00"
+    },
+    "powerpoint": {
+      "origins": {
+        "hermes-nousresearch": "skills/productivity/powerpoint"
+      },
+      "name": "powerpoint",
+      "files": 8,
+      "treeSha256": "41bfa8bc9a3eb70fa9b5d51f0aa8d17814c233b0805fd5c25335b6b5b120b1ef",
+      "skillSha256": "b71d29d9809c4464d7f8d10afabf4f22f6a26c647cf7aacb6f9faf196ebe82f2",
+      "bundleSha256": "1e6cee50b74739b66a9e2a0e0a66e20ef1e3e0bc54de5ec217735bfb20e2623c"
+    },
+    "pr-lens": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/software-development/pr-lens"
+      },
+      "name": "pr-lens",
+      "files": 5,
+      "treeSha256": "c11b341172386dc19a1e74b02d725259d3a6ce8f4fb0cb4fdec51baf15d08d62",
+      "skillSha256": "b11e1eba1f74fd91d8b7c4d4462dde741b1883332c7059fcded88c986a1f19b5",
+      "bundleSha256": "7bdabc3b8ccb6bdb351fee49114186aa90f56ac478f7036e7db60a02c9d9e58e"
+    },
+    "pretext": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/creative/pretext"
+      },
+      "name": "pretext",
+      "files": 4,
+      "treeSha256": "26d86fdedddfeda435b09d416d0afd284ee60af731a211fbb1019176b82f554c",
+      "skillSha256": "8c8e1ab1be9da016a787024d7a171ea66d0723145d922304ff6a5052a146df16",
+      "bundleSha256": "7cd6eeda6199e2e2e2222b772cb7ab97c73588806fc09f8144b17c338345bd59"
+    },
+    "product-price-monitor": {
+      "origins": {
+        "hermes-nousresearch": "skills/productivity/product-price-monitor"
+      },
+      "name": "product-price-monitor",
+      "files": 1,
+      "treeSha256": "7546efd13fb17cc868da6a212f9ccdb88779b89b9781d42110bb0459a44b1d12",
+      "skillSha256": "34f52bd40d41e9713918fd88a831d2b457f147e51e1f67a0a07d1d2e05a6917a",
+      "bundleSha256": "2e542df38e54155d9b6d73b35eae844ecc5aa9d71e07a80c9e82683e53993236"
+    },
+    "publish-site": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/web-development/publish-site"
+      },
+      "name": "publish-site",
+      "files": 1,
+      "treeSha256": "3365d4dee6cbf59df1845acfb7c87f3ef05d7239612187cacab5782e4fc99cb0",
+      "skillSha256": "d6c66ce995d2392be9b8dd56d1305afc5bf643839bfb23a67e0fe21f4a854d93",
+      "bundleSha256": "4605e1f50f72c31cfac8a89498f8d319f2c55af92294ba0856fc1fdccf3375d6"
+    },
+    "python-debugpy": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/software-development/python-debugpy"
+      },
+      "name": "python-debugpy",
+      "files": 1,
+      "treeSha256": "e84f5b9fcdd266d171804dc85656af4bef3da6dcb4354bf020a52bafd1b8cf9f",
+      "skillSha256": "cb1b8b0795a56fa0fd79f80f3363f1ad79d404a6757d6cf547971cf89f21155e",
+      "bundleSha256": "049c607f72126700f8cf4500f9071fa8780f198cd8dc374c1ee885509015396c"
+    },
+    "hermes-requesting-code-review": {
+      "origins": {
+        "hermes-nousresearch": "skills/software-development/requesting-code-review"
+      },
+      "name": "requesting-code-review",
+      "files": 1,
+      "treeSha256": "f82bd17b56cb796a19ad03cb755f55c8005a737b2c6642f17f641490eb5458dd",
+      "skillSha256": "42aaf486451a0fbf916b85be27aa7d3a4e653e11a385223fba92794ec1f2bd9b",
+      "bundleSha256": "cde778f020d84744ac87818b4869842510baf12cd91ee984af76fb6c3285ac1b"
+    },
+    "scrapling": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/research/scrapling"
+      },
+      "name": "scrapling",
+      "files": 1,
+      "treeSha256": "665db41ed59cec4d008d7a27ae771d174e269f9b16e7c22b8d5e7171d039595c",
+      "skillSha256": "ae44f6f4813c292eb37e83c9f3f545d749b863e68fd7fecb4cc0e0579c81751a",
+      "bundleSha256": "affb44d88ce56f75e7823b9002f4ee5b005f9560d467f95f84684c08ae6491bd"
+    },
+    "scrollcraft": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/web-development/scrollcraft"
+      },
+      "name": "scrollcraft",
+      "files": 22,
+      "treeSha256": "38ca2d9cc2edecf4f8a487bdf75a3d2a83e87c74ccc790e208cb684ac54d6310",
+      "skillSha256": "c148e88bb7bbca73a73e827ab8c2cf3f7546006f22cacf513fdcbb2228e80f32",
+      "bundleSha256": "9acd69392b3c75cda0d23be8ae3760c9b465b3fb07496c8746b7685f6b0a1ee2"
+    },
+    "sdlc-review": {
+      "origins": {
+        "hermes-nousresearch": "skills/devops/sdlc-review"
+      },
+      "name": "sdlc-review",
+      "files": 1,
+      "treeSha256": "ba1115a37bda8887efa4710ba73337f895339c618aa29e7a1c261ec672006528",
+      "skillSha256": "ce90e8a3e145cce69c62880dc85921700110879f9290952d6cec28218503155f",
+      "bundleSha256": "916b353f66ac206fbe2e0bdc788c31cc7c7c68ebc67e975cd4839099f30d831b"
+    },
+    "simplify-code": {
+      "origins": {
+        "hermes-nousresearch": "skills/software-development/simplify-code"
+      },
+      "name": "simplify-code",
+      "files": 1,
+      "treeSha256": "6f43be9943998fe5bd1eee6e21ee0cdbdec6d72b525569e7aa61b6c5116eedc9",
+      "skillSha256": "cccb4606a8e156f420707fc82d3bc16b6377967519792f53da599260899bd27a",
+      "bundleSha256": "0c40ffd588c52b6f34f475157537bcea86c2a0aae82b1ffdede9c7649b51ef26"
+    },
+    "songsee": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/media/songsee"
+      },
+      "name": "songsee",
+      "files": 1,
+      "treeSha256": "28f8a5f516db288e245d2ff3cb94a56ef50ed321025d3a573792cd2e380cfd1a",
+      "skillSha256": "d9d8d1394c630bd83329cd54cd8f18e0e3cd140debe31c3ccf5d9667f054de07",
+      "bundleSha256": "f11b00887cc020fcc61c5b606d60a4203cee453a4a623d6840dc57c34ab8d45e"
+    },
+    "songwriting-and-ai-music": {
+      "origins": {
+        "hermes-nousresearch": "skills/creative/songwriting-and-ai-music"
+      },
+      "name": "songwriting-and-ai-music",
+      "files": 1,
+      "treeSha256": "e3829724814ac5b6ca5173f41e7be8b3583ed1e4219eb0f2ff2616269e8f266e",
+      "skillSha256": "5dbf92dc336e9b17be45c35c92a5bb307e4655e39a86617f07b7654678f92583",
+      "bundleSha256": "57ced4c2e6a1ae8cdbb38ba70f8bdd41e936de9ac979f9175ab5f4f0aa35628a"
+    },
+    "spike": {
+      "origins": {
+        "hermes-nousresearch": "skills/software-development/spike"
+      },
+      "name": "spike",
+      "files": 1,
+      "treeSha256": "9daf2fa135ec3ccf47e5ebb74d5a547afe4dbc16832d6278ae29011736059819",
+      "skillSha256": "573d8fc0d6699eaf5308e742402bc02c883152ffeebe14607f164c6c538495c2",
+      "bundleSha256": "2c9e0a380f75106f679fe9602467cc7441756ec7ae58b24f137a8c91b9bca461"
+    },
+    "hermes-subagent-driven-development": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/software-development/subagent-driven-development"
+      },
+      "name": "subagent-driven-development",
+      "files": 3,
+      "treeSha256": "e041964eda7a07c088ee7d60b76a3b5410bb57f9216783af63d3a7e7af146543",
+      "skillSha256": "3e9bad08ddd7246b59966e330df6e5c7ca49ca9251da9adec2d57f2ba14aa455",
+      "bundleSha256": "f84ebf6f38c509b8588ad097e926f5696f7071e7a07f20fa59bf35dff5e9db12"
+    },
+    "hermes-systematic-debugging": {
+      "origins": {
+        "hermes-nousresearch": "skills/software-development/systematic-debugging"
+      },
+      "name": "systematic-debugging",
+      "files": 2,
+      "treeSha256": "0c7a66af2505c13532dbb3b53d633d3357b7a7a728cd33f08e079008127366b1",
+      "skillSha256": "d5f4c32b41fef82acdeb5ce81b6fe9c2a22f8d25a7d5f9f6961f0b9caea0ed33",
+      "bundleSha256": "7517962c67648e7fbb3ca24d844ab59390171d1c18b780d4dc440b38986d7075"
+    },
+    "teams-meeting-pipeline": {
+      "origins": {
+        "hermes-nousresearch": "skills/productivity/teams-meeting-pipeline"
+      },
+      "name": "teams-meeting-pipeline",
+      "files": 1,
+      "treeSha256": "f1c66ed321232f1c1309aa9efcd8b39d61065f5380d4826662767294efc58b98",
+      "skillSha256": "2bb51b45d68d81eac5f7f267d2d987d5210edf171da167e13f220d201c329a67",
+      "bundleSha256": "5fd8309ccbdcf52b643ac93d0ad4a61fcad63fced323f21fa879921c18efc2c6"
+    },
+    "hermes-test-driven-development": {
+      "origins": {
+        "hermes-nousresearch": "skills/software-development/test-driven-development"
+      },
+      "name": "test-driven-development",
+      "files": 5,
+      "treeSha256": "22d6c105c64d05fd75b51417a382ad1eaf111cef74744e720fb2e861fd224920",
+      "skillSha256": "7424d100ebdfd70ed06ae3b839f18e14026ce595ca466a5403eafefe1a50b891",
+      "bundleSha256": "f67f1d7d97beee94af14546c8674e43cdb0116a713ef93f29c2dfebbb460df03"
+    },
+    "weekly-review-planning": {
+      "origins": {
+        "hermes-nousresearch": "skills/productivity/weekly-review-planning"
+      },
+      "name": "weekly-review-planning",
+      "files": 1,
+      "treeSha256": "a90e5f9018e76f6328b63211be584782ac358cb32d351410478d56d655d94b22",
+      "skillSha256": "982a8b6f626574e3715e9fb4236b94791979034dd8641bff73006174bb637684",
+      "bundleSha256": "de257d96e1e9ea4139916a1c8329512b759c9bea95841796bc03958ce6fb5822"
+    },
+    "whisper": {
+      "origins": {
+        "hermes-nousresearch": "optional-skills/mlops/whisper"
+      },
+      "name": "whisper",
+      "files": 2,
+      "treeSha256": "eb9489577b7f41a9406f65cff7c0427d973ca34acc3a846c23ba9a47efc63b08",
+      "skillSha256": "4db9296c11967aef85a6fadcefe21b751db06bbdf25f1654900704dcce90284f",
+      "bundleSha256": "8818a4bb4555fa3ac700c07724408bd4b3c0e762c7df1cf6af6f86292de84dfa"
+    },
+    "hermes-xlsx": {
+      "origins": {
+        "hermes-nousresearch": "skills/productivity/xlsx"
+      },
+      "name": "xlsx",
+      "files": 11,
+      "treeSha256": "899e49ebff87ce2ebd2cee128d4534a714e247a3763aec955276d7a2f4bea69a",
+      "skillSha256": "b302d7ac997843a757ab3c11513ea012889ebdae32f842edb44faa9a4485f19b",
+      "bundleSha256": "edabc931d6a675fd54745b98145dbc2d2af2430f4c5b4c2821631c5209bea36c"
+    },
+    "xurl": {
+      "origins": {
+        "hermes-nousresearch": "skills/social-media/xurl"
+      },
+      "name": "xurl",
+      "files": 1,
+      "treeSha256": "071b72f8d965e3976f2d00b1753017ce7f4ab375e3879a88a7afbb9c2a7beff9",
+      "skillSha256": "5457319ee337284b1152dc9f60146c72685ade489299afed08e0b46ca5a97080",
+      "bundleSha256": "08a7cb41950543e7ac69a9501f8598b99528f6b354db7d230d6f4a7b6fc697be"
+    },
+    "hermes-yeet": {
+      "origins": {
+        "hermes-openai": "skills/.curated/yeet"
+      },
+      "name": "yeet",
+      "files": 5,
+      "treeSha256": "d3cdfc8df34db048863340b4701a1d17ce578b991d66243496b26b9b28a65151",
+      "skillSha256": "4829d4909081e1abf91507fb581e6f566ce7064001892414f32191895b08a595",
+      "bundleSha256": "04e24bd829fcfe5d07a725c781b25b3f6ba2fc290b72a15ac6293d9957ec4601"
+    },
+    "youtube-content": {
+      "origins": {
+        "hermes-nousresearch": "skills/media/youtube-content"
+      },
+      "name": "youtube-content",
+      "files": 3,
+      "treeSha256": "e1ecfbf0253608d3d95b434cecb9ad47f76a567f94058c2e3f9ac967bc7461f9",
+      "skillSha256": "2a5ec59af2c7ed8a8c90002d99c6a1cba1e781e7f6c1061c0a50bf0bf959c1b2",
+      "bundleSha256": "ea2b27a5ee00eb2e8c66b09f9e488e24c11d9e6ce253dc5140131f0637ef8194"
     }
   },
   "links": {

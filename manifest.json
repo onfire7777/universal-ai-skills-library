@@ -163,9 +163,49 @@
   ],
   "library_skills": [
     {
+      "name": "100m-leads",
+      "directory": "skills/100m-leads",
+      "description": "Builds lead generation systems using Alex Hormozi's Core Four framework (warm outreach, content, cold outreach, paid ads), lead magnets, and Rule of 100. Use when designing customer acquisition, scaling advertising, choosing marketing channels for revenue stage, building referral programs, or fixing low lead flow. Covers lead magnets, LTGP:CAC math, More Better New scaling, and Lead Getters (referrals, employees, agencies, affiliates).",
+      "aliases": [
+        "hermes-100m-leads"
+      ]
+    },
+    {
+      "name": "100m-offers",
+      "directory": "skills/100m-offers",
+      "description": "Designs irresistible Grand Slam Offers using Alex Hormozi's value equation, obstacle-solution mapping, value-cost trim/stack, and offer-naming patterns. Use when fixing low conversion rates, packaging products, pricing services, designing high-converting offers, or when prospects browse but don't buy. Covers value stacking, guarantees, scarcity, urgency, and pricing psychology for validated markets.",
+      "aliases": [
+        "hermes-100m-offers"
+      ]
+    },
+    {
+      "name": "12-principles-of-animation",
+      "directory": "skills/12-principles-of-animation",
+      "description": "Audit animation code against Disney's 12 principles adapted for web. Use when reviewing motion, implementing animations, or checking animation quality. Outputs file:line findings.",
+      "aliases": [
+        "hermes-12-principles-of-animation"
+      ]
+    },
+    {
       "name": "21risk-automation",
       "directory": "skills/21risk-automation",
       "description": "Automate 21risk tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "21st-ai",
+      "directory": "skills/21st-ai",
+      "description": "Generate and iterate on UI with 21st AI from the terminal via the `21st` CLI (`@21st-dev/cli`): sketch a UI from a prompt, preview the variants in the browser, edit any variant in place with a natural-language change, and pull the final code into the project. Use whenever the user wants to BUILD / SKETCH new UI (\"sketch a pricing page\", \"generate a hero with 21st\", \"make me a <X> section\"), ITERATE on a generated draft (\"edit the third variant\", \"add a toggle to that take\"), or GRAB the code of a draft (\"pull that variant's code\", \"сгенери UI на 21st\", \"поправь третий вариант\", \"забери код того наброска\"). For finding/installing existing components use the `21st-cli-use` skill; to publish your own, `21st-registry`.",
+      "aliases": [
+        "hermes-21st-ai"
+      ]
+    },
+    {
+      "name": "21st-ui-build",
+      "directory": "skills/21st-ui-build",
+      "description": "Build or substantially change production UI using the current project's design context, existing components, and grounded 21st inspiration. Use when implementing a page, section, component, responsive redesign, or visual polish in an existing web project. Trigger for requests such as \"build this UI\", \"implement this screen\", \"make this page production-ready\", or \"use 21st to create the interface\". Use 21st-ui-explore first when the visual direction is intentionally undecided, and 21st-ui-review for critique-only work.",
+      "aliases": [
+        "hermes-21st-ui-build"
+      ]
     },
     {
       "name": "2chat-automation",
@@ -303,6 +343,14 @@
       "description": "Automate Adrapid tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "adversarial-ux-test",
+      "directory": "skills/adversarial-ux-test",
+      "description": "Roleplay a hostile user to find and triage UX pain points.",
+      "aliases": [
+        "hermes-adversarial-ux-test"
+      ]
+    },
+    {
       "name": "adyntel-automation",
       "directory": "skills/adyntel-automation",
       "description": "Automate Adyntel tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -360,6 +408,14 @@
       "name": "agent-mail-automation",
       "directory": "skills/agent-mail-automation",
       "description": "Automate Agent Mail tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "agent-merge-conflict-arbiter",
+      "directory": "skills/agent-merge-conflict-arbiter",
+      "description": "Neutral arbiter for merge conflicts between two agents.",
+      "aliases": [
+        "hermes-agent-merge-conflict-arbiter"
+      ]
     },
     {
       "name": "agent-sort",
@@ -492,6 +548,14 @@
       "has_scripts": true,
       "scripts": [
         "scripts/process.py"
+      ]
+    },
+    {
+      "name": "airtable",
+      "directory": "skills/airtable",
+      "description": "Airtable REST API via curl. Records CRUD, filters, upserts.",
+      "aliases": [
+        "hermes-airtable"
       ]
     },
     {
@@ -714,6 +778,14 @@
       ]
     },
     {
+      "name": "antigravity-cli",
+      "directory": "skills/antigravity-cli",
+      "description": "Operate the Antigravity CLI (agy): plugins, auth, sandbox.",
+      "aliases": [
+        "hermes-antigravity-cli"
+      ]
+    },
+    {
       "name": "anvil",
       "directory": "skills/anvil",
       "description": "Supports terminal UI construction, CLI development assistance, and integration of development tools (linters, test runners, build tools). Used when designing and implementing command-line experiences. Language-agnostic with support for Node.js, Python, Go, and Rust."
@@ -820,6 +892,22 @@
       "description": "Automate Appdrag tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "apple-notes",
+      "directory": "skills/apple-notes",
+      "description": "Manage Apple Notes via memo CLI: create, search, edit.",
+      "aliases": [
+        "hermes-apple-notes"
+      ]
+    },
+    {
+      "name": "apple-reminders",
+      "directory": "skills/apple-reminders",
+      "description": "Apple Reminders via remindctl: add, list, complete.",
+      "aliases": [
+        "hermes-apple-reminders"
+      ]
+    },
+    {
       "name": "applying-privacy-design-patterns",
       "directory": "skills/applying-privacy-design-patterns",
       "description": "Systematic application of the eight privacy design patterns per Hoepman: minimize, hide, separate, abstract, inform, control, enforce, and demonstrate. Covers pattern selection methodology per processing activity, mapping to GDPR principles, and practical implementation guidance for privacy-by-design system architecture.",
@@ -864,6 +952,14 @@
       "description": "Use when designing new high-level system architecture, reviewing existing designs, or making architectural decisions. Invoke to create architecture diagrams, write Architecture Decision Records (ADRs), evaluate technology trade-offs, design component interactions, and plan for scalability. Use for system design, architecture review, microservices structuring, ADR authoring, scalability planning, and infrastructure pattern selection — distinct from code-level design patterns or database-only design tasks."
     },
     {
+      "name": "architecture-diagram",
+      "directory": "skills/architecture-diagram",
+      "description": "Dark-themed SVG architecture/cloud/infra diagrams as HTML.",
+      "aliases": [
+        "hermes-architecture-diagram"
+      ]
+    },
+    {
       "name": "architecture-patterns",
       "directory": "skills/architecture-patterns",
       "description": "Implement proven backend architecture patterns including Clean Architecture, Hexagonal Architecture, and Domain-Driven Design. Use when architecting complex backend systems or refactoring existing applications for better maintainability."
@@ -892,9 +988,29 @@
       "description": "A production frontend craftsman for React/Vue/Svelte. Responsible for hooks design, state management, Server Components, form handling, and data fetching. Converts Forge prototypes into production-quality code. Use when production frontend implementation is required."
     },
     {
+      "name": "arxiv",
+      "directory": "skills/arxiv",
+      "description": "Search arXiv papers by keyword, author, category, or ID.",
+      "aliases": [
+        "hermes-arxiv"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/search_arxiv.py"
+      ]
+    },
+    {
       "name": "aryn-automation",
       "directory": "skills/aryn-automation",
       "description": "Automate Aryn tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "ascii-video",
+      "directory": "skills/ascii-video",
+      "description": "ASCII video: convert video/audio to colored ASCII MP4/GIF.",
+      "aliases": [
+        "hermes-ascii-video"
+      ]
     },
     {
       "name": "ascora-automation",
@@ -1039,6 +1155,14 @@
       "name": "bannerbear-automation",
       "directory": "skills/bannerbear-automation",
       "description": "Automate Bannerbear tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "baoyu-infographic",
+      "directory": "skills/baoyu-infographic",
+      "description": "Infographics: 21 layouts x 21 styles (信息图, 可视化).",
+      "aliases": [
+        "hermes-baoyu-infographic"
+      ]
     },
     {
       "name": "bart-automation",
@@ -1291,6 +1415,18 @@
       "description": "Automate Blackboard tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "blocked-page-recovery",
+      "directory": "skills/blocked-page-recovery",
+      "description": "Use when a fetch fails: 403/429, paywall, WAF, bot wall.",
+      "aliases": [
+        "hermes-blocked-page-recovery"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/recover_page.py"
+      ]
+    },
+    {
       "name": "blocknative-automation",
       "directory": "skills/blocknative-automation",
       "description": "Automate Blocknative tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -1374,6 +1510,14 @@
       "name": "bouncer-automation",
       "directory": "skills/bouncer-automation",
       "description": "Automate Bouncer tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "box",
+      "directory": "skills/box",
+      "description": "Box manages cloud files, sharing, search, and metadata.",
+      "aliases": [
+        "hermes-box"
+      ]
     },
     {
       "name": "boxhero-automation",
@@ -2282,6 +2426,22 @@
       "description": "Build apps with the Claude API or Anthropic SDK. TRIGGER when: code imports `anthropic`/`@anthropic-ai/sdk`/`claude_agent_sdk`, or user asks to use Claude API, Anthropic SDKs, or Agent SDK. DO NOT TRIGGER when: code imports `openai`/other AI SDK, general programming, or ML/data-science tasks."
     },
     {
+      "name": "claude-code",
+      "directory": "skills/claude-code",
+      "description": "Delegate coding to Claude Code CLI (features, PRs).",
+      "aliases": [
+        "hermes-claude-code"
+      ]
+    },
+    {
+      "name": "claude-design",
+      "directory": "skills/claude-design",
+      "description": "Design one-off HTML artifacts (landing, deck, prototype).",
+      "aliases": [
+        "hermes-claude-design"
+      ]
+    },
+    {
       "name": "claude-native-claude-api",
       "directory": "skills/claude-native-claude-api",
       "description": "Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration. TRIGGER — read BEFORE opening the target file; don't skip because it \"looks like a one-liner\" — whenever: the prompt names Claude/Anthropic in any form (Claude, Anthropic, Fable, Opus, Sonnet, Haiku, `anthropic`, `@anthropic-ai`, `claude-*`, `us.anthropic.*`, `[1m]`); the user asks about an LLM (pricing/model choice/limits/caching) — never answer from memory; OR the task is LLM-shaped with provider unstated (agent/MCP/tool-definition/multi-agent/RAG/LLM-judge/computer-use; generate/summarize/extract/classify/rewrite/converse over NL; debugging refusals/cutoffs/streaming/tool-calls/tokens). SKIP only when another provider is being worked on (overrides all triggers): OpenAI/GPT/Gemini/Llama/Mistral/Cohere/Ollama named in the query; OR `grep -rE 'openai|langchain_openai|google.generativeai|genai|mistralai|cohere|ollama'` over the project hits (run this grep FIRST if no provider named — don't Read the file)."
@@ -2488,6 +2648,14 @@
       "description": "Security guidelines for writing secure code. Use when writing code, reviewing code for vulnerabilities, or asking about secure coding practices like ''check for SQL injection'' or ''review security''. IMPORTANT: Always consult this skill when writing or reviewing any code that handles user input, authentication, file operations, database queries, network requests, cryptography, or infrastructure configuration (Terraform, Kubernetes, Docker, GitHub Actions) — even if the user doesn''t explicitly mention security. Also use when users ask to ''review my code'', ''check this for bugs'', or ''is this safe''."
     },
     {
+      "name": "codebase-inspection",
+      "directory": "skills/codebase-inspection",
+      "description": "Inspect codebases: LOC, comparison, claim/health audits.",
+      "aliases": [
+        "hermes-codebase-inspection"
+      ]
+    },
+    {
       "name": "codeinterpreter-automation",
       "directory": "skills/codeinterpreter-automation",
       "description": "Automate Codeinterpreter tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -2506,6 +2674,14 @@
       "name": "codereadr-automation",
       "directory": "skills/codereadr-automation",
       "description": "Automate Codereadr tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "codex",
+      "directory": "skills/codex",
+      "description": "Delegate coding to OpenAI Codex CLI (features, PRs).",
+      "aliases": [
+        "hermes-codex"
+      ]
     },
     {
       "name": "coding-guidelines",
@@ -2580,6 +2756,28 @@
       ]
     },
     {
+      "name": "comfyui",
+      "directory": "skills/comfyui",
+      "description": "Generate images, video, and audio via diffusion workflows.",
+      "aliases": [
+        "hermes-comfyui"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/_common.py",
+        "scripts/auto_fix_deps.py",
+        "scripts/check_deps.py",
+        "scripts/comfyui_setup.sh",
+        "scripts/extract_schema.py",
+        "scripts/fetch_logs.py",
+        "scripts/hardware_check.py",
+        "scripts/health_check.py",
+        "scripts/run_batch.py",
+        "scripts/run_workflow.py",
+        "scripts/ws_monitor.py"
+      ]
+    },
+    {
       "name": "communication-storytelling",
       "directory": "skills/communication-storytelling",
       "description": "Use when transforming analysis/data into persuasive narratives—presenting to executives, explaining technical concepts to non-technical audiences, creating customer-facing communications, writing investor updates, announcing changes, turning research into insights, or when user mentions \"write this for\", \"explain to\", \"present findings\", \"make this compelling\", \"audience is\". Invoke when information needs to become a story tailored to specific stakeholders."
@@ -2598,6 +2796,14 @@
       "name": "competitive-ads-extractor",
       "directory": "skills/competitive-ads-extractor",
       "description": "Extracts and analyzes competitors' ads from ad libraries (Facebook, LinkedIn, etc.) to understand what messaging, problems, and creative approaches are working. Helps inspire and improve your own ad campaigns."
+    },
+    {
+      "name": "competitor-news-monitor",
+      "directory": "skills/competitor-news-monitor",
+      "description": "Watch named companies for material news; cited digests.",
+      "aliases": [
+        "hermes-competitor-news-monitor"
+      ]
     },
     {
       "name": "compliance-audit",
@@ -2643,6 +2849,14 @@
       "scripts": [
         "scripts/main.ts",
         "scripts/package.json"
+      ]
+    },
+    {
+      "name": "concept-diagrams",
+      "directory": "skills/concept-diagrams",
+      "description": "Generate flat, minimal educational SVG visuals as HTML.",
+      "aliases": [
+        "hermes-concept-diagrams"
       ]
     },
     {
@@ -2979,6 +3193,14 @@
       "name": "creative-connections-engine",
       "directory": "skills/creative-connections-engine",
       "description": "A meta-skill for radical creativity, lateral thinking, idea synthesis, conceptual blending, bisociation, mind mapping, and finding unexpected connections between disparate ideas. Use when brainstorming, generating novel ideas, synthesizing across domains, creating mind maps, finding analogies, breaking creative blocks, or when the user asks for creative thinking, lateral thinking, divergent thinking, or unique perspectives. Combines the best frameworks from Arthur Koestler's bisociation theory, Edward de Bono's lateral thinking, Fauconnier & Turner's conceptual blending, TRIZ, SCAMPER, synectics, random stimulation, forced connections, and mind mapping methodologies."
+    },
+    {
+      "name": "creative-ideation",
+      "directory": "skills/creative-ideation",
+      "description": "Generate ideas via named methods from creative practice.",
+      "aliases": [
+        "hermes-creative-ideation"
+      ]
     },
     {
       "name": "critique",
@@ -3554,6 +3776,14 @@
       "description": "Design a Uniswap integration architecture. Use when user is building a project that needs to integrate Uniswap and wants recommendations on integration method (Trading API vs SDK vs direct contract), architecture patterns, required dependencies, and security considerations."
     },
     {
+      "name": "design-md",
+      "directory": "skills/design-md",
+      "description": "Author/validate/export Google's DESIGN.md token spec files.",
+      "aliases": [
+        "hermes-design-md"
+      ]
+    },
+    {
       "name": "design-mirror",
       "directory": "skills/design-mirror",
       "description": "Replicate the visual style of any website and apply it to your existing codebase. Use this skill whenever the user wants to match a site's design, mirror a UI aesthetic, make their app look like another site, or replicate a specific visual style from a URL. Trigger on phrases like 'make it look like', 'match the design of', 'copy the style from', 'I want my app to look like X', 'mirror this design', 'inspired by [url]', or any time the user points at a website and says they want their frontend to match it.",
@@ -3842,6 +4072,14 @@
       ]
     },
     {
+      "name": "docker-management",
+      "directory": "skills/docker-management",
+      "description": "Manage Docker containers, images, volumes, and Compose.",
+      "aliases": [
+        "hermes-docker-management"
+      ]
+    },
+    {
       "name": "docmosis-automation",
       "directory": "skills/docmosis-automation",
       "description": "Automate Docmosis tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -3875,6 +4113,14 @@
       "name": "documenso-automation",
       "directory": "skills/documenso-automation",
       "description": "Automate Documenso tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "document-to-action-items",
+      "directory": "skills/document-to-action-items",
+      "description": "Extract cited obligations, deadlines, tasks from documents.",
+      "aliases": [
+        "hermes-document-to-action-items"
+      ]
     },
     {
       "name": "documentation-lookup",
@@ -3972,6 +4218,14 @@
       ]
     },
     {
+      "name": "dogfood",
+      "directory": "skills/dogfood",
+      "description": "Exploratory QA of web apps: find bugs, evidence, reports.",
+      "aliases": [
+        "hermes-dogfood"
+      ]
+    },
+    {
       "name": "domain-analysis",
       "directory": "skills/domain-analysis",
       "description": "Maps business domains and suggests service boundaries in any codebase using DDD Strategic Design. Use when asking \"what are the domains in this codebase?\", \"where should I draw service boundaries?\", \"identify bounded contexts\", \"classify subdomains\", \"DDD analysis\", or analyzing domain cohesion. Do NOT use for grouping existing components into domains (use domain-identification-grouping) or dependency analysis (use coupling-analysis)."
@@ -4029,6 +4283,14 @@
       "scripts": [
         "scripts/convert-drawio-to-png.sh",
         "scripts/find_aws_icon.py"
+      ]
+    },
+    {
+      "name": "draw-your-font",
+      "directory": "skills/draw-your-font",
+      "description": "Turn a handwriting photo into an installable TTF font.",
+      "aliases": [
+        "hermes-draw-your-font"
       ]
     },
     {
@@ -4094,6 +4356,14 @@
       "description": "Provides expertise for analyzing DWARF debug files and understanding the DWARF debug format/standard (v3-v5). Triggers when understanding DWARF information, interacting with DWARF files, answering DWARF-related questions, or working with code that parses DWARF data."
     },
     {
+      "name": "dynamic-workflow",
+      "directory": "skills/dynamic-workflow",
+      "description": "Plan-in-code fan-outs, adversarial verification, waves.",
+      "aliases": [
+        "hermes-dynamic-workflow"
+      ]
+    },
+    {
       "name": "dynamics365-automation",
       "directory": "skills/dynamics365-automation",
       "description": "Dynamics 365 Automation: manage CRM contacts, accounts, leads, opportunities, sales orders, invoices, and cases via the Dynamics CRM Web API",
@@ -4144,6 +4414,14 @@
       "name": "elorus-automation",
       "directory": "skills/elorus-automation",
       "description": "Automate Elorus tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "email-inbox-triage",
+      "directory": "skills/email-inbox-triage",
+      "description": "Triage an inbox: prioritize threads, draft replies safely.",
+      "aliases": [
+        "hermes-email-inbox-triage"
+      ]
     },
     {
       "name": "email-marketing",
@@ -4507,6 +4785,18 @@
       "description": "Create production-ready FastAPI projects with async patterns, dependency injection, and comprehensive error handling. Use when building new FastAPI applications or setting up backend API projects."
     },
     {
+      "name": "fastmcp",
+      "directory": "skills/fastmcp",
+      "description": "Build, test, and deploy Python MCP servers.",
+      "aliases": [
+        "hermes-fastmcp"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/scaffold_fastmcp.py"
+      ]
+    },
+    {
       "name": "favicon-gen",
       "directory": "skills/favicon-gen",
       "description": "Generate custom favicons from logos, text, or brand colours. Produces all required formats: favicon.svg, favicon.ico, apple-touch-icon.png, icon-192/512.png, and web manifest. Use when initialising websites, replacing CMS default favicons, converting logos to favicons, creating branded icons from initials, or troubleshooting favicon not displaying, iOS black square, or missing manifest."
@@ -4596,6 +4886,14 @@
       "name": "find-skills",
       "directory": "skills/find-skills",
       "description": "Helps users discover and install agent skills when they ask questions like \"how do I do X\", \"find a skill for X\", \"is there a skill that can...\", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill."
+    },
+    {
+      "name": "findmy",
+      "directory": "skills/findmy",
+      "description": "Track Apple devices/AirTags via FindMy.app on macOS.",
+      "aliases": [
+        "hermes-findmy"
+      ]
     },
     {
       "name": "findymail-automation",
@@ -5424,6 +5722,14 @@
       ]
     },
     {
+      "name": "gif-search",
+      "directory": "skills/gif-search",
+      "description": "Search/download GIFs from Tenor via curl + jq.",
+      "aliases": [
+        "hermes-gif-search"
+      ]
+    },
+    {
       "name": "gift-up-automation",
       "directory": "skills/gift-up-automation",
       "description": "Automate Gift Up tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -5455,6 +5761,19 @@
       "has_scripts": true,
       "scripts": [
         "scripts/block-dangerous-git.sh"
+      ]
+    },
+    {
+      "name": "github",
+      "directory": "skills/github",
+      "description": "GitHub via gh CLI: PRs, issues, reviews, repos, auth.",
+      "aliases": [
+        "hermes-github"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/gh-env.sh",
+        "scripts/git-credential-token.py"
       ]
     },
     {
@@ -5627,6 +5946,21 @@
       ]
     },
     {
+      "name": "google-workspace",
+      "directory": "skills/google-workspace",
+      "description": "Gmail, Calendar, Drive, Docs, Sheets via gws CLI or Python.",
+      "aliases": [
+        "hermes-google-workspace"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/_hermes_home.py",
+        "scripts/google_api.py",
+        "scripts/gws_bridge.py",
+        "scripts/setup.py"
+      ]
+    },
+    {
       "name": "googleads-automation",
       "directory": "skills/googleads-automation",
       "description": "Automate Google Ads analytics tasks via Rube MCP (Composio): list Google Ads links, run GA4 reports, check compatibility, list properties and accounts. Always search tools first for current schemas."
@@ -5743,11 +6077,32 @@
       "description": "Automate Grist tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "grok",
+      "directory": "skills/grok",
+      "description": "Delegate coding to xAI Grok Build CLI (features, PRs).",
+      "aliases": [
+        "hermes-grok"
+      ]
+    },
+    {
       "name": "groqcloud-automation",
       "directory": "skills/groqcloud-automation",
       "description": "Automate AI inference, chat completions, audio translation, and TTS voice management through GroqCloud's high-performance API via Composio",
       "aliases": [
         "GroqCloud Automation"
+      ]
+    },
+    {
+      "name": "grounded-citations",
+      "directory": "skills/grounded-citations",
+      "description": "Ground answers and documents in cited, verifiable sources.",
+      "aliases": [
+        "hermes-grounded-citations"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/_hermes_home.py",
+        "scripts/sources.py"
       ]
     },
     {
@@ -6511,6 +6866,105 @@
       "description": "Automate Here tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "hermes-agent",
+      "directory": "skills/hermes-agent",
+      "description": "Use, configure, theme, extend, and orchestrate Hermes Agent."
+    },
+    {
+      "name": "hermes-agent-skill-authoring",
+      "directory": "skills/hermes-agent-skill-authoring",
+      "description": "Author in-repo SKILL.md files: frontmatter and structure."
+    },
+    {
+      "name": "hermes-computer-use",
+      "directory": "skills/hermes-computer-use",
+      "description": "Drive the desktop background-first; escalate on signal."
+    },
+    {
+      "name": "hermes-docx",
+      "directory": "skills/hermes-docx",
+      "description": "Create, read, edit, template, and review Word .docx files.",
+      "has_scripts": true,
+      "scripts": [
+        "scripts/docx_comments.py",
+        "scripts/docx_common.py",
+        "scripts/docx_create.py",
+        "scripts/docx_edit.py",
+        "scripts/docx_read.py",
+        "scripts/docx_revisions.py",
+        "scripts/docx_template.py",
+        "scripts/docx_validate.py"
+      ]
+    },
+    {
+      "name": "hermes-grill-me",
+      "directory": "skills/hermes-grill-me",
+      "description": "Adversarial plan interview before implementation."
+    },
+    {
+      "name": "hermes-pdf",
+      "directory": "skills/hermes-pdf",
+      "description": "PDF files: create, read, merge, fill, OCR, edit text.",
+      "has_scripts": true,
+      "scripts": [
+        "scripts/_raster.py",
+        "scripts/extract_marker.py",
+        "scripts/extract_pymupdf.py",
+        "scripts/pdf_create.py",
+        "scripts/pdf_fill_form.py",
+        "scripts/pdf_form_layout.py",
+        "scripts/pdf_make_form.py",
+        "scripts/pdf_merge.py",
+        "scripts/pdf_meta.py",
+        "scripts/pdf_page_image.py",
+        "scripts/pdf_read.py",
+        "scripts/pdf_secure.py",
+        "scripts/pdf_split.py",
+        "scripts/pdf_stamp.py",
+        "scripts/pdf_watermark.py"
+      ]
+    },
+    {
+      "name": "hermes-requesting-code-review",
+      "directory": "skills/hermes-requesting-code-review",
+      "description": "Pre-commit review: security scan, quality gates, auto-fix."
+    },
+    {
+      "name": "hermes-subagent-driven-development",
+      "directory": "skills/hermes-subagent-driven-development",
+      "description": "Execute plans via delegate_task subagents (2-stage review)."
+    },
+    {
+      "name": "hermes-systematic-debugging",
+      "directory": "skills/hermes-systematic-debugging",
+      "description": "4-phase root cause debugging: understand bugs before fixing."
+    },
+    {
+      "name": "hermes-test-driven-development",
+      "directory": "skills/hermes-test-driven-development",
+      "description": "TDD: enforce RED-GREEN-REFACTOR, tests before code."
+    },
+    {
+      "name": "hermes-xlsx",
+      "directory": "skills/hermes-xlsx",
+      "description": "Create, read, edit Excel .xlsx workbooks and CSVs.",
+      "has_scripts": true,
+      "scripts": [
+        "scripts/csv_to_xlsx.py",
+        "scripts/xlsx_create.py",
+        "scripts/xlsx_edit.py",
+        "scripts/xlsx_read.py",
+        "scripts/xlsx_recalc.py",
+        "scripts/xlsx_restructure.py",
+        "scripts/xlsx_to_csv.py"
+      ]
+    },
+    {
+      "name": "hermes-yeet",
+      "directory": "skills/hermes-yeet",
+      "description": "Use only when the user explicitly asks to stage, commit, push, and open a GitHub pull request in one flow using the GitHub CLI (`gh`)."
+    },
+    {
       "name": "heuristics-and-checklists",
       "directory": "skills/heuristics-and-checklists",
       "description": "Use when making decisions under time pressure or uncertainty, preventing errors in complex procedures, designing decision rules or checklists, simplifying complex choices, or when user mentions heuristics, rules of thumb, mental models, checklists, error prevention, cognitive biases, satisficing, or needs practical decision shortcuts and systematic error reduction."
@@ -6547,6 +7001,14 @@
       "name": "highlevel-automation",
       "directory": "skills/highlevel-automation",
       "description": "Automate Highlevel tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "himalaya",
+      "directory": "skills/himalaya",
+      "description": "Himalaya CLI: IMAP/SMTP email from terminal.",
+      "aliases": [
+        "hermes-himalaya"
+      ]
     },
     {
       "name": "hipaa-breach-notify",
@@ -6784,6 +7246,14 @@
       "description": "Automate Humanitix tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "humanizer",
+      "directory": "skills/humanizer",
+      "description": "Humanize text: strip AI-isms and add real voice.",
+      "aliases": [
+        "hermes-humanizer"
+      ]
+    },
+    {
       "name": "humanloop-automation",
       "directory": "skills/humanloop-automation",
       "description": "Automate Humanloop tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -6897,6 +7367,14 @@
       "name": "imagekit-io-automation",
       "directory": "skills/imagekit-io-automation",
       "description": "Automate Imagekit IO tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "imessage",
+      "directory": "skills/imessage",
+      "description": "Send and receive iMessages/SMS via the imsg CLI on macOS.",
+      "aliases": [
+        "hermes-imessage"
+      ]
     },
     {
       "name": "imgbb-automation",
@@ -7381,6 +7859,14 @@
       ]
     },
     {
+      "name": "inspecting-hermes-desktop-dom",
+      "directory": "skills/inspecting-hermes-desktop-dom",
+      "description": "Read the live Hermes desktop DOM/CSS over CDP.",
+      "aliases": [
+        "hermes-inspecting-hermes-desktop-dom"
+      ]
+    },
+    {
       "name": "inspired-product",
       "directory": "skills/inspired-product",
       "description": "Build empowered product teams using discovery and delivery dual-track. Use when the user mentions \"product discovery\", \"empowered teams\", \"feature factory\", \"product roadmap\", \"opportunity assessment\", or \"product vision\". Covers product discovery techniques, team structure, and continuous value delivery. For customer interviews, see mom-test. For ongoing discovery systems, see continuous-discovery."
@@ -7489,6 +7975,14 @@
       "name": "introspection-self-reflection-engine",
       "directory": "skills/introspection-self-reflection-engine",
       "description": "Deep self-reflection, continuous self-improvement, and introspective analysis for identifying weaknesses, learning from mistakes, and evolving capabilities over time."
+    },
+    {
+      "name": "investigate",
+      "directory": "skills/investigate",
+      "description": "Systematic debugging with root cause investigation. (gstack)",
+      "aliases": [
+        "hermes-investigate"
+      ]
     },
     {
       "name": "investor-materials",
@@ -8017,6 +8511,14 @@
       "description": "Create refreshable, auditable Open Design artifacts backed by connector or local data. Trigger when the user asks for live dashboards, refreshable reports, synced views, or reusable data-backed artifacts."
     },
     {
+      "name": "live-dashboard",
+      "directory": "skills/live-dashboard",
+      "description": "Build self-updating dashboards from live sources.",
+      "aliases": [
+        "hermes-live-dashboard"
+      ]
+    },
+    {
       "name": "livesession-automation",
       "directory": "skills/livesession-automation",
       "description": "Automate Livesession tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -8025,6 +8527,14 @@
       "name": "llm-security",
       "directory": "skills/llm-security",
       "description": "Security guidelines for LLM applications based on OWASP Top 10 for LLM 2025. Use when building LLM apps, reviewing AI security, implementing RAG systems, or asking about LLM vulnerabilities like ''prompt injection'' or ''check LLM security''. IMPORTANT: Always consult this skill when building chatbots, AI agents, RAG pipelines, tool-using LLMs, agentic systems, or any application that calls an LLM API (OpenAI, Anthropic, Gemini, etc.) — even if the user doesn''t explicitly mention security. Also use when users import ''openai'', ''anthropic'', ''langchain'', ''llamaindex'', or similar LLM libraries."
+    },
+    {
+      "name": "llm-wiki",
+      "directory": "skills/llm-wiki",
+      "description": "Karpathy's LLM Wiki: build/query interlinked markdown KB.",
+      "aliases": [
+        "hermes-llm-wiki"
+      ]
     },
     {
       "name": "lmnt-automation",
@@ -8219,6 +8729,18 @@
       "description": "Comprehensive guide for Manim Community - Python framework for creating mathematical animations and educational videos with programmatic control"
     },
     {
+      "name": "manim-video",
+      "directory": "skills/manim-video",
+      "description": "Manim CE animations: 3Blue1Brown math/algo videos.",
+      "aliases": [
+        "hermes-manim-video"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/setup.sh"
+      ]
+    },
+    {
       "name": "many-chat-automation",
       "directory": "skills/many-chat-automation",
       "description": "Automate ManyChat tasks via Rube MCP (Composio): chatbot flows, subscribers, broadcasts, and messenger automation. Always search tools first for current schemas.",
@@ -8263,6 +8785,18 @@
       "name": "mapping-visualization-scaffolds",
       "directory": "skills/mapping-visualization-scaffolds",
       "description": "Use when complex systems need visual documentation, mapping component relationships and dependencies, creating hierarchies or taxonomies, documenting process flows or decision trees, understanding system architectures, visualizing data lineage or knowledge structures, planning information architecture, or when user mentions concept maps, system diagrams, dependency mapping, relationship visualization, or architecture blueprints."
+    },
+    {
+      "name": "maps",
+      "directory": "skills/maps",
+      "description": "Geocode, POIs, routes, timezones via OpenStreetMap/OSRM.",
+      "aliases": [
+        "hermes-maps"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/maps_client.py"
+      ]
     },
     {
       "name": "mapulus-automation",
@@ -8310,9 +8844,29 @@
       ]
     },
     {
+      "name": "mcp-oauth-remote-gateway",
+      "directory": "skills/mcp-oauth-remote-gateway",
+      "description": "Manual OAuth for remote MCP servers on headless gateways.",
+      "aliases": [
+        "hermes-mcp-oauth-remote-gateway"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/diagnose-oauth-mcp.py"
+      ]
+    },
+    {
       "name": "mcp-server-patterns",
       "directory": "skills/mcp-server-patterns",
       "description": "Build MCP servers with Node/TypeScript SDK — tools, resources, prompts, Zod validation, stdio vs Streamable HTTP. Use Context7 or official MCP docs for latest API."
+    },
+    {
+      "name": "meeting-action-items",
+      "directory": "skills/meeting-action-items",
+      "description": "Turn meeting notes into cited decisions, owners, tickets.",
+      "aliases": [
+        "hermes-meeting-action-items"
+      ]
     },
     {
       "name": "meeting-insights-analyzer",
@@ -8424,6 +8978,39 @@
       "aliases": [
         "Microsoft Clarity Automation",
         "microsoft_clarity-automation"
+      ]
+    },
+    {
+      "name": "microsoft-office",
+      "directory": "skills/microsoft-office",
+      "description": "Create, read, and edit Word, PowerPoint, and Excel files.",
+      "aliases": [
+        "hermes-microsoft-office"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/csv_to_xlsx.py",
+        "scripts/docx_comments.py",
+        "scripts/docx_common.py",
+        "scripts/docx_create.py",
+        "scripts/docx_edit.py",
+        "scripts/docx_read.py",
+        "scripts/docx_revisions.py",
+        "scripts/docx_template.py",
+        "scripts/docx_validate.py",
+        "scripts/pptx_create.py",
+        "scripts/pptx_edit.py",
+        "scripts/pptx_from_template.py",
+        "scripts/pptx_read.py",
+        "scripts/pptx_render.py",
+        "scripts/report_export.py",
+        "scripts/report_md.py",
+        "scripts/xlsx_create.py",
+        "scripts/xlsx_edit.py",
+        "scripts/xlsx_read.py",
+        "scripts/xlsx_recalc.py",
+        "scripts/xlsx_restructure.py",
+        "scripts/xlsx_to_csv.py"
       ]
     },
     {
@@ -8864,6 +9451,14 @@
       "description": "Automate Nocrm IO tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "node-inspect-debugger",
+      "directory": "skills/node-inspect-debugger",
+      "description": "Debug Node.js via --inspect + Chrome DevTools Protocol CLI.",
+      "aliases": [
+        "hermes-node-inspect-debugger"
+      ]
+    },
+    {
       "name": "notebook-guidance",
       "directory": "skills/notebook-guidance",
       "description": "Guides creating, editing, inspecting, and executing Jupyter notebooks (.ipynb) for data analysis, exploration, visualization, BigQuery (%%bqsql and BigFrames), and machine learning workflows. Use when: 1. A data analysis, exploration, visualization, or insights request requires multiple steps, queries, or charts. 2. The user explicitly requests a Jupyter notebook (.ipynb). 3. Creating, editing, inspecting, or executing cells in a Jupyter notebook. 4. Querying BigQuery from within a notebook using %%bqsql magics and BigFrames. Do NOT use for single-value lookups (e.g., row count or table last-updated check), schema-only lookups, or standalone .py/.sql scripts.",
@@ -8889,9 +9484,25 @@
       ]
     },
     {
+      "name": "notion",
+      "directory": "skills/notion",
+      "description": "Notion API + ntn CLI: pages, databases, markdown, Workers.",
+      "aliases": [
+        "hermes-notion"
+      ]
+    },
+    {
       "name": "npm-automation",
       "directory": "skills/npm-automation",
       "description": "Automate NPM tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "obsidian",
+      "directory": "skills/obsidian",
+      "description": "Read, search, create, and edit notes in the Obsidian vault.",
+      "aliases": [
+        "hermes-obsidian"
+      ]
     },
     {
       "name": "obsidian-vault",
@@ -9030,6 +9641,14 @@
       "description": "Design-grade color processing suite — generate harmonious palettes from any seed color, check WCAG 2.1 AA/AAA contrast accessibility, convert between hex/RGB/HSL/HSV/CMYK, simulate 8 color blindness types, and extract dominant colors from images. Use when: (1) user says ''generate a color palette'' or ''give me a color scheme for my website'', (2) user asks ''check contrast'' or ''is this readable'' or ''WCAG accessibility'', (3) user needs to ''convert hex to RGB'' or ''what is #FF5733 in HSL'', (4) user wants to ''simulate color blindness'' or ''how do colorblind users see this'', (5) user requests ''extract colors from image'' or ''pull brand colors from this logo''. 6 harmony algorithms, 140 CSS named colors, k-means clustering. Zero install, sub-100ms on Cloudflare Workers. Free + Pro $9/mo."
     },
     {
+      "name": "opencode",
+      "directory": "skills/opencode",
+      "description": "Delegate coding to OpenCode CLI (features, PR review).",
+      "aliases": [
+        "hermes-opencode"
+      ]
+    },
+    {
       "name": "openfda-database",
       "directory": "skills/openfda-database",
       "description": "Query, search, and download data from the openFDA API for drugs, devices, foods, tobacco, cosmetics, animal and veterinary products, substances, and transparency data. Use for FDA adverse events, recalls, labeling, approvals, shortages, 510(k) clearances, NDC lookups, and any FDA safety or regulatory data query across all 28 API endpoints.",
@@ -9122,6 +9741,21 @@
       "name": "owl-protocol-automation",
       "directory": "skills/owl-protocol-automation",
       "description": "Automate Owl Protocol tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "p5js",
+      "directory": "skills/p5js",
+      "description": "p5.js sketches: gen art, shaders, interactive, 3D.",
+      "aliases": [
+        "hermes-p5js"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/export-frames.js",
+        "scripts/render.sh",
+        "scripts/serve.sh",
+        "scripts/setup.sh"
+      ]
     },
     {
       "name": "page-x-automation",
@@ -9444,6 +10078,14 @@
       "description": "Automate Poptin tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "popular-web-designs",
+      "directory": "skills/popular-web-designs",
+      "description": "54 real design systems (Stripe, Linear, Vercel) as HTML/CSS.",
+      "aliases": [
+        "hermes-popular-web-designs"
+      ]
+    },
+    {
       "name": "portfolio-roadmapping-bets",
       "directory": "skills/portfolio-roadmapping-bets",
       "description": "Use when managing multiple initiatives across time horizons (now/next/later, H1/H2/H3), balancing risk vs return across portfolio, sizing and sequencing bets with dependencies, setting exit/scale criteria for experiments, allocating resources across innovation types (core/adjacent/transformational), or when user mentions portfolio planning, roadmap horizons, betting framework, initiative prioritization, innovation portfolio, or resource allocation across horizons."
@@ -9488,6 +10130,22 @@
       "description": "Use when analyzing failures, outages, incidents, or negative outcomes, conducting blameless postmortems, documenting root causes with 5 Whys or fishbone diagrams, identifying corrective actions with owners and timelines, learning from near-misses, establishing prevention strategies, or when user mentions postmortem, incident review, failure analysis, RCA, lessons learned, or after-action review."
     },
     {
+      "name": "powerpoint",
+      "directory": "skills/powerpoint",
+      "description": "Create, read, edit .pptx decks with python-pptx.",
+      "aliases": [
+        "hermes-powerpoint"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/pptx_create.py",
+        "scripts/pptx_edit.py",
+        "scripts/pptx_from_template.py",
+        "scripts/pptx_read.py",
+        "scripts/pptx_render.py"
+      ]
+    },
+    {
       "name": "pptx",
       "directory": "skills/pptx",
       "description": "Presentation creation, editing, and analysis. When Claude needs to work with presentations (.pptx files) for: (1) Creating new presentations, (2) Modifying or editing content, (3) Working with layouts, (4) Adding comments or speaker notes, or any other presentation tasks",
@@ -9509,6 +10167,14 @@
         "scripts/.gitignore",
         "scripts/extract_pptx.py",
         "scripts/verify_layout.py"
+      ]
+    },
+    {
+      "name": "pr-lens",
+      "directory": "skills/pr-lens",
+      "description": "Draw code changes as animated architecture/data-flow SVGs.",
+      "aliases": [
+        "hermes-pr-lens"
       ]
     },
     {
@@ -9554,6 +10220,14 @@
       "name": "press-release",
       "directory": "skills/press-release",
       "description": "Write an Amazon-style press release that defines customer value before building. Use when aligning stakeholders on a new product, feature, or strategic bet."
+    },
+    {
+      "name": "pretext",
+      "directory": "skills/pretext",
+      "description": "Build creative browser demos with DOM-free text layout.",
+      "aliases": [
+        "hermes-pretext"
+      ]
     },
     {
       "name": "pricing-page",
@@ -9751,6 +10425,14 @@
       "description": "Translate PRD intent, roadmap asks, or product discussions into an implementation-ready capability plan that exposes constraints, invariants, interfaces, and unresolved decisions before multi-service work starts. Use when the user needs an ECC-native PRD-to-SRS lane instead of vague planning prose."
     },
     {
+      "name": "product-price-monitor",
+      "directory": "skills/product-price-monitor",
+      "description": "Watch product, flight, or listing prices; alert on target.",
+      "aliases": [
+        "hermes-product-price-monitor"
+      ]
+    },
+    {
       "name": "product-showcase",
       "directory": "skills/product-showcase",
       "description": "Generate a comprehensive marketing website for a web app — multi-page with real screenshots, animated GIF walkthroughs, feature deep-dives, and workflow demonstrations. Browses the running app, captures screens and sequences, and produces a deployable site that actually teaches people what the product does. Especially useful for complex or agentic apps that are hard to explain. Triggers: ''showcase site'', ''product page'', ''show off the app'', ''marketing site'', ''demo site'', ''product showcase'', ''explain the app'', ''how do I market this''."
@@ -9845,6 +10527,14 @@
       ]
     },
     {
+      "name": "publish-site",
+      "directory": "skills/publish-site",
+      "description": "Versioned site deploys to GitHub/Cloudflare/Netlify Pages.",
+      "aliases": [
+        "hermes-publish-site"
+      ]
+    },
+    {
       "name": "pulse",
       "directory": "skills/pulse",
       "description": "Define KPIs, design tracking events, and create dashboard specifications. Design North Star metrics, funnel analysis, and cohort analysis. Integrate GA4/Amplitude/Mixpanel. Use when a metrics foundation is needed."
@@ -9874,6 +10564,14 @@
       "description": "Visualize, analyze, and render protein and molecular structures using PyMOL. Use when the user wants to create images of protein structures, perform structural alignments or superposition, measure distances or contacts, highlight binding sites or active site residues, color by B-factor/pLDDT, or analyze protein-ligand interactions. Do not use for docking, molecular dynamics, or sequence-only analysis.",
       "aliases": [
         "structural-biology-pymol"
+      ]
+    },
+    {
+      "name": "python-debugpy",
+      "directory": "skills/python-debugpy",
+      "description": "Debug Python: pdb REPL + debugpy remote (DAP).",
+      "aliases": [
+        "hermes-python-debugpy"
       ]
     },
     {
@@ -10582,6 +11280,14 @@
       "description": "Automate Scrapingbee tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "scrapling",
+      "directory": "skills/scrapling",
+      "description": "Scrape sites with stealth browsing and Cloudflare bypass.",
+      "aliases": [
+        "hermes-scrapling"
+      ]
+    },
+    {
       "name": "screenshot-fyi-automation",
       "directory": "skills/screenshot-fyi-automation",
       "description": "Automate Screenshot Fyi tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -10600,6 +11306,32 @@
       "name": "scroll-experience",
       "directory": "skills/scroll-experience",
       "description": "Expert in building immersive scroll-driven experiences - parallax storytelling, scroll animations, interactive narratives, and cinematic web experiences. Like NY Times interactives, Apple product pages, and award-winning web experiences. Makes websites feel like experiences, not just pages. Use when: scroll animation, parallax, scroll storytelling, interactive story, cinematic website."
+    },
+    {
+      "name": "scrollcraft",
+      "directory": "skills/scrollcraft",
+      "description": "Premium scroll-driven landing pages; scroll = timeline.",
+      "aliases": [
+        "hermes-scrollcraft"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/doctor.mjs",
+        "scripts/encode.sh",
+        "scripts/kie.mjs",
+        "scripts/serve.mjs",
+        "scripts/shoot.mjs",
+        "scripts/workspace.mjs",
+        "scripts/worldflight-assert.mjs"
+      ]
+    },
+    {
+      "name": "sdlc-review",
+      "directory": "skills/sdlc-review",
+      "description": "Review Kanban handoffs and route verified outcomes.",
+      "aliases": [
+        "hermes-sdlc-review"
+      ]
     },
     {
       "name": "search",
@@ -10961,6 +11693,14 @@
       "description": "Automate Simplesat tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "simplify-code",
+      "directory": "skills/simplify-code",
+      "description": "Parallel 4-agent cleanup of recent code changes.",
+      "aliases": [
+        "hermes-simplify-code"
+      ]
+    },
+    {
       "name": "sitespeakai-automation",
       "directory": "skills/sitespeakai-automation",
       "description": "Automate Sitespeakai tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -11128,6 +11868,22 @@
       "description": "Scans Solana programs for 6 critical vulnerabilities including arbitrary CPI, improper PDA validation, missing signer/ownership checks, and sysvar spoofing. Use when auditing Solana/Anchor programs."
     },
     {
+      "name": "songsee",
+      "directory": "skills/songsee",
+      "description": "Audio spectrograms/features (mel, chroma, MFCC) via CLI.",
+      "aliases": [
+        "hermes-songsee"
+      ]
+    },
+    {
+      "name": "songwriting-and-ai-music",
+      "directory": "skills/songwriting-and-ai-music",
+      "description": "Songwriting craft and Suno AI music prompts.",
+      "aliases": [
+        "hermes-songwriting-and-ai-music"
+      ]
+    },
+    {
       "name": "sora",
       "directory": "skills/sora",
       "description": "Use when the user asks to generate, remix, poll, list, download, or delete Sora videos via OpenAI’s video API using the bundled CLI (`scripts/sora.py`), including requests like “generate AI video,” “Sora,” “video remix,” “download video/thumbnail/spritesheet,” and batch video generation; requires `OPENAI_API_KEY` and Sora API access.",
@@ -11168,6 +11924,14 @@
       "has_scripts": true,
       "scripts": [
         "scripts/text_to_speech.py"
+      ]
+    },
+    {
+      "name": "spike",
+      "directory": "skills/spike",
+      "description": "Throwaway experiments to validate an idea before build.",
+      "aliases": [
+        "hermes-spike"
       ]
     },
     {
@@ -11575,6 +12339,14 @@
       "name": "teamcamp-automation",
       "directory": "skills/teamcamp-automation",
       "description": "Automate Teamcamp tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "teams-meeting-pipeline",
+      "directory": "skills/teams-meeting-pipeline",
+      "description": "Teams meeting summaries, job replay, Graph subscriptions.",
+      "aliases": [
+        "hermes-teams-meeting-pipeline"
+      ]
     },
     {
       "name": "telnyx-automation",
@@ -12705,6 +13477,14 @@
       "description": "Automate Webvizio tasks via Rube MCP (Composio). Always search tools first for current schemas."
     },
     {
+      "name": "weekly-review-planning",
+      "directory": "skills/weekly-review-planning",
+      "description": "Weekly reset: commitments, stalled work, next-week plan.",
+      "aliases": [
+        "hermes-weekly-review-planning"
+      ]
+    },
+    {
       "name": "weekly-update",
       "directory": "skills/weekly-update",
       "description": "Create horizontal swipe decks for weekly team updates with shipped work, metrics, risks, and next priorities."
@@ -12713,6 +13493,14 @@
       "name": "whautomate-automation",
       "directory": "skills/whautomate-automation",
       "description": "Automate Whautomate tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "whisper",
+      "directory": "skills/whisper",
+      "description": "Transcribe and translate speech in 99 languages.",
+      "aliases": [
+        "hermes-whisper"
+      ]
     },
     {
       "name": "windows-privilege-escalation",
@@ -12981,6 +13769,14 @@
       ]
     },
     {
+      "name": "xurl",
+      "directory": "skills/xurl",
+      "description": "X/Twitter via xurl CLI: raw post search, posting, DM, media.",
+      "aliases": [
+        "hermes-xurl"
+      ]
+    },
+    {
       "name": "y-gy-automation",
       "directory": "skills/y-gy-automation",
       "description": "Automate Y Gy tasks via Rube MCP (Composio). Always search tools first for current schemas."
@@ -13020,6 +13816,18 @@
       "name": "yousearch-automation",
       "directory": "skills/yousearch-automation",
       "description": "Automate Yousearch tasks via Rube MCP (Composio). Always search tools first for current schemas."
+    },
+    {
+      "name": "youtube-content",
+      "directory": "skills/youtube-content",
+      "description": "YouTube transcripts to summaries, threads, blogs.",
+      "aliases": [
+        "hermes-youtube-content"
+      ],
+      "has_scripts": true,
+      "scripts": [
+        "scripts/fetch_transcript.py"
+      ]
     },
     {
       "name": "youtube-transcript-english",
@@ -13141,8 +13949,8 @@
       "description": "Automate Zyte API tasks via Rube MCP (Composio). Always search tools first for current schemas."
     }
   ],
-  "total_skills": 2054,
-  "alias_count": 576,
+  "total_skills": 2141,
+  "alias_count": 651,
   "routing": {
     "primary_access": "skill-router skill <name>",
     "compatibility_access": [],
