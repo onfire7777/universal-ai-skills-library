@@ -3,7 +3,7 @@ name: cheminformatics-ml
 description: >-
   Trains, benchmarks, and evaluates predictive SAR and QSAR/ADMET models for
   chemical series: small-N regularized regressors, nested cross-validation,
-  Tukey HSD model tiering, scaffold/temporal splitting, matched molecular pairs
+  model tiering with Tukey HSD, scaffold and temporal splits, matched molecular pairs
   (MMPA), similarity attribution maps, model persistence, and candidate scoring.
 metadata:
   publisher: google

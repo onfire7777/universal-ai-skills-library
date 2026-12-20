@@ -508,8 +508,14 @@
       "name": "cheminformatics-ml",
       "files": 23,
       "treeSha256": "5b70017fcaabcaf1523b708e46b83ec2b0c65ef6a7af5e0b335905dd1fe0e3c5",
-      "skillSha256": "d2a2b9b3a509561647233a6f8adba504b0692b8f8a029112765eb73cfd083e3d",
-      "bundleSha256": "3ec4d4245695f3b26f8ded64c3003121c2b4c6fcb923783a6025d4f3f74fdfaf"
+      "skillSha256": "87073b1abe564e19e80f3360e21753c2e1ec2226967b80a11446e7462c242ceb",
+      "bundleSha256": "8d25ee3375a02b7534593fa1acb32a5afb2b5fc33cc005f4a7b14a596fcfba03",
+      "modified": {
+        "SKILL.md": {
+          "original": "d2a2b9b3a509561647233a6f8adba504b0692b8f8a029112765eb73cfd083e3d",
+          "corrected": "87073b1abe564e19e80f3360e21753c2e1ec2226967b80a11446e7462c242ceb"
+        }
+      }
     },
     "cheminformatics-physics": {
       "origins": {
@@ -3090,7 +3096,13 @@
       "files": 5,
       "treeSha256": "d71596486c616910ac4f145d75efb9f62392d01456723102474fcd824cc7418d",
       "skillSha256": "01c452fd0b6b3caeb4c3b06f87893e52d8e95e32f691911c1644060e00dafa0e",
-      "bundleSha256": "7c06f16e2e469dee6a63a72eb110125efbf07b80ad5c6f4c34b05e2d23183373"
+      "bundleSha256": "85f01f7bc5976a0da75f5ebd60dfd5586150e307a6becc23d81dc972aab906a2",
+      "modified": {
+        "references/configuration.md": {
+          "original": "d6153120cb3b5301652ca3dcafe5f729be1723a7d8b099c866e66be314c78de0",
+          "corrected": "36f956aee068cc254cc14813ee3b999ef18e2d44e7192003d3b29cf92892bf03"
+        }
+      }
     },
     "workers-development": {
       "origins": {
